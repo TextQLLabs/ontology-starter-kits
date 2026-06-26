@@ -1,0 +1,22 @@
+-- var_utilization.tql — Value-at-Risk limit utilization as of the reporting date (governed).
+-- See notes/var-utilization.md. VaR used vs. approved limit; > 1.0 means the limit is breached.
+-- Backings: ${risk}, ${book}.
+
+params {
+  desk: String?
+}
+
+let
+  desk_join   = if desk == null then sql"" else sql"JOIN ${book} b ON b.book_id = r.book_id"
+  desk_filter = if desk == null then sql"" else sql"AND b.desk = ${desk}"
+
+in sql''
+  SELECT
+    SUM(r.var_95)                                                AS var_95,
+    SUM(r.var_limit)                                             AS var_limit,
+    SUM(r.var_95) * 1.0 / NULLIF(SUM(r.var_limit), 0)            AS var_utilization
+  FROM ${risk} r
+  ${desk_join}
+  WHERE r.risk_date = ${analysis_end_date}
+    ${desk_filter}
+''

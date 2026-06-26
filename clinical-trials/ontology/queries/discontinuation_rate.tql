@@ -1,0 +1,22 @@
+-- discontinuation_rate.tql — subject discontinuation / retention (governed). See notes/glossary.md.
+-- Discontinued / enrolled subjects. High dropout threatens statistical power + data integrity.
+-- Backings: ${subject}.
+-- ⚠️ Arm-agnostic by design — differential dropout by arm can unblind (notes/governance-blinding-pii.md).
+
+params {
+  study_id: String?
+}
+
+let
+  study_filter = if study_id == null then sql"" else sql"AND su.study_id = ${study_id}"
+
+in sql''
+  SELECT
+    SUM(CASE WHEN su.enrollment_date IS NOT NULL THEN 1 ELSE 0 END)         AS enrolled,
+    SUM(CASE WHEN su.status = 'discontinued' THEN 1 ELSE 0 END)            AS discontinued,
+    SUM(CASE WHEN su.status = 'discontinued' THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(SUM(CASE WHEN su.enrollment_date IS NOT NULL THEN 1 ELSE 0 END), 0) AS discontinuation_rate
+  FROM ${subject} su
+  WHERE 1=1
+    ${study_filter}
+''

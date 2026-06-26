@@ -1,0 +1,49 @@
+-- schema.tql — THE PHYSICAL MAPPING LAYER. Edit this one file to re-point the ontology at a
+-- different health-system / hospital operations book of record (Epic Clarity/Caboodle, Oracle
+-- Health/Cerner, MEDITECH, plus an ADT / scheduling / OR / revenue-cycle warehouse).
+-- Every relation, dimension, and query references these logical names via `${name}`; nothing
+-- outside this file (and `databases/`) may name a physical table. See MIGRATION.md + validate_tql.py.
+--
+-- ── Resolution rule ───────────────────────────────────────────────────────────
+-- A `${name}` resolves first against local `let` bindings, then params/lambda args, then the
+-- backings here. validate_tql.py renders every surface with these backings and checks each
+-- referenced column against the live information_schema. Run after ANY edit here.
+--
+-- ── Scope ───────────────────────────────────────────────────────────────────────
+-- ACUTE-CARE HEALTH-SYSTEM OPERATIONS: throughput, capacity, quality, access, and revenue cycle —
+-- the provider (delivery) side, NOT payer claims (that is the sibling healthcare-payer starter).
+-- Authored ANSI/Spark-portable. Join keys: patient_id, encounter_id, provider_id, facility_id,
+-- department_id. ⚠️ v1 — statically validated (validate_tql.py); confirm names via dry-run.
+
+-- ── People & places ───────────────────────────────────────────────────────────────
+let patient    = sql"core.patient"     -- 1 row / patient. PK patient_id; mrn, birth_date, sex, zip3, deceased_flag. ⚠️ PHI.
+let provider   = sql"core.provider"    -- 1 row / provider. PK provider_id; specialty, provider_type (attending/operating/referring), npi
+let facility   = sql"core.facility"    -- 1 row / facility (hospital/campus). PK facility_id; name, region, staffed_beds
+let department = sql"core.department"  -- 1 row / department/unit. PK department_id; facility_id, dept_type (ip/ed/or/clinic), service_line, cost_center
+
+-- ── Encounters (the spine) ──────────────────────────────────────────────────────
+let encounter  = sql"core.encounter"   -- 1 row / encounter. PK encounter_id; patient_id, facility_id, department_id, attending_provider_id,
+                                        --   encounter_type (inpatient/ed/outpatient/observation), admit_ts, discharge_ts, los_days,
+                                        --   drg_code, drg_weight, discharge_disposition, is_planned_admission
+
+-- ── Capacity & throughput ─────────────────────────────────────────────────────────
+let bed_census = sql"core.bed_census"  -- 1 row / facility / census_date. available_beds, occupied_beds (midnight census)
+let or_case    = sql"core.or_case"     -- 1 row / surgical case. PK or_case_id; encounter_id, facility_id, or_room, case_date,
+                                        --   scheduled_minutes, actual_minutes, block_minutes (prime-time block)
+
+-- ── Access (ambulatory) ───────────────────────────────────────────────────────────
+let appointment = sql"core.appointment" -- 1 row / appointment. PK appointment_id; patient_id, provider_id, department_id,
+                                         --   scheduled_ts, status ('arrived'|'no_show'|'cancelled'|'bumped')
+
+-- ── Revenue cycle ─────────────────────────────────────────────────────────────────
+let charge     = sql"core.charge"      -- 1 row / charge or rev-cycle line. encounter_id, post_date, billed_amount, paid_amount,
+                                        --   payer_type, denial_flag (true if line was denied)
+
+-- ── Analysis horizon ────────────────────────────────────────────────────────────────
+let analysis_end_date = sql"DATE '2024-12-31'"   -- reporting date; not the wall clock (dry-run finds it)
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- Default join pattern is FEDERATED (zero warehouse writes — notes/terminology-join-pattern.md).
+let drg_ref          = sql"terminology.ms_drg"               -- drg_code -> description, mdc, weight, geometric_mean_los (CMS MS-DRG public)
+let service_line_ref = sql"terminology.service_line"         -- department/specialty -> service line rollup (seed)
+let disposition_ref  = sql"terminology.discharge_disposition" -- discharge_disposition -> grouping (home/SNF/expired/AMA/transfer; UB-04 public)

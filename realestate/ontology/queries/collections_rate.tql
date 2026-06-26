@@ -1,0 +1,16 @@
+-- collections_rate.tql — collections rate (governed). See notes/collections.md.
+-- Amount collected / amount billed over the window. The cash-efficiency metric. Backings: ${ledger}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    SUM(g.amount_billed)                                          AS billed,
+    SUM(g.amount_paid)                                            AS collected,
+    SUM(g.amount_paid) * 1.0 / NULLIF(SUM(g.amount_billed), 0)    AS collections_rate
+  FROM ${ledger} g
+  WHERE g.period_month BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

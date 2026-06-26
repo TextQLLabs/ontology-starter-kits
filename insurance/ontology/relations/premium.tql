@@ -1,0 +1,17 @@
+-- relations/premium.tql — earned-premium series. Backing: schema.tql `premium`.
+-- 1 row per policy per period. THE denominator for loss/combined ratio.
+--
+-- ⚠️ WRITTEN vs EARNED is the central premium distinction (notes/premium-definition.md):
+--    written = booked at inception; earned = recognized pro-rata over the term. Ratios use EARNED;
+--    using written distorts every ratio in a growing/shrinking book. Confirm both columns exist.
+
+let source = sql"${premium}"
+
+-- Expected columns (alias `pr`):
+--   policy_id          join key
+--   as_of_month        earning period (month-end; confirm cadence)
+--   written_premium    booked in the period
+--   earned_premium     recognized in the period (the ratio denominator)
+--   commission         acquisition expense (for combined ratio)
+--   uw_expense         underwriting expense (for combined ratio)
+--   line_of_business   denormalized for filtering without the policy join

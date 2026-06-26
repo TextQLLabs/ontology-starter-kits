@@ -1,0 +1,18 @@
+-- relations/client.tql — the Client/Investor entity. Backing: schema.tql `client`.
+-- One row per client (retail investor or institutional relationship). Households group clients.
+
+let source = sql"${client}"
+
+-- Expected columns (alias `cl`):
+--   client_id              join key (PK)
+--   household_id           relationship grouping (many clients -> one household)
+--   segment                'mass_affluent' | 'hnw' | 'uhnw' | 'institutional' (verify on discovery)
+--   client_type            'individual' | 'joint' | 'trust' | 'entity'
+--   domicile_country       ISO-3166 (tax/regulatory)
+--   onboarded_date, closed_date
+--
+-- ⚠️ client_id / household_id / name / tax_id are DIRECT IDENTIFIERS — join keys only, never
+--    output columns (notes/governance-mnpi-pii.md §0).
+-- ⚠️ MULTI-CUSTODIAN IDENTITY: the same investor may hold accounts at several custodians under
+--    different client ids. Resolve to a household/relationship before counting clients or AUM,
+--    or you double-count. See notes/identity-resolution.md.

@@ -1,0 +1,25 @@
+-- lease_expirations.tql — lease rollover exposure (governed). See notes/leasing.md.
+-- Count + rent of active leases expiring in the window — the rollover/re-leasing risk window.
+-- Backings: ${lease}.
+
+params {
+  window_start: String = "2025-01-01"
+  window_end:   String = "2025-12-31"
+  property_type: String?
+}
+
+let
+  pt_filter = if property_type == null then sql"" else sql"AND p.property_type = ${property_type}"
+  pt_join   = if property_type == null then sql"" else sql"JOIN ${property} p ON p.property_id = l.property_id"
+
+in sql''
+  SELECT
+    COUNT(*)                  AS expiring_leases,
+    SUM(l.monthly_rent)       AS expiring_monthly_rent,
+    SUM(l.monthly_rent) * 12  AS expiring_annual_rent
+  FROM ${lease} l
+  ${pt_join}
+  WHERE l.end_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    AND l.status = 'active'
+    ${pt_filter}
+''

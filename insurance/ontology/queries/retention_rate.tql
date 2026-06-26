@@ -1,0 +1,35 @@
+-- retention_rate.tql — policy retention / renewal rate (governed). See notes/glossary.md.
+-- Of policies up for renewal in the window (expiring), the share that renewed. The persistency
+-- KPI. Backings: ${policy}.
+-- ⚠️ Depends on a renewal-outcome column (renewal_status). If your warehouse models renewal as a
+--    link to a successor policy instead, adapt (notes/identity-resolution.md). basis="premium"
+--    weights by written premium (dollar retention) vs "policy" (count retention).
+
+params {
+  basis: Set<"policy" | "premium"> = ["policy"]
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  line_of_business: String?
+}
+
+let
+  pol_lob = if line_of_business == null then sql"" else sql"AND pol.line_of_business = ${line_of_business}"
+  renewed_expr = matchSet basis {
+    "policy"  -> sql"SUM(CASE WHEN pol.renewal_status = 'renewed' THEN 1 ELSE 0 END)"
+    "premium" -> sql"SUM(CASE WHEN pol.renewal_status = 'renewed' THEN pol.written_premium ELSE 0 END)"
+  }
+  base_expr = matchSet basis {
+    "policy"  -> sql"COUNT(*)"
+    "premium" -> sql"SUM(pol.written_premium)"
+  }
+
+in sql''
+  SELECT
+    ${renewed_expr}                                       AS renewed,
+    ${base_expr}                                          AS up_for_renewal,
+    (${renewed_expr}) * 1.0 / NULLIF(${base_expr}, 0) AS retention_rate
+  FROM ${policy} pol
+  WHERE pol.expiration_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    AND pol.renewal_status IN ('renewed', 'non_renewed', 'lapsed')
+    ${pol_lob}
+''

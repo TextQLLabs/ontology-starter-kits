@@ -1,0 +1,18 @@
+-- mdr_rate.tql — MDR-reportable share (governed, regulated). See notes/governance-quality.md.
+-- Of complaints received in the window, the share that are MDR-reportable per 21 CFR 803. A rising
+-- MDR rate is an auditable safety/escalation signal. Backings: ${complaint}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    COUNT(*)                                             AS complaints,
+    SUM(CASE WHEN c.is_mdr THEN 1 ELSE 0 END)            AS mdr_reportable,
+    SUM(CASE WHEN c.is_mdr THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                              AS mdr_rate
+  FROM ${complaint} c
+  WHERE c.received_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

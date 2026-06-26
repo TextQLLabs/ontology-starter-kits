@@ -1,0 +1,21 @@
+-- policies_in_force.tql — policies in force at the horizon (governed). See notes/glossary.md.
+-- PIF + in-force written premium = the size of the book right now. The denominator for frequency
+-- and the base for growth/retention. Backings: ${policy}, ${analysis_end_date}.
+
+params {
+  line_of_business: String?
+}
+
+let
+  pol_lob = if line_of_business == null then sql"" else sql"AND pol.line_of_business = ${line_of_business}"
+
+in sql''
+  SELECT
+    COUNT(*)                  AS policies_in_force,
+    SUM(pol.written_premium)  AS inforce_written_premium
+  FROM ${policy} pol
+  WHERE pol.effective_date <= ${analysis_end_date}
+    AND pol.expiration_date > ${analysis_end_date}
+    AND pol.status = 'active'
+    ${pol_lob}
+''

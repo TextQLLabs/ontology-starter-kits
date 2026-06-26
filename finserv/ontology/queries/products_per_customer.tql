@@ -1,0 +1,36 @@
+-- products_per_customer.tql — cross-sell depth (governed): distinct product families per customer.
+-- Higher = deeper relationship. Counts open accounts grouped into families (Deposits/Lending/Cards).
+-- Dialect: DUCKDB (validated warehouse). ✅ validated 2026-06-12 via fde-workbench:
+--   family mapping updated — product_type is granular (checking/savings/time_deposit roll up to
+--   Deposits); open = closed_date IS NULL; customer has no region (param unbacked; `state` exists).
+
+params {
+  region: String?    -- ⚠️ unbacked in validated warehouse (use c.state for geography)
+}
+
+let
+  region_filter = if region == null then sql"" else sql"AND c.region = ${region}"
+
+in sql''
+  WITH per_customer AS (
+    SELECT a.customer_id,
+           COUNT(DISTINCT
+             CASE
+               WHEN p.product_type IN ('checking', 'savings', 'time_deposit') THEN 'Deposits'
+               WHEN p.product_type = 'loan' THEN 'Lending'
+               WHEN p.product_type = 'card' THEN 'Cards'
+               ELSE 'Other' END
+           ) AS product_families
+    FROM core.account a
+    JOIN core.product p ON p.product_id = a.product_id
+    JOIN core.customer c ON c.customer_id = a.customer_id
+    WHERE a.closed_date IS NULL
+      ${region_filter}
+    GROUP BY a.customer_id
+  )
+  SELECT COUNT(*)                          AS customers,
+         AVG(product_families)             AS avg_products_per_customer,
+         SUM(CASE WHEN product_families >= 2 THEN 1 ELSE 0 END) * 1.0
+           / NULLIF(COUNT(*), 0)           AS pct_multi_product
+  FROM per_customer
+''

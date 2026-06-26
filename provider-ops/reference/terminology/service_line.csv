@@ -1,0 +1,15 @@
+key,service_line,description
+cardiology,Cardiovascular,Cardiology / cardiac care
+cardiac_surgery,Cardiovascular,Cardiac surgery
+orthopedics,Orthopedics,Orthopedic surgery & care
+neurology,Neurosciences,Neurology
+neurosurgery,Neurosciences,Neurosurgery
+oncology,Oncology,Medical & surgical oncology
+obstetrics,Women's & Children's,Obstetrics / labor & delivery
+pediatrics,Women's & Children's,Pediatrics
+general_surgery,General Surgery,General surgery
+pulmonology,Medical,Pulmonary / respiratory
+nephrology,Medical,Renal / nephrology
+hospital_medicine,Medical,Hospitalist / internal medicine
+emergency,Emergency,Emergency medicine
+behavioral_health,Behavioral Health,Psychiatry / behavioral health

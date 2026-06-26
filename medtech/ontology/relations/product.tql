@@ -1,0 +1,14 @@
+-- relations/product.tql — Product (SKU). Backing: schema.tql `product`.
+-- One row per product / SKU. The catalog grain for revenue, attach, and class rollups.
+
+let source = sql"${product}"
+
+-- Expected columns (alias `p`):
+--   product_id         join key (PK)
+--   product_family     marketed family / platform
+--   product_line       sub-line within a family
+--   category           'capital' | 'consumable' | 'service' (joins product_category_ref)
+--   device_class       'I' | 'II' | 'III' (FDA risk class; joins device_class_ref)
+
+let is_capital    = sql"p.category = 'capital'"
+let is_consumable = sql"p.category = 'consumable'"

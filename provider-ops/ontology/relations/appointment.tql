@@ -1,0 +1,12 @@
+-- relations/appointment.tql — ambulatory appointment. Backing: schema.tql `appointment`.
+-- One row per scheduled appointment. Grain for access / no-show.
+
+let source = sql"${appointment}"
+
+-- Expected columns (alias `a`):
+--   appointment_id  join key (PK)
+--   patient_id      FK -> patient
+--   provider_id     FK -> provider
+--   department_id   FK -> department
+--   scheduled_ts    appointment slot timestamp
+--   status          'arrived' | 'no_show' | 'cancelled' | 'bumped'

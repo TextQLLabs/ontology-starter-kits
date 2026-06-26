@@ -1,0 +1,10 @@
+-- relations/account.tql — customer Account. Backing: schema.tql `account`.
+-- One row per customer account (the buying/installed entity). The grain for segment + geography cuts.
+
+let source = sql"${account}"
+
+-- Expected columns (alias `a`):
+--   account_id         join key (PK)
+--   account_type       'hospital' | 'idn' | 'clinic' | 'lab'
+--   segment            commercial segment / tier
+--   region             geographic region (territory rollup)

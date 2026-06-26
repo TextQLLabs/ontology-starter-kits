@@ -1,0 +1,19 @@
+-- assay_mix.tql — assay portfolio mix (governed). See notes/glossary.md.
+-- Count + share of assays by type (WGS/WES/panel/RNA). The lab-portfolio composition.
+-- Backings: ${assay}.
+
+params {}
+
+in sql''
+  WITH m AS (
+    SELECT a.assay_type, COUNT(*) AS n
+    FROM ${assay} a
+    GROUP BY a.assay_type
+  )
+  SELECT
+    assay_type,
+    n                                            AS assays,
+    n * 1.0 / NULLIF((SELECT SUM(n) FROM m), 0)  AS share
+  FROM m
+  ORDER BY n DESC
+''

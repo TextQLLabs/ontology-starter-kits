@@ -1,0 +1,21 @@
+-- relations/transaction.tql — the Transaction/posting fact. Backing: schema.tql `transaction`.
+-- One row per posting. Drives transaction volume, spend, interchange, fraud, MCC analysis.
+
+let source = sql"core.transaction"
+
+-- Stable columns (✅ validated 2026-06-12 via fde-workbench introspect_schema):
+--   transaction_id     PK
+--   account_id         FK -> account
+--   customer_id        FK -> customer (denormalized — present in the validated warehouse)
+--   txn_date           posting date
+--   amount             magnitude + direction
+--   direction          'debit' | 'credit'
+--   mcc                merchant category code (ISO 18245), VARCHAR already 4-char -> dimensions/merchant.tql
+--   merchant_id        FK -> merchant
+--   channel            'branch' | 'online' | 'mobile' | 'atm' | 'card'
+--   fraud_flag         BOOLEAN, TRUE = confirmed fraud
+--   ❌ missing vs assumed model: status (all rows are posted), currency
+
+let is_posted   = sql"TRUE"   -- no status column in validated warehouse; every row is a posted txn
+let spend_amount = sql"ABS(t.amount)"            -- magnitude for spend/volume
+let mcc_norm    = sql"LPAD(CAST(t.mcc AS VARCHAR), 4, '0')"   -- normalize MCC to 4 chars

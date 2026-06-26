@@ -1,0 +1,21 @@
+-- site_activation.tql — site activation progress + slippage (governed). See notes/glossary.md.
+-- Activated / total sites, and average activation slippage (actual − planned, days). Startup-speed
+-- metric. Backings: ${site}.
+
+params {
+  study_id: String?
+}
+
+let
+  study_filter = if study_id == null then sql"" else sql"WHERE si.study_id = ${study_id}"
+
+in sql''
+  SELECT
+    COUNT(*)                                                          AS sites,
+    SUM(CASE WHEN si.activation_date IS NOT NULL THEN 1 ELSE 0 END)   AS activated_sites,
+    SUM(CASE WHEN si.activation_date IS NOT NULL THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                           AS activation_rate,
+    AVG(DATEDIFF(si.activation_date, si.planned_activation_date))     AS avg_activation_slip_days
+  FROM ${site} si
+  ${study_filter}
+''

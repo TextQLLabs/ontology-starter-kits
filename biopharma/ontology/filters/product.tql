@@ -1,0 +1,13 @@
+-- filters/product.tql — reusable product/prescriber filter predicates. Pair with dimensions/product
+-- + dimensions/hcp. Scope a question to a brand, therapeutic area, market, or prescriber tier.
+
+-- ── Product / market (product alias `pr`) ────────────────────────────────────────
+let own_only      = sql"pr.is_own = TRUE"
+let in_ta         = (ta: String) -> sql"pr.therapeutic_area = ${ta}"
+let in_market     = (mkt: String) -> sql"pr.market_id = ${mkt}"
+let is_brand      = (brand: String) -> sql"pr.brand = ${brand}"
+
+-- ── Prescriber (hcp alias `h`) ────────────────────────────────────────────────────
+let high_decile   = sql"h.decile >= 8"
+let is_target     = sql"h.target_tier IS NOT NULL AND h.target_tier <> 'no_see'"
+let in_specialty  = (spec: String) -> sql"h.specialty = ${spec}"

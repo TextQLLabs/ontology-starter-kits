@@ -1,0 +1,12 @@
+gics_sector,sector_name,sector_group
+10,Energy,sensitive
+15,Materials,cyclical
+20,Industrials,cyclical
+25,Consumer Discretionary,cyclical
+30,Consumer Staples,defensive
+35,Health Care,defensive
+40,Financials,cyclical
+45,Information Technology,sensitive
+50,Communication Services,sensitive
+55,Utilities,defensive
+60,Real Estate,cyclical

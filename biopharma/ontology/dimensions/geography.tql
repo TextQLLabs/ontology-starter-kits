@@ -1,0 +1,7 @@
+-- dimensions/geography.tql — territory / region grouping. Backing: relations/territory.tql (`t`).
+-- Territory is the field-force unit; roll up to region for area views. Sales align to territory;
+-- HCPs align to territory via hcp.territory_id.
+
+let territory = sql"t.territory_id"
+let region    = sql"t.region"
+let geography = sql"t.geography"

@@ -1,0 +1,32 @@
+-- client_attrition.tql — accounts and AUM lost in a window (governed). See notes/glossary.md.
+-- basis="account" counts closed accounts; basis="aum" sums their last known market value (the
+-- dollar weight of attrition — what management actually cares about).
+-- Backings: ${account}, ${account_value}.
+-- Governance: suppress cells below min_cell_size; never emit client identifiers (governance-mnpi-pii.md).
+-- ⚠️ DATED vs UNDATED closure: this surface assumes a real close_date. Some warehouses model
+--    closure as an UNDATED status flag (e.g. status='CLOSED') — then windowed attrition is
+--    impossible and you count by status, or derive churn from accounts present at window start but
+--    absent at window end (the account_value series). Confirm on discovery (validation/schema-mapping.md).
+
+params {
+  basis: Set<"account" | "aum"> = ["account"]
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+let
+  closed_filter = sql"a.close_date BETWEEN DATE ${window_start} AND DATE ${window_end}"
+  measure = matchSet basis {
+    "account" -> sql"COUNT(*)"
+    -- last known value of each closed account (its most recent valuation on/before close)
+    "aum"     -> sql"SUM((SELECT av.market_value FROM ${account_value} av WHERE av.account_id = a.account_id AND av.as_of_date <= a.close_date ORDER BY av.as_of_date DESC LIMIT 1))"
+  }
+
+in sql''
+  SELECT
+    ${measure}                     AS attrition,
+    COUNT(*)                       AS closed_accounts,
+    COUNT(DISTINCT a.client_id)    AS clients_affected
+  FROM ${account} a
+  WHERE ${closed_filter}
+''

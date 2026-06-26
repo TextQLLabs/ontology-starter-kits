@@ -1,0 +1,26 @@
+-- rx_volume.tql — prescription volume (governed). See notes/rx-metrics.md.
+-- TRx (total), NRx (new), NBRx (new-to-brand), units for OUR products over a period. The core
+-- demand measure. Backings: ${rx}, ${product}.
+-- ⚠️ Rx data is typically licensed (IQVIA/Symphony) — structural here (LICENSING.md).
+
+params {
+  period_start: String = "2024-01-01"
+  period_end:   String = "2024-12-31"
+  therapeutic_area: String?
+}
+
+let
+  ta_filter = if therapeutic_area == null then sql"" else sql"AND pr.therapeutic_area = ${therapeutic_area}"
+
+in sql''
+  SELECT
+    SUM(rx.trx)   AS trx,
+    SUM(rx.nrx)   AS nrx,
+    SUM(rx.nbrx)  AS nbrx,
+    SUM(rx.units) AS units
+  FROM ${rx} rx
+  JOIN ${product} pr ON pr.product_id = rx.product_id
+  WHERE rx.period_month BETWEEN DATE ${period_start} AND DATE ${period_end}
+    AND pr.is_own = TRUE
+    ${ta_filter}
+''

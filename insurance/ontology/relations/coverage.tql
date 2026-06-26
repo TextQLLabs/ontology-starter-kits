@@ -1,0 +1,16 @@
+-- relations/coverage.tql — coverage lines on a policy. Backing: schema.tql `coverage`.
+-- One row per coverage/peril on a policy (a policy can carry several). Drives limit/deductible and
+-- peril-level exposure analysis.
+--
+-- ⚠️ GRAIN: a policy has MANY coverages. Joining coverage to a policy-grain count multiplies
+--    policies by their coverage count — anchor on policy for policy counts, on coverage for
+--    peril/limit analysis (notes/grain.md).
+
+let source = sql"${coverage}"
+
+-- Expected columns (alias `cov`):
+--   coverage_id        join key (PK)
+--   policy_id          FK -> policy
+--   peril              covered peril / cause (joins peril_ref)
+--   coverage_limit     max payable
+--   deductible         retained by insured

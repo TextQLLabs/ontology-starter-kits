@@ -1,0 +1,16 @@
+peril,peril_group,is_catastrophe
+wind,weather,true
+hail,weather,true
+flood,weather,true
+hurricane,weather,true
+wildfire,weather,true
+lightning,weather,false
+water_damage,water,false
+fire,fire,false
+theft,crime,false
+vandalism,crime,false
+collision,auto,false
+bodily_injury,liability,false
+property_damage,liability,false
+medical,liability,false
+other,other,false

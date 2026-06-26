@@ -1,0 +1,11 @@
+-- relations/department.tql — Department / unit. Backing: schema.tql `department`. One row per department.
+-- The service-line bridge: encounters and appointments roll up to a service line through here.
+
+let source = sql"${department}"
+
+-- Expected columns (alias `d`):
+--   department_id  join key (PK)
+--   facility_id    FK -> facility
+--   dept_type      'ip' | 'ed' | 'or' | 'clinic' | ...
+--   service_line   clinical service line (cardiology, ortho, …) — see notes/service-line.md
+--   cost_center

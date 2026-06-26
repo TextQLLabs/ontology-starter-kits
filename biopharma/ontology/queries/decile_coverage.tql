@@ -1,0 +1,21 @@
+-- decile_coverage.tql — high-value prescriber coverage (governed). See notes/targeting.md.
+-- Of high-decile prescribers (decile 8-10, the highest-volume), the share writing ≥1 Rx of our
+-- product in the period. Targeting effectiveness — are we winning where the volume is?
+-- Backings: ${hcp}, ${rx}, ${product}.
+
+params {
+  period_start: String = "2024-01-01"
+  period_end:   String = "2024-12-31"
+  min_decile: Int = 8
+}
+
+let
+  high_decile = sql"(SELECT COUNT(DISTINCT h.hcp_id) FROM ${hcp} h WHERE h.decile >= ${min_decile})"
+  writers = sql"(SELECT COUNT(DISTINCT rx.hcp_id) FROM ${rx} rx JOIN ${product} pr ON pr.product_id = rx.product_id JOIN ${hcp} h ON h.hcp_id = rx.hcp_id WHERE pr.is_own = TRUE AND h.decile >= ${min_decile} AND rx.trx > 0 AND rx.period_month BETWEEN DATE ${period_start} AND DATE ${period_end})"
+
+in sql''
+  SELECT
+    ${high_decile}                            AS high_decile_prescribers,
+    ${writers}                                AS high_decile_writers,
+    ${writers} * 1.0 / NULLIF(${high_decile}, 0) AS decile_coverage
+''

@@ -1,0 +1,21 @@
+-- pathogenic_variant_rate.tql — diagnostic yield (governed). See notes/variant-analysis.md.
+-- % of sequenced samples with ≥1 PASS pathogenic / likely-pathogenic variant (a reportable
+-- finding). The clinical "positive rate" / diagnostic yield. Backings: ${variant}, ${sample}.
+-- ⚠️ Aggregate only — never list subject-linked pathogenic calls without authorization
+--    (notes/governance-genomic-pii.md). Significance is versioned (notes/coding-tuple.md).
+
+params {
+  gene_symbol: String?    -- optional: restrict to a gene of interest (named to avoid shadowing any `gene` backing)
+}
+
+let
+  gene_filter = if gene_symbol == null then sql"" else sql"AND v.gene_symbol = ${gene_symbol}"
+  samples_with_path = sql"(SELECT COUNT(DISTINCT v.sample_id) FROM ${variant} v WHERE v.filter = 'PASS' AND v.clinical_significance IN ('pathogenic','likely_pathogenic') ${gene_filter})"
+  sequenced = sql"(SELECT COUNT(*) FROM ${sample} sa WHERE sa.status IN ('sequenced','reported'))"
+
+in sql''
+  SELECT
+    ${samples_with_path}                               AS samples_with_pathogenic,
+    ${sequenced}                                       AS sequenced_samples,
+    ${samples_with_path} * 1.0 / NULLIF(${sequenced}, 0) AS pathogenic_variant_rate
+''

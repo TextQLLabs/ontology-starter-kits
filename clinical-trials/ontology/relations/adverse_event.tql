@@ -1,0 +1,21 @@
+-- relations/adverse_event.tql — Adverse Event (AE). Backing: schema.tql `adverse_event`.
+-- One row per AE. Source for AE rate, SAE rate, safety signals.
+--
+-- ⚠️ AE terms are coded in MedDRA (LICENSED — the clinical analog of CPT/SNOMED). Modeled
+--    structurally; source the MedDRA dictionary from the customer's licensed feed (LICENSING.md).
+-- ⚠️ Arm-level AE analysis can unblind — gate (notes/governance-blinding-pii.md §2).
+
+let source = sql"${adverse_event}"
+
+-- Expected columns (alias `ae`):
+--   ae_id              join key (PK)
+--   subject_id         FK -> subject
+--   ae_term            verbatim/preferred term (joins meddra_soc for System Organ Class)
+--   start_date         onset
+--   severity           CTCAE grade 1-5 (joins ctcae_ref)
+--   serious            SAE flag (TRUE = serious — expedited reporting)
+--   related            causality to study treatment ('related'/'not_related'/'possible')
+--   outcome            'recovered' | 'ongoing' | 'fatal' | … (verify)
+
+let is_serious = sql"ae.serious = TRUE"
+let is_severe  = sql"ae.severity >= 3"          -- CTCAE grade 3+ (severe/life-threatening/death)

@@ -1,0 +1,4 @@
+device_class,risk,description
+I,low,Class I — low risk; general controls (21 CFR 860). Most exempt from premarket notification (e.g. bandages, exam gloves).
+II,moderate,Class II — moderate risk; general + special controls (21 CFR 860). Most require 510(k) clearance (e.g. infusion pumps, imaging systems).
+III,high,Class III — high risk; supports/sustains life or substantial injury potential (21 CFR 860). Requires premarket approval (PMA) (e.g. implantable devices).

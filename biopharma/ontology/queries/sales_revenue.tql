@@ -1,0 +1,24 @@
+-- sales_revenue.tql — gross & net sales (governed). See notes/gross-to-net.md.
+-- Units, gross (WAC list-price) and net (after gross-to-net deductions) sales for our products.
+-- Backings: ${sales}, ${product}.
+
+params {
+  period_start: String = "2024-01-01"
+  period_end:   String = "2024-12-31"
+  therapeutic_area: String?
+}
+
+let
+  ta_filter = if therapeutic_area == null then sql"" else sql"AND pr.therapeutic_area = ${therapeutic_area}"
+
+in sql''
+  SELECT
+    SUM(s.units)        AS units,
+    SUM(s.gross_sales)  AS gross_sales,
+    SUM(s.net_sales)    AS net_sales
+  FROM ${sales} s
+  JOIN ${product} pr ON pr.product_id = s.product_id
+  WHERE s.period_month BETWEEN DATE ${period_start} AND DATE ${period_end}
+    AND pr.is_own = TRUE
+    ${ta_filter}
+''

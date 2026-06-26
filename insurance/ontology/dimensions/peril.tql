@@ -1,0 +1,13 @@
+-- dimensions/peril.tql — peril / cause-of-loss grouping. Backing: relations/claim.tql (`clm`) or
+-- relations/coverage.tql (`cov`) + terminology peril_ref.
+--
+-- Rolls a granular cause-of-loss up to a peril group (e.g. wind/hail/flood -> weather; theft/
+-- vandalism -> crime). The "ICD-10 analog" for insurance — analyze peril GROUPS, not raw causes.
+-- JOIN ${peril_ref} pl ON pl.peril = clm.cause_of_loss
+--
+-- ⚠️ ISO peril codes + PCS catastrophe codes are LICENSED — ship the public grouping structure,
+--    source the per-claim catastrophe tag from the customer's licensed feed (LICENSING.md).
+
+let cause_of_loss = sql"clm.cause_of_loss"
+let peril_group   = sql"pl.peril_group"
+let is_catastrophe = sql"pl.is_catastrophe"          -- weather/cat aggregation (structural)

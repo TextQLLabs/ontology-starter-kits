@@ -1,0 +1,37 @@
+-- readmission_rate.tql — 30-day all-cause readmission (governed, operational). See notes/readmission-operational.md.
+-- Of inpatient discharges in the window (index), the share followed by ANOTHER inpatient admission
+-- for the same patient within `days` (default 30). Operational definition — NOT the payer/CMS
+-- risk-adjusted measure (that lives in the healthcare-payer sibling). Backings: ${encounter}.
+
+params {
+  days:         Int    = 30
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+-- ⚠️ Dialect: `date_add(date, n)` is Spark/Databricks; on Redshift use DATEADD(day, ${days}, ...),
+--    on BigQuery DATE_ADD(d, INTERVAL ${days} DAY). Index excludes deaths (disposition='expired').
+in sql''
+  WITH idx AS (
+    SELECT e.patient_id, e.encounter_id, e.discharge_ts
+    FROM ${encounter} e
+    WHERE e.encounter_type = 'inpatient'
+      AND e.discharge_ts IS NOT NULL
+      AND e.discharge_disposition <> 'expired'
+      AND CAST(e.discharge_ts AS DATE) BETWEEN DATE ${window_start} AND DATE ${window_end}
+  ),
+  readmit AS (
+    SELECT DISTINCT i.encounter_id
+    FROM idx i
+    JOIN ${encounter} r
+      ON r.patient_id = i.patient_id
+     AND r.encounter_type = 'inpatient'
+     AND r.admit_ts > i.discharge_ts
+     AND CAST(r.admit_ts AS DATE) <= date_add(CAST(i.discharge_ts AS DATE), ${days})
+  )
+  SELECT
+    COUNT(*)                                                  AS index_discharges,
+    (SELECT COUNT(*) FROM readmit)                            AS readmissions,
+    (SELECT COUNT(*) FROM readmit) * 1.0 / NULLIF(COUNT(*), 0) AS readmission_rate
+  FROM idx
+''

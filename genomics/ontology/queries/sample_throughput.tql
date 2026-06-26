@@ -1,0 +1,17 @@
+-- sample_throughput.tql — lab throughput (governed). See notes/lab-ops.md.
+-- Samples received in a window, and how many reached 'reported' vs 'failed'. The lab-volume KPI.
+-- Backings: ${sample}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    COUNT(*)                                                       AS samples_received,
+    SUM(CASE WHEN sa.status = 'reported' THEN 1 ELSE 0 END)        AS samples_reported,
+    SUM(CASE WHEN sa.status = 'failed'   THEN 1 ELSE 0 END)        AS samples_failed
+  FROM ${sample} sa
+  WHERE sa.received_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

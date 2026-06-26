@@ -1,0 +1,26 @@
+-- length_of_stay.tql — average length of stay (governed). See notes/los-definition.md.
+-- ALOS for discharged encounters of a given type (default inpatient), over a discharge window.
+-- The core throughput/capacity metric. Backings: ${encounter}, ${department}.
+
+params {
+  encounter_type: String = "inpatient"
+  service_line:   String?
+  window_start:   String = "2024-01-01"
+  window_end:     String = "2024-12-31"
+}
+
+let
+  sl_filter = if service_line == null then sql"" else sql"AND d.service_line = ${service_line}"
+
+in sql''
+  SELECT
+    COUNT(*)              AS discharges,
+    AVG(e.los_days)       AS avg_los_days,
+    SUM(e.los_days)       AS total_patient_days
+  FROM ${encounter} e
+  JOIN ${department} d ON d.department_id = e.department_id
+  WHERE e.encounter_type = ${encounter_type}
+    AND e.discharge_ts IS NOT NULL
+    AND CAST(e.discharge_ts AS DATE) BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${sl_filter}
+''

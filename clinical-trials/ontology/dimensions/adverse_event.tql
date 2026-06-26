@@ -1,0 +1,10 @@
+-- dimensions/adverse_event.tql — AE grouping. Backing: relations/adverse_event.tql (`ae`) + terminology.
+-- System Organ Class (MedDRA) and CTCAE severity grade are the safety cuts.
+-- JOIN ${soc_ref} soc ON soc.ae_term = ae.ae_term ; JOIN ${ctcae_ref} g ON g.grade = ae.severity.
+-- ⚠️ MedDRA SOC mapping is licensed (structure only); CTCAE grade scale is public.
+
+let soc          = sql"soc.system_organ_class"
+let severity_grade = sql"ae.severity"               -- CTCAE 1-5
+let severity_label = sql"g.grade_label"             -- mild / moderate / severe / life-threatening / death
+let is_serious   = sql"ae.serious"
+let is_severe    = sql"(ae.severity >= 3)"

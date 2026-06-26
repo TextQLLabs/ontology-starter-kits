@@ -1,0 +1,8 @@
+-- dimensions/study.tql — study grouping. Backing: relations/study.tql (`st`) + terminology.
+-- Phase and therapeutic area are the primary cuts. JOIN ${phase_ref} ph ON ph.phase = st.phase.
+
+let phase            = sql"st.phase"
+let phase_ordinal    = sql"ph.phase_ordinal"        -- 1..4 for sorting
+let therapeutic_area = sql"st.therapeutic_area"
+let indication       = sql"st.indication"
+let status           = sql"st.status"

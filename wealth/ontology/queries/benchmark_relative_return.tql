@@ -1,0 +1,41 @@
+-- benchmark_relative_return.tql — active return (governed). See notes/return-definition.md.
+-- Active return = portfolio return − benchmark return over the same window. Portfolio uses
+-- Modified Dietz at book level (consistent with time_weighted_return's money_weighted arm);
+-- benchmark cumulates its period returns geometrically.
+-- Backings: ${account_value}, ${account}, ${benchmark_return}.
+-- ⚠️ The benchmark assignment must match the mandate, and cadences must align (relations/benchmark.tql).
+
+params {
+  benchmark_id: String
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  WITH series AS (
+    SELECT av.as_of_date,
+           SUM(av.market_value)      AS mv,
+           SUM(av.net_external_flow) AS flow
+    FROM ${account_value} av
+    JOIN ${account} a ON a.account_id = av.account_id
+    WHERE av.as_of_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    GROUP BY av.as_of_date
+  ),
+  port AS (
+    SELECT
+      (SELECT mv FROM series ORDER BY as_of_date ASC  LIMIT 1) AS mv_begin,
+      (SELECT mv FROM series ORDER BY as_of_date DESC LIMIT 1) AS mv_end,
+      (SELECT SUM(flow) FROM series)                          AS total_flow
+  ),
+  bench AS (
+    SELECT EXP(SUM(LN(1 + br.period_return))) - 1 AS r
+    FROM ${benchmark_return} br
+    WHERE br.benchmark_id = ${benchmark_id}
+      AND br.as_of_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+  )
+  SELECT
+    (SELECT (mv_end - mv_begin - total_flow) / NULLIF(mv_begin + 0.5 * total_flow, 0) FROM port) AS portfolio_return,
+    (SELECT r FROM bench)                                                                        AS benchmark_return,
+    (SELECT (mv_end - mv_begin - total_flow) / NULLIF(mv_begin + 0.5 * total_flow, 0) FROM port)
+      - (SELECT r FROM bench)                                                                    AS active_return
+''

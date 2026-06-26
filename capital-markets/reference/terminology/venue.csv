@@ -1,0 +1,12 @@
+venue,venue_type,mic_region
+XNYS,lit,AMER
+XNAS,lit,AMER
+BATS,lit,AMER
+XLON,lit,EMEA
+XETR,lit,EMEA
+XTKS,lit,APAC
+SIGMA_X,dark,AMER
+UBS_ATS,dark,AMER
+TURQUOISE,dark,EMEA
+OTC,OTC,GLOBAL
+RFQ,OTC,GLOBAL

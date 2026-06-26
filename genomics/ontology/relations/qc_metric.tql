@@ -1,0 +1,16 @@
+-- relations/qc_metric.tql — per-sample QC metrics. Backing: schema.tql `qc_metric`.
+-- One row per sample (or assay). Source for QC pass rate, call rate, coverage, rerun triggers.
+
+let source = sql"${qc_metric}"
+
+-- Expected columns (alias `qc`):
+--   sample_id          join key
+--   mean_coverage      average depth (e.g. 30x WGS, 100x+ panel)
+--   call_rate          fraction of targeted sites confidently genotyped (0-1)
+--   q30_pct            % bases ≥ Q30 (base-quality)
+--   contamination_pct  estimated cross-sample contamination
+--   qc_status          'pass' | 'fail' | 'warn' (verify)
+--   result_date        QC/result completion (TAT end)
+
+let is_pass = sql"qc.qc_status = 'pass'"
+let is_fail = sql"qc.qc_status = 'fail'"

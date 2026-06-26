@@ -1,0 +1,22 @@
+-- filters/security.tql — reusable instrument filter predicates. Pair with dimensions/asset_class
+-- + dimensions/sector. The safe way to scope a holdings/allocation question to a slice of the book
+-- without hand-typing tickers. Security fact alias = `s`.
+
+-- ── By asset class (the cross-asset cut) ─────────────────────────────────────────
+let in_asset_class = (cls: Set<"equity" | "fixed_income" | "cash" | "alternatives" | "real_assets">) ->
+  matchSet cls {
+    "equity"        -> sql"s.asset_class = 'equity'"
+    "fixed_income"  -> sql"s.asset_class = 'fixed_income'"
+    "cash"          -> sql"s.asset_class = 'cash'"
+    "alternatives"  -> sql"s.asset_class = 'alternatives'"
+    "real_assets"   -> sql"s.asset_class = 'real_assets'"
+  }
+
+-- ── By GICS sector (equities; needs the licensed mapping populated) ───────────────
+-- in_gics_sector("45") -> Information Technology. Joins ${gics_ref} g for the name.
+let in_gics_sector = (sector: String) -> sql"s.gics_sector = ${sector}"
+
+-- ── By identifier (always the NORMALIZED, license-clean id) ───────────────────────
+-- Resolve a name to a FIGI upstream; filter on FIGI, never a typed ticker (notes/coding-tuple.md).
+let has_figi    = (figi: String) -> sql"s.figi = ${figi}"
+let has_figi_in = (figis: List<String>) -> sql"s.figi IN (${figis})"

@@ -1,0 +1,12 @@
+-- relations/charge.tql — revenue-cycle charge/line. Backing: schema.tql `charge`.
+-- One row per charge or rev-cycle transaction line. Grain for denial / clean-claim analysis.
+
+let source = sql"${charge}"
+
+-- Expected columns (alias `c`):
+--   encounter_id   FK -> encounter
+--   post_date      posting date (window key)
+--   billed_amount  gross charge amount
+--   paid_amount    amount paid
+--   payer_type     'medicare' | 'medicaid' | 'commercial' | 'self_pay' | ...
+--   denial_flag    boolean — true if the line was denied

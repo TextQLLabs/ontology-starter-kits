@@ -1,0 +1,14 @@
+-- dimensions/sector.tql — GICS sector grouping (equities). Backing: relations/security.tql (`s`)
+-- + terminology gics_ref (schema.tql).
+--
+-- GICS hierarchy: Sector (11) -> Industry Group (25) -> Industry (74) -> Sub-Industry (163).
+-- The STRUCTURE/names are public; the security->GICS mapping is LICENSED (MSCI/S&P) — ship it
+-- structurally, source the per-security code from the customer's licensed feed. See LICENSING.md.
+-- JOIN ${gics_ref} g ON g.gics_sector = s.gics_sector
+
+let gics_sector   = sql"s.gics_sector"
+let sector_name   = sql"g.sector_name"
+let sector_group  = sql"g.sector_group"          -- cyclical vs defensive vs sensitive (public rollup)
+
+-- Issuer-level (non-equity) classification falls back to issuer industry — see dimensions/asset_class
+-- for the cross-asset cut; GICS applies to equities.

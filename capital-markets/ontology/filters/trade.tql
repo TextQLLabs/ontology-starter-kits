@@ -1,0 +1,10 @@
+-- filters/trade.tql — sell-side trading predicates. Composed by trading-volume / exposure surfaces.
+-- `of_asset_class` / `of_desk` assume the fact is joined to ${instrument} i / ${book} b respectively.
+
+let of_asset_class = (v: String) -> sql"i.asset_class = ${v}"
+let of_desk        = (v: String) -> sql"b.desk = ${v}"
+let of_side        = (v: String) -> sql"t.side = ${v}"      -- 'buy' | 'sell'
+
+-- position-level long/short predicates (market_value is SIGNED: + long / − short).
+let long_only  = sql"pos.market_value > 0"
+let short_only = sql"pos.market_value < 0"

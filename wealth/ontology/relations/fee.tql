@@ -1,0 +1,14 @@
+-- relations/fee.tql — fee charges. Backing: schema.tql `fee`.
+-- One row per fee posting. Numerator for effective-fee-rate (revenue yield on AUM).
+
+let source = sql"${fee}"
+
+-- Expected columns (alias `f`):
+--   account_id        join key
+--   fee_date          charge date
+--   fee_amount        amount charged (account base currency)
+--   fee_type          'advisory' | 'management' | 'performance' | 'custody' (verify)
+--
+-- ⚠️ Performance fees are lumpy (period-end crystallization) — annualizing a single quarter's
+--    fee overstates the run-rate. Note the basis when reporting (notes/fee-definition.md).
+let is_recurring = sql"f.fee_type IN ('advisory', 'management')"

@@ -1,0 +1,11 @@
+-- relations/pnl.tql — daily P&L. Backing: schema.tql `pnl`.
+-- One row per book / pnl_date. The grain for trading P&L + P&L volatility.
+
+let source = sql"${pnl}"
+
+-- Expected columns (alias `p`):
+--   book_id            FK -> book
+--   pnl_date           P&L date
+--   trading_pnl        total trading P&L for the day
+--   realized_pnl       realized component
+--   unrealized_pnl     unrealized (mark-to-market) component

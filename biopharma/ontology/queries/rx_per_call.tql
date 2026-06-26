@@ -1,0 +1,19 @@
+-- rx_per_call.tql — call effectiveness (governed). See notes/targeting.md.
+-- TRx of our products / details delivered, over the period. A promotional-response proxy (not
+-- causal — pair with controls). Backings: ${rx}, ${call_activity}, ${product}.
+
+params {
+  period_start: String = "2024-01-01"
+  period_end:   String = "2024-12-31"
+}
+
+let
+  trx   = sql"(SELECT SUM(rx.trx) FROM ${rx} rx JOIN ${product} pr ON pr.product_id = rx.product_id WHERE pr.is_own = TRUE AND rx.period_month BETWEEN DATE ${period_start} AND DATE ${period_end})"
+  calls = sql"(SELECT COUNT(*) FROM ${call_activity} ca JOIN ${product} pr ON pr.product_id = ca.product_id WHERE pr.is_own = TRUE AND ca.call_date BETWEEN DATE ${period_start} AND DATE ${period_end})"
+
+in sql''
+  SELECT
+    ${trx}                          AS trx,
+    ${calls}                        AS calls,
+    ${trx} * 1.0 / NULLIF(${calls}, 0) AS rx_per_call
+''

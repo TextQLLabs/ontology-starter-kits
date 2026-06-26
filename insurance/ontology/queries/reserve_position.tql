@@ -1,0 +1,29 @@
+-- reserve_position.tql — case reserves & incurred position (governed). See notes/reserve-definition.md.
+-- Case reserves outstanding, paid-to-date, incurred, and the reserve ratio (reserves / incurred).
+-- Backings: ${claim}.
+-- ⚠️ Case reserves are the adjuster's estimate; they EXCLUDE IBNR (incurred-but-not-reported), an
+--    actuarial estimate not in raw claims. This surface is case-incurred, not ultimate.
+
+params {
+  scope: Set<"open" | "all"> = ["open"]
+  line_of_business: String?
+}
+
+let
+  status_filter = matchSet scope {
+    "open" -> sql"AND clm.status = 'open'"
+    "all"  -> sql""
+  }
+  clm_lob = if line_of_business == null then sql"" else sql"AND clm.line_of_business = ${line_of_business}"
+
+in sql''
+  SELECT
+    SUM(clm.case_reserve)                  AS case_reserves,
+    SUM(clm.paid_loss)                     AS paid_to_date,
+    SUM(clm.paid_loss + clm.case_reserve)  AS incurred,
+    (SUM(clm.case_reserve)) * 1.0 / NULLIF(SUM(clm.paid_loss + clm.case_reserve), 0) AS reserve_ratio
+  FROM ${claim} clm
+  WHERE 1=1
+    ${status_filter}
+    ${clm_lob}
+''

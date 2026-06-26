@@ -1,0 +1,55 @@
+-- schema.tql — THE PHYSICAL MAPPING LAYER. Edit this one file to re-point the ontology at a
+-- different custody / portfolio-accounting / book-of-record warehouse. Every relation, dimension,
+-- and query references these logical names via `${name}`; nothing outside this file (and
+-- `databases/`) may name a physical table. See MIGRATION.md + run validation/validate_tql.py.
+--
+-- ── Resolution rule ───────────────────────────────────────────────────────────
+-- A `${name}` resolves first against local `let` bindings in the file, then params/lambda args,
+-- then the backings declared here. validate_tql.py renders every surface with these backings and
+-- checks each referenced column against the live information_schema. Run it after ANY edit here.
+--
+-- ── Current backing: the reference model ───────────────────────────────────────
+-- Authored against a generic WEALTH / ASSET-MANAGEMENT book-of-record (custody + portfolio
+-- accounting), ANSI SQL. Grain join keys: client_id (party), account_id (portfolio),
+-- security_id (instrument). ✅ Validated 2026-06-17 on a synthetic wealth warehouse (Databricks
+-- star schema) — 7/9 surfaces pinned; see validation/golden-queries.md + validation/schema-mapping.md
+-- for the exact dim_*/fact_* backings used. This default points at the GENERIC reference model;
+-- repoint per MIGRATION.md.
+
+-- ── Parties ────────────────────────────────────────────────────────────────────
+let client        = sql"custody.client"          -- 1 row / client (retail investor or institution). PK client_id; household_id; segment
+let advisor       = sql"custody.advisor"          -- 1 row / advisor or portfolio manager. PK advisor_id; team, office
+-- household_grain: ONE ROW PER (household, client) for relationship-level AUM. The reference
+-- model derives it from client; if your warehouse has a household master, repoint this one line.
+-- Contract: exposes household_id, client_id. (Identity resolution: notes/identity-resolution.md)
+let household_grain = sql"(SELECT DISTINCT household_id, client_id FROM custody.client)"
+
+-- ── Accounts / portfolios ────────────────────────────────────────────────────────
+let account       = sql"custody.account"          -- 1 row / portfolio. PK account_id; FK client_id, advisor_id; account_type, custodian, open/close/inception dates, mandate, target_model_id
+let account_value = sql"custody.account_value"     -- 1 row / account / valuation date. market_value, net_external_flow (THE series for AUM + time-weighted return)
+
+-- ── Instruments & holdings ───────────────────────────────────────────────────────
+let security      = sql"custody.security"         -- security master. PK security_id; figi, cusip, isin, ticker; asset_class, gics_sector, issuer_id, currency
+let position      = sql"custody.position"         -- 1 row / account / security / as_of_date. quantity, market_value, cost_basis, as_of_date
+let transaction   = sql"custody.transaction"      -- trades + cash flows. account_id, security_id, txn_type, trade_date, settle_date, quantity, gross_amount, price, flow_type
+let price         = sql"custody.price"            -- security price history. security_id, price_date, close_price, currency
+
+-- ── Performance & benchmarks ─────────────────────────────────────────────────────
+let benchmark     = sql"custody.benchmark"        -- benchmark catalog. PK benchmark_id; name, asset_class
+let benchmark_return = sql"custody.benchmark_return"  -- 1 row / benchmark / date. period_return (for active-return surfaces)
+
+-- ── Fees ─────────────────────────────────────────────────────────────────────────
+let fee           = sql"custody.fee"              -- 1 row / fee charge. account_id, fee_date, fee_amount, fee_type (advisory/mgmt/performance)
+
+-- ── Analysis horizon ──────────────────────────────────────────────────────────────
+-- "Today" for valuations and trailing windows = the LAST DATE PRESENT IN YOUR DATA, not the wall
+-- clock. Update on re-point (dry-run finds it) — a stale horizon zeroes out trailing-window returns.
+let analysis_end_date = sql"DATE '2024-12-31'"
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- Default join pattern is FEDERATED (zero warehouse writes — notes/terminology-join-pattern.md).
+let asset_class_ref = sql"terminology.asset_class"     -- asset_class -> super_class hierarchy (public seed)
+let gics_ref        = sql"terminology.gics_structure"  -- gics_sector -> sector_group/name (GICS structure; names public, security->GICS mapping is licensed — LICENSING.md)
+let figi_xwalk      = sql"terminology.figi"            -- OpenFIGI identifier crosswalk (public, Bloomberg OpenFIGI)
+let currency_ref    = sql"terminology.iso_4217"        -- currency codes (public)
+let country_ref     = sql"terminology.iso_3166"        -- country codes (public)

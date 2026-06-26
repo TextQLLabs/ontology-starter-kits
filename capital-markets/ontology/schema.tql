@@ -1,0 +1,46 @@
+-- schema.tql — THE PHYSICAL MAPPING LAYER. Edit this one file to re-point the ontology at a
+-- different sell-side / markets book of record (an execution/trade store, a position/risk system,
+-- a P&L/PAA store, and a counterparty/reference-data master).
+-- Every relation, dimension, and query references these logical names via `${name}`; nothing
+-- outside this file (and `databases/`) may name a physical table. See MIGRATION.md + validate_tql.py.
+--
+-- ── Resolution rule ───────────────────────────────────────────────────────────
+-- A `${name}` resolves first against local `let` bindings, then params/lambda args, then the
+-- backings here. validate_tql.py renders every surface with these backings and checks each
+-- referenced column against the live information_schema. Run after ANY edit here.
+--
+-- ── Scope ───────────────────────────────────────────────────────────────────────
+-- CAPITAL MARKETS / SELL-SIDE TRADING (markets division of a bank / broker-dealer): trading volume,
+-- trading P&L, positions, market/credit risk, counterparty exposure. NOT buy-side wealth/asset
+-- management (sibling wealth starter) and NOT retail banking (sibling finserv starter).
+-- Authored ANSI/Spark-portable. Join keys: instrument_id, book_id, counterparty_id. ⚠️ v1 —
+-- statically validated (validate_tql.py); confirm names via dry-run.
+
+-- ── Reference data ────────────────────────────────────────────────────────────────
+let instrument = sql"core.instrument" -- 1 row / instrument. PK instrument_id; asset_class ('equity'|'rates'|'credit'|
+                                        --   'fx'|'commodity'), sector, currency, issuer
+let book       = sql"core.book"       -- 1 row / trading book. PK book_id; desk, trading_business, region
+let counterparty = sql"core.counterparty" -- 1 row / counterparty. PK counterparty_id; counterparty_type, rating, country
+
+-- ── Trading activity ────────────────────────────────────────────────────────────
+let trade = sql"core.trade"           -- 1 row / execution. PK trade_id; instrument_id, book_id, counterparty_id,
+                                        --   trade_date, side ('buy'|'sell'), quantity, price, notional, venue
+
+-- ── Positions (snapshot) ───────────────────────────────────────────────────────────
+let position = sql"core.position"     -- 1 row / book / instrument / as_of_date. quantity, market_value (SIGNED:
+                                        --   + long / − short), cost_basis. ⚠️ snapshot grain — point-in-time.
+
+-- ── P&L (daily) ──────────────────────────────────────────────────────────────────
+let pnl = sql"core.pnl"               -- 1 row / book / pnl_date. trading_pnl, realized_pnl, unrealized_pnl
+
+-- ── Risk (daily) ──────────────────────────────────────────────────────────────────
+let risk = sql"core.risk"             -- 1 row / book / risk_date. var_95 (1-day 95% VaR), var_limit, dv01
+
+-- ── Analysis horizon ────────────────────────────────────────────────────────────────
+let analysis_end_date = sql"DATE '2024-12-31'"   -- reporting / as-of date; not the wall clock (dry-run finds it)
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- Default join pattern is FEDERATED (zero warehouse writes — notes/terminology-join-pattern.md).
+let asset_class_ref = sql"terminology.asset_class"   -- asset_class -> super-asset-class / desk grouping (seed)
+let cpty_rating_ref = sql"terminology.cpty_rating"    -- rating -> grade (IG/HY) + numeric notch (public scale convention)
+let venue_ref       = sql"terminology.venue"          -- venue -> venue_type (lit/dark/OTC) + MIC region (public)

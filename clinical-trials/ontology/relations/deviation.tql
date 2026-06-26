@@ -1,0 +1,14 @@
+-- relations/deviation.tql — Protocol Deviation. Backing: schema.tql `deviation`.
+-- One row per recorded deviation. Source for protocol-deviation rate (GCP quality signal).
+
+let source = sql"${deviation}"
+
+-- Expected columns (alias `d`):
+--   deviation_id       join key (PK)
+--   subject_id         FK -> subject (may be null for site-level)
+--   site_id            FK -> site
+--   category           e.g. 'eligibility','dosing','consent','visit_window' (verify)
+--   deviation_date
+--   severity           'major' | 'minor' (major = reportable)
+
+let is_major = sql"d.severity = 'major'"

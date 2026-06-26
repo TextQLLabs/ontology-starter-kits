@@ -1,0 +1,14 @@
+-- relations/advisor.tql — Advisor / Portfolio Manager. Backing: schema.tql `advisor`.
+-- One row per advisor. Drives book-of-business attribution (AUM, flows, client count per advisor).
+
+let source = sql"${advisor}"
+
+-- Expected columns (alias `adv`):
+--   advisor_id        join key (PK)
+--   team, office      rollups for regional/team book analysis
+--   role              'advisor' | 'portfolio_manager' | 'relationship_manager' (verify)
+--   start_date, end_date  -- end_date IS NULL = active
+--
+-- ⚠️ advisor_id maps to accounts via account.advisor_id; an account may be unassigned (null) —
+--    decide whether unassigned AUM is reported separately or excluded (notes/glossary.md).
+let is_active = sql"adv.end_date IS NULL"

@@ -1,0 +1,17 @@
+-- relations/lease.tql — the Lease. Backing: schema.tql `lease`.
+-- One row per lease. Source for rent roll, expirations, renewals.
+
+let source = sql"${lease}"
+
+-- Expected columns (alias `l`):
+--   lease_id           join key (PK)
+--   unit_id, property_id, tenant_id   FKs
+--   start_date, end_date              the term
+--   monthly_rent        contractual in-place rent (the rent-roll basis)
+--   status             'active' | 'expired' | 'terminated' | 'pending' (verify)
+--   renewal_status     'new' | 'renewed' | 'non_renewed' | 'month_to_month' (drives retention)
+--   lease_type         'residential' | 'commercial_gross' | 'commercial_nnn' (verify)
+
+-- In-force at a date: term covers the date and active.
+let in_force_at = (d: Sql) -> sql"l.start_date <= ${d} AND l.end_date >= ${d} AND l.status = 'active'"
+let is_active   = sql"l.status = 'active'"

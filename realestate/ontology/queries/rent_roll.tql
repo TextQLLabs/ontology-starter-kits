@@ -1,0 +1,25 @@
+-- rent_roll.tql — in-place rent roll (governed). See notes/occupancy-rent.md.
+-- Sum of contractual monthly rent for leases in force at the reporting date (+ annualized). The
+-- recurring-revenue base. Backings: ${lease}, ${property}, ${analysis_end_date}.
+
+params {
+  property_type: String?
+  market: String?
+}
+
+let
+  pt_filter  = if property_type == null then sql"" else sql"AND p.property_type = ${property_type}"
+  mkt_filter = if market == null then sql"" else sql"AND p.market = ${market}"
+
+in sql''
+  SELECT
+    COUNT(*)                  AS active_leases,
+    SUM(l.monthly_rent)       AS monthly_rent_roll,
+    SUM(l.monthly_rent) * 12  AS annualized_rent_roll
+  FROM ${lease} l
+  JOIN ${property} p ON p.property_id = l.property_id
+  WHERE l.start_date <= ${analysis_end_date}
+    AND l.end_date   >= ${analysis_end_date}
+    AND l.status = 'active'
+    ${pt_filter} ${mkt_filter}
+''

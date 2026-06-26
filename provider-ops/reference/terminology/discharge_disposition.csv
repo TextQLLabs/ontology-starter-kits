@@ -1,0 +1,10 @@
+disposition,grouping,description
+home,Home,Discharged to home / self-care
+home_health,Home,Discharged to home with home health
+snf,Post-acute,Discharged to skilled nursing facility
+rehab,Post-acute,Discharged to inpatient rehab
+transfer,Transfer,Transferred to another acute facility
+ama,AMA,Left against medical advice
+expired,Mortality,Died in hospital
+lwbs,LWBS,Left without being seen (ED)
+hospice,Hospice,Discharged to hospice

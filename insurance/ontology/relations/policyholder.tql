@@ -1,0 +1,14 @@
+-- relations/policyholder.tql — the Insured party. Backing: schema.tql `policyholder`.
+-- One row per policyholder. Segmentation + geography for the book.
+
+let source = sql"${policyholder}"
+
+-- Expected columns (alias `ph`):
+--   policyholder_id    join key (PK)
+--   segment            'personal' | 'small_commercial' | 'mid_market' | … (verify)
+--   state              rating/regulatory geography (ISO/FIPS)
+--   client_type        'individual' | 'business' (verify)
+--
+-- ⚠️ policyholder_id, name, address, SSN/EIN are DIRECT IDENTIFIERS — join keys only, never output
+--    (notes/governance-pii.md §0). Multi-policy insureds: resolve to one party before counting
+--    insureds (notes/identity-resolution.md).

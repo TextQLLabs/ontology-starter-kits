@@ -1,0 +1,18 @@
+-- relations/complaint.tql — post-market complaint (regulated). Backing: schema.tql `complaint`.
+-- One row per complaint. Source for complaint rate, MDR share, closure time, and serious-event rate.
+-- ⚠️ FDA-regulated records (21 CFR 820.198 / 803). Counts and reportability are auditable —
+--    see notes/governance-quality.md.
+
+let source = sql"${complaint}"
+
+-- Expected columns (alias `c`):
+--   complaint_id       join key (PK)
+--   product_id         FK -> product
+--   device_id          FK -> device
+--   received_date      complaint intake date (window filter)
+--   closed_date        complaint closed (NULL = still open)
+--   complaint_type     malfunction / injury / use_error (joins complaint_type_ref)
+--   is_mdr             bool — MDR-reportable per 21 CFR 803
+--   is_serious         bool — serious (injury / death / serious deterioration)
+
+let is_open = sql"c.closed_date IS NULL"

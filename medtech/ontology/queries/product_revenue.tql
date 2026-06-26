@@ -1,0 +1,26 @@
+-- product_revenue.tql — commercial product revenue (governed). See notes/commercial.md.
+-- Revenue, units, and distinct buying accounts over the window. The top-line commercial KPI.
+-- Backings: ${sales_txn}, ${product}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  product_family: String?
+  channel:        String?
+}
+
+let
+  pf_join   = if product_family == null then sql"" else sql"JOIN ${product} p ON p.product_id = s.product_id"
+  pf_filter = if product_family == null then sql"" else sql"AND p.product_family = ${product_family}"
+  ch_filter = if channel == null then sql"" else sql"AND s.channel = ${channel}"
+
+in sql''
+  SELECT
+    SUM(s.revenue)                       AS revenue,
+    SUM(s.units)                         AS units,
+    COUNT(DISTINCT s.account_id)         AS accounts
+  FROM ${sales_txn} s
+  ${pf_join}
+  WHERE s.order_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${pf_filter} ${ch_filter}
+''

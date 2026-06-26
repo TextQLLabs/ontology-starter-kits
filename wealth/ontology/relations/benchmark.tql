@@ -1,0 +1,14 @@
+-- relations/benchmark.tql — benchmark catalog + return series. Backings: schema.tql
+-- `benchmark` + `benchmark_return`. Source for active (benchmark-relative) return.
+
+let catalog = sql"${benchmark}"           -- benchmark_id (PK), name, asset_class
+let returns = sql"${benchmark_return}"    -- benchmark_id, as_of_date, period_return
+
+-- Expected `benchmark_return` columns (alias `br`):
+--   benchmark_id      join key
+--   as_of_date        period end (align cadence to account_value)
+--   period_return     benchmark total return for the period (decimal, e.g. 0.012 = 1.2%)
+--
+-- ⚠️ A portfolio's benchmark assignment lives on the account/mandate (account.benchmark_id or a
+--    model mapping). Confirm where the assignment is before computing active return; an unbenchmarked
+--    or mis-benchmarked account makes alpha meaningless (notes/return-definition.md).

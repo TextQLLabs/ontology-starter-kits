@@ -1,0 +1,16 @@
+-- relations/query.tql — EDC data Query. Backing: schema.tql `query`.
+-- One row per data-management query raised in the EDC. Source for query rate + aging (data quality
+-- / database-lock readiness).
+
+let source = sql"${query}"
+
+-- Expected columns (alias `q`):
+--   query_id           join key (PK)
+--   subject_id         FK -> subject
+--   status             'open' | 'answered' | 'closed' (verify)
+--   open_date          raised date
+--   close_date         resolved date (null if open)
+
+let is_open = sql"q.status = 'open'"
+-- age (days) of an open query as of the data-cut horizon:
+let open_age_days = sql"DATEDIFF(${analysis_end_date}, q.open_date)"

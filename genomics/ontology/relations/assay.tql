@@ -1,0 +1,14 @@
+-- relations/assay.tql — the Assay / sequencing library. Backing: schema.tql `assay`.
+-- One row per library/assay run on a sample. Links sample -> run; carries assay type + panel.
+
+let source = sql"${assay}"
+
+-- Expected columns (alias `a`):
+--   assay_id           join key (PK)
+--   sample_id          FK -> sample
+--   run_id             FK -> sequencing_run
+--   assay_type         'WGS' | 'WES' | 'panel' | 'RNA' (joins assaytype_ref)
+--   panel_id           targeted-panel id (null for WGS); joins panel_target
+--   library_prep       protocol (verify)
+
+let is_panel = sql"a.assay_type = 'panel'"

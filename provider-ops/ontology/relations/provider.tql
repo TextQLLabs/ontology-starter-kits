@@ -1,0 +1,9 @@
+-- relations/provider.tql — Provider (clinician). Backing: schema.tql `provider`. One row per provider.
+
+let source = sql"${provider}"
+
+-- Expected columns (alias `pr`):
+--   provider_id    join key (PK)
+--   npi            National Provider Identifier
+--   specialty      clinical specialty
+--   provider_type  'attending' | 'operating' | 'referring' | ...

@@ -1,0 +1,18 @@
+-- relations/service_order.tql — field-service event. Backing: schema.tql `service_order`.
+-- One row per field-service event. Source for resolution time, first-time-fix, and availability.
+
+let source = sql"${service_order}"
+
+-- Expected columns (alias `so`):
+--   service_order_id     join key (PK)
+--   device_id            FK -> device
+--   product_id           FK -> product
+--   open_date            event opened (window filter)
+--   close_date           event closed (NULL = still open)
+--   service_type         'repair' | 'pm' | 'install'
+--   is_corrective        bool — corrective (down-causing) work
+--   first_visit_resolved bool — resolved on first dispatch (first-time-fix)
+--   cost                 service cost
+
+let is_open      = sql"so.close_date IS NULL"
+let is_corrective = sql"so.is_corrective"

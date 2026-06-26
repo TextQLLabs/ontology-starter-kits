@@ -1,0 +1,14 @@
+-- relations/tenant.tql — the Tenant. Backing: schema.tql `tenant`.
+-- One row per tenant. Segmentation; never the grain for occupancy (units are).
+--
+-- ⚠️ PII + FAIR HOUSING. Tenant name / SSN / demographics are direct identifiers; leasing,
+--    pricing, and screening analysis is regulated under the Fair Housing Act — never analyze or
+--    output protected-class attributes (notes/governance-pii-fairhousing.md).
+
+let source = sql"${tenant}"
+
+-- Expected columns (alias `t`):
+--   tenant_id          join key (PK)
+--   tenant_type        'residential' | 'commercial'
+--   segment            commercial: industry/credit tier; residential: market segment (verify)
+--   move_in_date, move_out_date

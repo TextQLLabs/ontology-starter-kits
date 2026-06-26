@@ -1,0 +1,33 @@
+-- asset_allocation.tql — portfolio allocation by asset class or GICS sector (governed).
+-- % of AUM in each bucket at the horizon snapshot. See notes/asset-classification.md.
+-- Backings: ${position}, ${security}, ${account}, ${analysis_end_date}.
+-- ⚠️ Positions are a snapshot — filter to ONE as_of_date or AUM multiplies (notes/grain.md).
+-- GICS sector requires the licensed per-security mapping populated on `security` (LICENSING.md).
+
+params {
+  by: Set<"asset_class" | "gics_sector"> = ["asset_class"]
+}
+
+let
+  bucket = matchSet by {
+    "asset_class" -> sql"s.asset_class"
+    "gics_sector" -> sql"s.gics_sector"
+  }
+
+in sql''
+  WITH alloc AS (
+    SELECT ${bucket} AS bucket, SUM(p.market_value) AS mv
+    FROM ${position} p
+    JOIN ${security} s ON s.security_id = p.security_id
+    JOIN ${account}  a ON a.account_id  = p.account_id
+    WHERE p.as_of_date = ${analysis_end_date}
+      AND a.close_date IS NULL
+    GROUP BY ${bucket}
+  )
+  SELECT
+    bucket,
+    mv                                                       AS market_value,
+    (mv) * 1.0 / NULLIF((SELECT SUM(mv) FROM alloc), 0) AS weight
+  FROM alloc
+  ORDER BY mv DESC
+''

@@ -1,0 +1,32 @@
+-- schema.tql — central table backings for the entity spine.
+-- Rename a backing here once and every relation/dimension/query that imports it follows.
+-- Dialect: DUCKDB (validated warehouse) — original starter targeted REDSHIFT; syntax kept portable.
+-- Join keys: customer_id (party) and account_id (account).
+-- ✅ VALIDATED 2026-06-12 against the synthetic core-banking warehouse via the fde-workbench MCP
+--    server (list_sources / introspect_schema). Column comments below are the ACTUAL columns.
+
+-- ── Parties & accounts ───────────────────────────────────────────────────────
+let customer      = sql"core.customer"          -- 2,000 rows. customer_id PK, full_name, segment (retail|premier|small_business), state, date_of_birth, onboarded_date, churned_date (NULL = active), email
+let account       = sql"core.account"           -- 4,200 rows. account_id PK, customer_id FK, product_id FK, opened_date, closed_date (NULL = open), status (open|closed), current_balance, average_balance, interest_accrued_ytd, currency
+let product       = sql"core.product"           -- 8 rows. product_id PK, product_name, product_type (checking|savings|time_deposit|loan|card — NO generic 'deposit'), base_rate
+
+-- ── Movement & lending ───────────────────────────────────────────────────────
+let transaction   = sql"core.transaction"       -- 60,000 rows. transaction_id PK, account_id, customer_id, merchant_id, txn_date, amount, direction (debit|credit), channel, mcc (VARCHAR, 4-char), fraud_flag (BOOLEAN). ⚠️ no status/currency columns
+let loan          = sql"core.loan"              -- 1,546 rows. loan_id PK, account_id, customer_id, origination_date, original_principal, outstanding_principal, interest_rate, days_past_due, charged_off_flag (BOOLEAN — no status enum), charge_off_date, charge_off_amount
+let card          = sql"core.card"              -- 510 rows. card_id PK, account_id, customer_id, issued_date, credit_limit, card_status. ⚠️ no card_type/pan_last4/expiry_date
+-- let payment    = sql"core.payment"           -- ❌ MISSING in validated warehouse (2026-06-12) — re-enable when a payments table exists
+
+-- ── Parties on the other side ──────────────────────────────────────────────────
+let merchant      = sql"core.merchant"          -- 400 rows. merchant_id PK, merchant_name, mcc, state. ⚠️ no naics
+-- let counterparty = sql"core.counterparty"    -- ❌ MISSING in validated warehouse (2026-06-12)
+
+-- ── Places & channels ──────────────────────────────────────────────────────────
+-- let branch     = sql"core.branch"            -- ❌ MISSING in validated warehouse (2026-06-12); channel is a column on core.transaction
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- ❌ terminology.* NOT LOADED in the validated warehouse (2026-06-12) — crosswalks join in Ana's
+--    Python sandbox per notes/terminology-join-pattern.md; seed-free MCC range fallbacks still work.
+-- let mcc_xwalk     = sql"terminology.mcc_codes"       -- mcc -> category/group (ISO 18245)
+-- let naics_xwalk   = sql"terminology.naics_codes"     -- naics -> sector hierarchy (US Census)
+-- let currency_ref  = sql"terminology.iso_4217"        -- currency codes
+-- let country_ref   = sql"terminology.iso_3166"        -- country codes

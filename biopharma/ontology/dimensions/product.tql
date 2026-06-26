@@ -1,0 +1,9 @@
+-- dimensions/product.tql — product grouping. Backing: relations/product.tql (`pr`) + terminology.
+-- Brand -> molecule -> therapeutic area (and ATC class) is the analytic rollup; the market basket
+-- (market_id) is the competitive set for share. JOIN ${ta_ref} ta ON ta.molecule = pr.molecule.
+
+let brand            = sql"pr.brand"
+let molecule         = sql"pr.molecule"
+let therapeutic_area = sql"pr.therapeutic_area"
+let atc_class        = sql"ta.atc_class"            -- via ${atc_ref} on molecule
+let is_own           = sql"pr.is_own"               -- our product vs competitor (for share)

@@ -1,0 +1,31 @@
+-- attach_rate.tql — consumable attach (governed). See notes/attach.md.
+-- Consumable revenue per active installed device over the window — how much recurring consumable
+-- pull-through each placed unit generates. The razor/razor-blade KPI. Backings: ${sales_txn},
+-- ${product}, ${device}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    (SELECT SUM(s.revenue)
+       FROM ${sales_txn} s
+       JOIN ${product} p ON p.product_id = s.product_id
+      WHERE p.category = 'consumable'
+        AND s.order_date BETWEEN DATE ${window_start} AND DATE ${window_end})  AS consumable_revenue,
+    (SELECT COUNT(*)
+       FROM ${device} d
+      WHERE d.status = 'active'
+        AND d.install_date <= ${analysis_end_date})                           AS active_devices,
+    (SELECT SUM(s.revenue)
+       FROM ${sales_txn} s
+       JOIN ${product} p ON p.product_id = s.product_id
+      WHERE p.category = 'consumable'
+        AND s.order_date BETWEEN DATE ${window_start} AND DATE ${window_end}) * 1.0
+      / NULLIF((SELECT COUNT(*)
+                  FROM ${device} d
+                 WHERE d.status = 'active'
+                   AND d.install_date <= ${analysis_end_date}), 0)            AS attach_rate
+''

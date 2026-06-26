@@ -1,0 +1,6 @@
+assay_type,category,description
+WGS,sequencing,Whole genome sequencing
+WES,sequencing,Whole exome sequencing
+panel,sequencing,Targeted gene panel
+RNA,expression,RNA sequencing
+array,array,Genotyping / CNV microarray

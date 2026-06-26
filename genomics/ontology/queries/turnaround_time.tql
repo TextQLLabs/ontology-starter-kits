@@ -1,0 +1,19 @@
+-- turnaround_time.tql — sample-to-result TAT (governed). See notes/lab-ops.md.
+-- Days from collection to QC/result, averaged + p90, for samples resulted in the window. The
+-- service-level metric (clinical labs report against a TAT SLA). Backings: ${sample}, ${qc_metric}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    COUNT(*)                                                              AS samples_resulted,
+    AVG(DATEDIFF(qc.result_date, sa.collection_date))                     AS avg_tat_days,
+    PERCENTILE_APPROX(DATEDIFF(qc.result_date, sa.collection_date), 0.9)  AS p90_tat_days
+  FROM ${sample} sa
+  JOIN ${qc_metric} qc ON qc.sample_id = sa.sample_id
+  WHERE qc.result_date IS NOT NULL
+    AND qc.result_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

@@ -1,0 +1,23 @@
+-- reach_frequency.tql — field-force reach & frequency (governed). See notes/targeting.md.
+-- Reach = share of TARGET prescribers called at least once; Frequency = avg calls per reached HCP.
+-- The two field-deployment levers. Backings: ${call_activity}, ${hcp}.
+
+params {
+  period_start: String = "2024-01-01"
+  period_end:   String = "2024-12-31"
+}
+
+let
+  target_pred = sql"h.target_tier IS NOT NULL AND h.target_tier <> 'no_see'"
+  targets  = sql"(SELECT COUNT(*) FROM ${hcp} h WHERE ${target_pred})"
+  reached  = sql"(SELECT COUNT(DISTINCT ca.hcp_id) FROM ${call_activity} ca JOIN ${hcp} h ON h.hcp_id = ca.hcp_id WHERE ${target_pred} AND ca.call_date BETWEEN DATE ${period_start} AND DATE ${period_end})"
+  calls    = sql"(SELECT COUNT(*) FROM ${call_activity} ca JOIN ${hcp} h ON h.hcp_id = ca.hcp_id WHERE ${target_pred} AND ca.call_date BETWEEN DATE ${period_start} AND DATE ${period_end})"
+
+in sql''
+  SELECT
+    ${targets}                              AS target_prescribers,
+    ${reached}                              AS prescribers_reached,
+    ${calls}                                AS total_calls,
+    ${reached} * 1.0 / NULLIF(${targets}, 0) AS reach,
+    ${calls}   * 1.0 / NULLIF(${reached}, 0) AS frequency
+''

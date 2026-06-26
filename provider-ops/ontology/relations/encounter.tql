@@ -1,0 +1,24 @@
+-- relations/encounter.tql — the Encounter spine. Backing: schema.tql `encounter`.
+-- One row per encounter (a hospital visit/stay). The central operational grain.
+
+let source = sql"${encounter}"
+
+-- Expected columns (alias `e`):
+--   encounter_id          join key (PK)
+--   patient_id            FK -> patient
+--   facility_id           FK -> facility
+--   department_id         FK -> department (the discharging/owning unit)
+--   attending_provider_id FK -> provider
+--   encounter_type        'inpatient' | 'ed' | 'outpatient' | 'observation'
+--   admit_ts              admission / arrival timestamp
+--   discharge_ts          discharge / departure timestamp (NULL while open)
+--   los_days              length of stay in days (precomputed; inpatient/observation)
+--   drg_code              MS-DRG (inpatient) -> terminology.ms_drg
+--   drg_weight            MS-DRG relative weight (drives case mix index)
+--   discharge_disposition 'home' | 'snf' | 'expired' | 'ama' | 'transfer' | 'lwbs' | ...
+--   is_planned_admission  boolean (planned vs unplanned)
+
+let is_inpatient = sql"e.encounter_type = 'inpatient'"
+let is_ed        = sql"e.encounter_type = 'ed'"
+let is_discharged = sql"e.discharge_ts IS NOT NULL"
+let excludes_death = sql"e.discharge_disposition <> 'expired'"   -- readmission index exclusion

@@ -1,0 +1,28 @@
+-- enrollment_vs_target.tql — enrollment vs planned (governed). See notes/enrollment.md.
+-- Enrolled subjects / planned enrollment, per study. The headline recruitment metric.
+-- Backings: ${subject}, ${study}.
+
+params {
+  study_id: String?
+}
+
+let
+  study_filter = if study_id == null then sql"" else sql"WHERE st.study_id = ${study_id}"
+
+in sql''
+  WITH enr AS (
+    SELECT study_id, COUNT(*) AS enrolled
+    FROM ${subject}
+    WHERE enrollment_date IS NOT NULL
+    GROUP BY study_id
+  )
+  SELECT
+    st.study_id,
+    st.planned_enrollment,
+    COALESCE(e.enrolled, 0)                                       AS enrolled,
+    COALESCE(e.enrolled, 0) * 1.0 / NULLIF(st.planned_enrollment, 0) AS pct_of_target
+  FROM ${study} st
+  LEFT JOIN enr e ON e.study_id = st.study_id
+  ${study_filter}
+  ORDER BY pct_of_target
+''

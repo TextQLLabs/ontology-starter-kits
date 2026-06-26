@@ -1,0 +1,5 @@
+-- dimensions/geography.tql — site geography grouping. Backing: relations/site.tql (`si`).
+-- Country / region rollups for multi-region trial operations.
+
+let country = sql"si.country"
+let region  = sql"si.region"

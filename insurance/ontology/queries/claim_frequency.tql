@@ -1,0 +1,24 @@
+-- claim_frequency.tql — claim frequency (governed). See notes/frequency-severity.md.
+-- Claims per 1,000 policies in force. Frequency × severity ≈ pure loss cost — the two levers
+-- behind the loss ratio. Backings: ${claim}, ${policy}, ${analysis_end_date}.
+-- ⚠️ Ideal denominator is EARNED EXPOSURE (car-years/house-years); reference model uses PIF —
+--    repoint to an exposure fact if present (notes/frequency-severity.md).
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  line_of_business: String?
+}
+
+let
+  clm_lob = if line_of_business == null then sql"" else sql"AND clm.line_of_business = ${line_of_business}"
+  pol_lob = if line_of_business == null then sql"" else sql"AND pol.line_of_business = ${line_of_business}"
+  claims = sql"(SELECT COUNT(*) FROM ${claim} clm WHERE clm.loss_date BETWEEN DATE ${window_start} AND DATE ${window_end} ${clm_lob})"
+  pif    = sql"(SELECT COUNT(*) FROM ${policy} pol WHERE pol.effective_date <= ${analysis_end_date} AND pol.expiration_date > ${analysis_end_date} AND pol.status = 'active' ${pol_lob})"
+
+in sql''
+  SELECT
+    ${claims}                                          AS claims,
+    ${pif}                                             AS policies_in_force,
+    (${claims}) * 1.0 / NULLIF(${pif}, 0) * 1000 AS claims_per_1000_policies
+''

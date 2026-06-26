@@ -1,0 +1,45 @@
+-- concentration_risk.tql — single-position / single-issuer concentration (governed).
+-- Counts holdings whose weight in their portfolio exceeds a threshold (default 10%). The core
+-- suitability/risk guardrail for managed accounts. See notes/concentration-definition.md.
+-- Backings: ${position}, ${security}, ${account}, ${analysis_end_date}.
+-- ⚠️ Positions are a snapshot — filter to ONE as_of_date (notes/grain.md).
+
+params {
+  threshold: String = "0.10"
+  scope: Set<"position" | "issuer"> = ["position"]
+}
+
+let
+  conc_key = matchSet scope {
+    "position" -> sql"s.security_id"
+    "issuer"   -> sql"s.issuer_id"
+  }
+
+in sql''
+  WITH acct_tot AS (
+    SELECT p.account_id, SUM(p.market_value) AS tot
+    FROM ${position} p
+    JOIN ${account} a ON a.account_id = p.account_id
+    WHERE p.as_of_date = ${analysis_end_date}
+      AND a.close_date IS NULL
+    GROUP BY p.account_id
+  ),
+  holding AS (
+    SELECT p.account_id, ${conc_key} AS holding, SUM(p.market_value) AS mv
+    FROM ${position} p
+    JOIN ${security} s ON s.security_id = p.security_id
+    WHERE p.as_of_date = ${analysis_end_date}
+    GROUP BY p.account_id, ${conc_key}
+  ),
+  weighted AS (
+    SELECT h.account_id, h.holding, (h.mv) * 1.0 / NULLIF(t.tot, 0) AS weight
+    FROM holding h
+    JOIN acct_tot t ON t.account_id = h.account_id
+  )
+  SELECT
+    COUNT(*)                       AS concentrated_holdings,
+    COUNT(DISTINCT account_id)     AS accounts_affected,
+    MAX(weight)                    AS max_weight
+  FROM weighted
+  WHERE weight >= CAST(${threshold} AS DECIMAL(18,6))   -- (18,6): bare DECIMAL = DECIMAL(10,0) on Spark, which rounds 0.10 -> 0
+''

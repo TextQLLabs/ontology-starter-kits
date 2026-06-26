@@ -1,0 +1,12 @@
+product_family,category,modality
+imaging_ct,capital,imaging
+imaging_mr,capital,imaging
+imaging_us,capital,imaging
+patient_monitoring,capital,monitoring
+infusion_pumps,capital,infusion
+surgical_robotics,capital,surgical
+diagnostics_analyzer,capital,in_vitro_diagnostics
+diagnostics_reagent,consumable,in_vitro_diagnostics
+infusion_sets,consumable,infusion
+surgical_instruments,consumable,surgical
+service_contracts,service,service

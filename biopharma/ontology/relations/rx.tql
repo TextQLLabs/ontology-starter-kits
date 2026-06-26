@@ -1,0 +1,18 @@
+-- relations/rx.tql — the prescription (Rx) demand fact. Backing: schema.tql `rx`.
+-- 1 row per prescriber × product × month. The core demand signal — TRx/NRx/NBRx.
+--
+-- ⚠️ Rx data is typically LICENSED (IQVIA, Symphony Health) — the pharma analog of CPT/SNOMED in
+--    healthcare. Modeled structurally; source from the customer's licensed feed (LICENSING.md).
+
+let source = sql"${rx}"
+
+-- Expected columns (alias `rx`):
+--   hcp_id            join key -> prescriber
+--   product_id        join key -> product
+--   period_month      month
+--   trx               TOTAL prescriptions (new + refills) — the volume measure
+--   nrx               NEW prescriptions (excludes refills) — leading indicator
+--   nbrx              NEW-TO-BRAND prescriptions (switchers + naive starts) — sharpest leading signal
+--   units             dispensed units / standard units
+
+-- TRx is the headline volume; NRx/NBRx lead it. See notes/rx-metrics.md for which to use when.

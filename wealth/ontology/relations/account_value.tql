@@ -1,0 +1,19 @@
+-- relations/account_value.tql — periodic portfolio valuation series. Backing: schema.tql `account_value`.
+-- 1 row per account per valuation date. THE source for AUM time series AND time-weighted return.
+--
+-- ⚠️ This table is what makes return math correct. `net_external_flow` must isolate CLIENT-DRIVEN
+--    cash movement (contributions/withdrawals/transfers) from MARKET movement — TWR removes the
+--    former, attributes only the latter (notes/return-definition.md). If your warehouse lacks a
+--    clean flow column, derive it from transactions (flow_type) before trusting returns.
+
+let source = sql"${account_value}"
+
+-- Expected columns (alias `av`):
+--   account_id        join key
+--   as_of_date        valuation date (daily or month-end; confirm cadence on discovery)
+--   market_value      total portfolio market value at close (the AUM measure)
+--   net_external_flow signed client flow during the period ending as_of_date (+contribution / -withdrawal)
+--
+-- Period return (TWR sub-period), Modified Dietz form, used by return surfaces:
+--   (MV_end - MV_begin - flow) / (MV_begin + flow_weighting)
+let begin_value = sql"av.market_value"          -- prior period's close = this period's open (lag)

@@ -1,0 +1,12 @@
+-- relations/panel_target.tql — panel design (what a panel is supposed to cover). Backing:
+-- schema.tql `panel_target`. One row per (panel, gene). Source for panel coverage completeness.
+
+let source = sql"${panel_target}"
+
+-- Expected columns (alias `pt`):
+--   panel_id           join key -> assay.panel_id
+--   gene_symbol        targeted gene (HGNC)
+--   target_coverage_min minimum depth the gene must hit to be "covered" (e.g. 20x, 100x)
+
+-- Coverage completeness = genes meeting target_coverage_min / genes on the panel
+-- (joined to per-gene observed coverage). See gene_coverage.tql.

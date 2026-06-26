@@ -1,0 +1,7 @@
+-- dimensions/geography.tql — account geography grouping. Backing: relations/account.tql (`a`).
+-- Region/segment is the territory cut for revenue, installed base, and quality by geography.
+-- JOIN ${account} a ON a.account_id = s.account_id (sales) / d.account_id (devices).
+
+let region      = sql"a.region"        -- geographic region (territory rollup)
+let account_type = sql"a.account_type" -- hospital / idn / clinic / lab
+let segment     = sql"a.segment"       -- commercial segment / tier

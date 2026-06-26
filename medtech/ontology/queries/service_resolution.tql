@@ -1,0 +1,22 @@
+-- service_resolution.tql — field-service resolution (governed). See notes/field-service.md.
+-- Service orders opened in the window, how many remain open, average days to close, and the
+-- first-time-fix rate. The field-service efficiency / uptime-driver KPI. Backings: ${service_order}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+-- ⚠️ Dialect: DATEDIFF(end, start) is the Spark/Databricks 2-arg form (days). Redshift:
+--    DATEDIFF(day, so.open_date, so.close_date); BigQuery: DATE_DIFF(so.close_date, so.open_date, DAY).
+in sql''
+  SELECT
+    COUNT(*)                                                       AS service_orders,
+    SUM(CASE WHEN so.close_date IS NULL THEN 1 ELSE 0 END)         AS open_orders,
+    AVG(CASE WHEN so.close_date IS NOT NULL
+             THEN DATEDIFF(so.close_date, so.open_date) END)       AS avg_resolution_days,
+    SUM(CASE WHEN so.first_visit_resolved THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                        AS first_time_fix_rate
+  FROM ${service_order} so
+  WHERE so.open_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

@@ -1,0 +1,23 @@
+-- enrollment_rate.tql — enrollment velocity (governed). See notes/enrollment.md.
+-- Enrolled subjects per ACTIVATED site per month since first-subject-in. The recruitment-speed KPI
+-- (drives timeline forecasts). Backings: ${subject}, ${site}, ${study}, ${analysis_end_date}.
+
+params {
+  study_id: String?
+}
+
+let
+  subj_filter = if study_id == null then sql"" else sql"AND enrollment_date IS NOT NULL AND study_id = ${study_id}"
+  site_filter = if study_id == null then sql"" else sql"AND study_id = ${study_id}"
+  study_filter = if study_id == null then sql"" else sql"AND study_id = ${study_id}"
+  enrolled = sql"(SELECT COUNT(*) FROM ${subject} WHERE enrollment_date IS NOT NULL ${subj_filter})"
+  sites    = sql"(SELECT COUNT(*) FROM ${site} WHERE activation_date IS NOT NULL ${site_filter})"
+  months   = sql"(SELECT GREATEST(months_between(${analysis_end_date}, MIN(first_subject_in)), 1) FROM ${study} WHERE first_subject_in IS NOT NULL ${study_filter})"
+
+in sql''
+  SELECT
+    ${enrolled}                                                   AS enrolled,
+    ${sites}                                                      AS activated_sites,
+    ROUND(${months}, 1)                                           AS months_enrolling,
+    ${enrolled} * 1.0 / NULLIF(${sites}, 0) / NULLIF(${months}, 0) AS subjects_per_site_per_month
+''

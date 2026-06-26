@@ -1,0 +1,13 @@
+-- filters/property.tql — reusable property/lease filter predicates. Scope a question to a sector,
+-- market, owner, or lease state without hand-typing.
+
+-- ── Property (alias `p`) ──────────────────────────────────────────────────────────
+let of_type    = (t: String) -> sql"p.property_type = ${t}"
+let in_market  = (m: String) -> sql"p.market = ${m}"
+let of_owner   = (o: String) -> sql"p.owner_id = ${o}"       -- segregate by fund/owner (governance)
+let owned      = sql"p.status = 'owned'"
+
+-- ── Lease (alias `l`) ───────────────────────────────────────────────────────────
+let lease_active = sql"l.status = 'active'"
+let in_force_at  = (d: Sql) -> sql"l.start_date <= ${d} AND l.end_date >= ${d} AND l.status = 'active'"
+let expiring_in  = (start: String, end: String) -> sql"l.end_date BETWEEN DATE ${start} AND DATE ${end}"

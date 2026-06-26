@@ -1,0 +1,15 @@
+-- relations/study.tql — the Study/Protocol entity. Backing: schema.tql `study`.
+-- One row per protocol. The top of the hierarchy (study -> site -> subject).
+
+let source = sql"${study}"
+
+-- Expected columns (alias `st`):
+--   study_id           join key (PK)
+--   phase              'I' | 'II' | 'III' | 'IV' (joins phase_ref)
+--   therapeutic_area, indication
+--   status             'planning' | 'enrolling' | 'active' | 'closed' (verify)
+--   planned_enrollment target subject count (denominator for enrollment-vs-target)
+--   planned_sites      target site count
+--   first_subject_in   FSI date (enrollment-velocity anchor)
+
+let is_enrolling = sql"st.status = 'enrolling'"

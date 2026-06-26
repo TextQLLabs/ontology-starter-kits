@@ -1,0 +1,15 @@
+-- relations/sample.tql — the Biospecimen/Sample. Backing: schema.tql `sample`.
+-- One row per specimen. The grain for throughput, turnaround, QC, and (via assay) variants.
+
+let source = sql"${sample}"
+
+-- Expected columns (alias `sa`):
+--   sample_id          join key (PK)
+--   subject_id         FK -> subject
+--   sample_type        'blood' | 'tumor_ffpe' | 'saliva' | 'cfDNA' | … (verify)
+--   collection_date    when collected (TAT start)
+--   received_date      when the lab received it (accessioning)
+--   status             'accessioned' | 'sequenced' | 'reported' | 'failed' (verify)
+
+let is_reported = sql"sa.status = 'reported'"
+let is_failed   = sql"sa.status = 'failed'"

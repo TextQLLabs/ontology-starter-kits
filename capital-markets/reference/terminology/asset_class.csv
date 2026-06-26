@@ -1,0 +1,6 @@
+asset_class,super_asset_class,desk_grouping
+equity,equities,equities
+rates,fixed_income,macro
+credit,fixed_income,credit
+fx,macro,macro
+commodity,macro,commodities

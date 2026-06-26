@@ -1,0 +1,16 @@
+-- relations/property.tql — the Property/asset. Backing: schema.tql `property`.
+-- One row per property. Top of the hierarchy (property → unit → lease).
+
+let source = sql"${property}"
+
+-- Expected columns (alias `p`):
+--   property_id        join key (PK)
+--   name
+--   property_type      'multifamily' | 'office' | 'retail' | 'industrial' | 'mixed_use' (joins property_type_ref)
+--   market, region     geography (joins market_ref)
+--   units_count        total leasable units
+--   rentable_sqft      net rentable area
+--   acquisition_date, status ('owned' | 'disposed')
+--   owner_id           FK -> owner (fund/sponsor; segregation key)
+
+let is_owned = sql"p.status = 'owned'"

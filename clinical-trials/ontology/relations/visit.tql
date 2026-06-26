@@ -1,0 +1,14 @@
+-- relations/visit.tql — subject Visit. Backing: schema.tql `visit`.
+-- One row per scheduled/actual subject visit. Source for visit completion / missed-visit rate.
+
+let source = sql"${visit}"
+
+-- Expected columns (alias `v`):
+--   subject_id         join key
+--   visit_name         protocol visit (e.g. 'Screening','Week 4','EOT')
+--   planned_day        protocol day relative to baseline
+--   visit_date         actual date (null if not yet/never occurred)
+--   status             'completed' | 'missed' | 'scheduled' (verify)
+
+let is_completed = sql"v.status = 'completed'"
+let is_missed    = sql"v.status = 'missed'"

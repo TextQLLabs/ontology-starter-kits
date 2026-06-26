@@ -1,0 +1,30 @@
+-- deposit_balance.tql — total / average deposit balance (governed). See notes/balance-definition.md.
+-- DECISION (basis): "point_in_time" = current_balance snapshot; "average_daily" = average_balance
+--   (ADB) maintained on the account. ADB is the actuarial/regulatory default for deposits.
+-- Dialect: DUCKDB (validated warehouse). ✅ validated 2026-06-12 via fde-workbench:
+--   deposits = product_type IN ('checking','savings','time_deposit') — there is no generic 'deposit';
+--   open = closed_date IS NULL; account has no region column (region param unbacked, kept for repoints).
+
+params {
+  basis: Set<"average_daily" | "point_in_time"> = ["average_daily"]
+  region: String?    -- ⚠️ unbacked in validated warehouse (core.account has no region)
+}
+
+let
+  region_filter = if region == null then sql"" else sql"AND a.region = ${region}"
+  bal_col = matchSet basis {
+    "average_daily" -> sql"a.average_balance"
+    "point_in_time" -> sql"a.current_balance"
+  }
+
+in sql''
+  SELECT
+    COUNT(*)                       AS deposit_accounts,
+    SUM(${bal_col})                AS total_deposits,
+    AVG(${bal_col})                AS avg_balance_per_account
+  FROM core.account a
+  JOIN core.product p ON p.product_id = a.product_id
+  WHERE p.product_type IN ('checking', 'savings', 'time_deposit')
+    AND a.closed_date IS NULL
+    ${region_filter}
+''

@@ -1,0 +1,11 @@
+-- dimensions/client.tql — client grouping attributes. Backing: relations/client.tql (`cl`).
+-- Segment + household are the relationship cuts; never output identifiers (governance-mnpi-pii.md).
+
+let segment       = sql"cl.segment"            -- 'mass_affluent' | 'hnw' | 'uhnw' | 'institutional'
+let client_type   = sql"cl.client_type"        -- 'individual' | 'joint' | 'trust' | 'entity'
+let domicile      = sql"cl.domicile_country"    -- ISO-3166 (aggregate only; small domiciles re-identify)
+
+-- Tenure band from onboarded_date relative to the analysis horizon.
+let tenure_years = sql"DATEDIFF('year', cl.onboarded_date, ${analysis_end_date})"
+
+-- ⚠️ household_id / client_id / tax_id are identifiers — grouping keys at most, never emitted.

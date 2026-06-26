@@ -1,0 +1,8 @@
+-- relations/territory.tql — sales territory + rep alignment. Backings: schema.tql `territory`, `rep`.
+-- Territory is the field-force geography; HCPs and sales align to it. Source for rep/region rollups.
+
+let territory_src = sql"${territory}"   -- territory_id (PK), rep_id, region, geography
+let rep_src       = sql"${rep}"         -- rep_id (PK), team, manager
+
+-- Roll territory -> region for area views; rep -> team/manager for org views.
+let region = sql"t.region"

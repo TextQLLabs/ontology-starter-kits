@@ -1,0 +1,13 @@
+-- dimensions/variant.tql — variant grouping. Backing: relations/variant.tql (`v`) + terminology.
+-- Clinical significance (ClinVar 5-tier), variant type (Sequence Ontology), and gene are the cuts.
+-- JOIN ${clinsig_ref} cs ON cs.clinical_significance = v.clinical_significance ;
+-- JOIN ${vartype_ref} vt ON vt.variant_type = v.variant_type.
+-- ⚠️ Significance is versioned + reclassified over time — name the ClinVar version (notes/coding-tuple.md).
+
+let clinical_significance = sql"v.clinical_significance"
+let significance_ordinal  = sql"cs.ordinal"          -- 1 benign … 5 pathogenic (for sorting/thresholds)
+let is_reportable         = sql"cs.is_reportable"    -- P / LP (and per policy)
+let variant_type          = sql"v.variant_type"
+let variant_group         = sql"vt.variant_group"    -- short / structural
+let gene_symbol           = sql"v.gene_symbol"
+let is_pathogenic         = sql"(v.clinical_significance IN ('pathogenic','likely_pathogenic'))"

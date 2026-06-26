@@ -1,0 +1,15 @@
+-- relations/position.tql — Position snapshot. Backing: schema.tql `position`.
+-- One row per book / instrument / as_of_date. ⚠️ snapshot grain — point-in-time, not additive over time.
+
+let source = sql"${position}"
+
+-- Expected columns (alias `pos`):
+--   book_id            FK -> book
+--   instrument_id      FK -> instrument
+--   as_of_date         snapshot date (filter to ${analysis_end_date})
+--   quantity           position quantity (SIGNED: + long / − short)
+--   market_value       mark-to-market value (SIGNED: + long / − short)
+--   cost_basis         book cost of the position
+
+let is_long  = sql"pos.market_value > 0"
+let is_short = sql"pos.market_value < 0"

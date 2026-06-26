@@ -1,0 +1,26 @@
+-- case_mix_index.tql — case mix index (governed). See notes/case-mix-index.md.
+-- Average MS-DRG relative weight across inpatient discharges in the window — the acuity / resource-
+-- intensity measure that normalizes volume and underlies many comparisons. Backings: ${encounter},
+-- ${department}.
+
+params {
+  service_line: String?
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+let
+  sl_filter = if service_line == null then sql"" else sql"AND d.service_line = ${service_line}"
+
+in sql''
+  SELECT
+    COUNT(*)             AS inpatient_discharges,
+    AVG(e.drg_weight)    AS case_mix_index,
+    SUM(e.drg_weight)    AS total_drg_weight
+  FROM ${encounter} e
+  JOIN ${department} d ON d.department_id = e.department_id
+  WHERE e.encounter_type = 'inpatient'
+    AND e.drg_weight IS NOT NULL
+    AND CAST(e.discharge_ts AS DATE) BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${sl_filter}
+''

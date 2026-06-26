@@ -1,0 +1,21 @@
+-- screen_fail_rate.tql — screen-failure rate (governed). See notes/enrollment.md.
+-- Screen failures / screened subjects. High rates flag eligibility-criteria or site-screening issues.
+-- Backings: ${subject}.
+
+params {
+  study_id: String?
+}
+
+let
+  study_filter = if study_id == null then sql"" else sql"AND su.study_id = ${study_id}"
+
+in sql''
+  SELECT
+    COUNT(*)                                                            AS screened,
+    SUM(CASE WHEN su.status = 'screen_failed' THEN 1 ELSE 0 END)        AS screen_failures,
+    SUM(CASE WHEN su.status = 'screen_failed' THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                             AS screen_fail_rate
+  FROM ${subject} su
+  WHERE su.screen_date IS NOT NULL
+    ${study_filter}
+''

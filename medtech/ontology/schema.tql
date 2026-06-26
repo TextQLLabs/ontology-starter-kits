@@ -1,0 +1,52 @@
+-- schema.tql — THE PHYSICAL MAPPING LAYER. Edit this one file to re-point the ontology at a
+-- different medical-device / diagnostics book of record (ERP/CRM for sales + installed base, a
+-- field-service system, and a post-market complaint/quality system).
+-- Every relation, dimension, and query references these logical names via `${name}`; nothing
+-- outside this file (and `databases/`) may name a physical table. See MIGRATION.md + validate_tql.py.
+--
+-- ── Resolution rule ───────────────────────────────────────────────────────────
+-- A `${name}` resolves first against local `let` bindings, then params/lambda args, then the
+-- backings here. validate_tql.py renders every surface with these backings and checks each
+-- referenced column against the live information_schema. Run after ANY edit here.
+--
+-- ── Scope ───────────────────────────────────────────────────────────────────────
+-- MEDICAL-DEVICE / DIAGNOSTICS company operations: commercial (sales, installed base, attach),
+-- field service, and POST-MARKET QUALITY (complaints, MDR reportables). NOT hospital operations
+-- (sibling provider-ops starter) and NOT pharma commercial (sibling biopharma starter).
+-- Authored ANSI/Spark-portable. Join keys: product_id, account_id, device_id. ⚠️ v1 — statically
+-- validated (validate_tql.py); confirm names via dry-run.
+
+-- ── Catalog & customers ─────────────────────────────────────────────────────────
+let product = sql"core.product"   -- 1 row / product (SKU). PK product_id; product_family, product_line,
+                                    --   category ('capital'|'consumable'|'service'), device_class ('I'|'II'|'III')
+let account = sql"core.account"   -- 1 row / customer account. PK account_id; account_type (hospital/idn/clinic/lab),
+                                    --   segment, region
+
+-- ── Commercial ────────────────────────────────────────────────────────────────────
+let sales_txn = sql"core.sales_txn" -- 1 row / sales order line. product_id, account_id, order_date, units,
+                                      --   revenue, channel ('direct'|'distributor')
+
+-- ── Installed base (devices in the field) ──────────────────────────────────────────
+let device = sql"core.device"     -- 1 row / installed unit. PK device_id; product_id, account_id, install_date,
+                                    --   status ('active'|'decommissioned'), warranty_end_date
+
+-- ── Field service ────────────────────────────────────────────────────────────────
+let service_order = sql"core.service_order" -- 1 row / field-service event. PK service_order_id; device_id, product_id,
+                                              --   open_date, close_date, service_type ('repair'|'pm'|'install'),
+                                              --   is_corrective (bool), first_visit_resolved (bool), cost
+
+-- ── Post-market quality (regulated) ─────────────────────────────────────────────────
+let complaint = sql"core.complaint" -- 1 row / complaint. PK complaint_id; product_id, device_id, received_date,
+                                      --   closed_date, complaint_type, is_mdr (bool — reportable per 21 CFR 803),
+                                      --   is_serious (bool)
+-- ⚠️ Complaints/MDR are FDA-regulated records (21 CFR 820 / 803). Counts and reportability timing are
+--    auditable — see notes/governance-quality.md.
+
+-- ── Analysis horizon ────────────────────────────────────────────────────────────────
+let analysis_end_date = sql"DATE '2024-12-31'"   -- reporting date; not the wall clock (dry-run finds it)
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- Default join pattern is FEDERATED (zero warehouse writes — notes/terminology-join-pattern.md).
+let product_category_ref = sql"terminology.product_category" -- product_family -> category/modality rollup (seed)
+let device_class_ref     = sql"terminology.device_class"      -- device_class -> FDA risk class description (public 21 CFR 860)
+let complaint_type_ref   = sql"terminology.complaint_type"    -- complaint_type -> grouping (malfunction/injury/use-error; seed)

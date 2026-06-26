@@ -1,0 +1,18 @@
+-- dimensions/industry.tql — NAICS industry classification (hierarchical, like ICD-10 chapters).
+-- For commercial customers, counterparties, and merchants. Backing: the entity carrying `naics`.
+-- Crosswalk: terminology.naics_codes (US Census, public domain).
+--
+-- NAICS hierarchy: sector (2-digit) -> subsector (3) -> industry group (4) -> industry (5) ->
+--   national industry (6). e.g. 52 Finance & Insurance -> 522 Credit Intermediation ->
+--   5221 Depository Credit Intermediation -> 52211 Commercial Banking.
+
+-- ❌ NOT BACKED in the validated warehouse (2026-06-12, fde-workbench): no entity carries `naics`
+--    (core.merchant has mcc+state only; core.customer has segment+state). This dimension stays
+--    dormant until a customer warehouse exposes NAICS — definitions below are unchanged.
+-- Assume the entity exposes a `naics` column (alias the entity as `e`).
+let naics       = sql"CAST(e.naics AS VARCHAR)"
+let naics_sector = sql"LEFT(CAST(e.naics AS VARCHAR), 2)"        -- 2-digit sector (pure string op)
+
+-- Join terminology.naics_codes nx ON nx.naics = CAST(e.naics AS VARCHAR) for labels:
+let sector_name   = sql"nx.sector_name"
+let industry_name = sql"nx.industry_name"

@@ -1,0 +1,16 @@
+-- relations/customer.tql — the Customer/Party entity. Backing: schema.tql `customer`.
+-- One row per customer (retail or commercial). The anchor accounts/loans/cards join to.
+
+let source = sql"core.customer"
+
+-- Stable columns (✅ validated 2026-06-12 via fde-workbench introspect_schema):
+--   customer_id        PK / universal join key
+--   segment            'retail' | 'premier' | 'small_business' (assumed customer_type was renamed + revalued)
+--   onboarded_date     relationship start  -> tenure (assumed name was open_date)
+--   churned_date       relationship end, NULL = active (assumed name was close_date; no status column)
+--   state              geography (assumed region/country collapsed to US state)
+--   ⚠️ PII: full_name, date_of_birth, email — minimum-necessary only; never emit raw (governance-pii.md)
+--   ❌ missing vs assumed model: status, naics (no industry dimension on customers)
+
+let is_active = sql"(c.churned_date IS NULL)"
+let tenure_years = sql"DATEDIFF('year', c.onboarded_date, CURRENT_DATE)"

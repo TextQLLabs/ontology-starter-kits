@@ -1,0 +1,25 @@
+-- denial_rate.tql — revenue-cycle denial rate (governed). See notes/denial-definition.md.
+-- Denied billed dollars / total billed over the post-date window (and the charge-count complement).
+-- The clean-claim / rev-cycle health signal. Backings: ${charge}.
+
+params {
+  payer_type:   String?
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+let
+  payer_filter = if payer_type == null then sql"" else sql"AND c.payer_type = ${payer_type}"
+
+in sql''
+  SELECT
+    SUM(c.billed_amount)                                                  AS billed,
+    SUM(CASE WHEN c.denial_flag THEN c.billed_amount ELSE 0 END)          AS denied_billed,
+    SUM(CASE WHEN c.denial_flag THEN c.billed_amount ELSE 0 END) * 1.0
+      / NULLIF(SUM(c.billed_amount), 0)                                   AS denial_rate,
+    COUNT(*)                                                              AS charges,
+    SUM(CASE WHEN c.denial_flag THEN 1 ELSE 0 END)                        AS denied_charges
+  FROM ${charge} c
+  WHERE c.post_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${payer_filter}
+''

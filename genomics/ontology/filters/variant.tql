@@ -1,0 +1,14 @@
+-- filters/variant.tql — reusable variant / sample filter predicates. Scope to PASS calls, a
+-- significance tier, a variant type, or a gene without hand-typing.
+
+-- ── Variant (alias `v`) — ALWAYS analyze PASS calls ───────────────────────────────
+let pass_only     = sql"v.filter = 'PASS'"
+let pathogenic    = sql"v.clinical_significance IN ('pathogenic','likely_pathogenic')"
+let reportable    = sql"v.clinical_significance IN ('pathogenic','likely_pathogenic')"  -- per policy; VUS excluded by default
+let in_gene       = (gene: String) -> sql"v.gene_symbol = ${gene}"
+let of_type       = (vtype: String) -> sql"v.variant_type = ${vtype}"
+
+-- ── Sample (alias `sa`) ─────────────────────────────────────────────────────────
+let sequenced     = sql"sa.status IN ('sequenced','reported')"
+let reported      = sql"sa.status = 'reported'"
+let of_sample_type = (t: String) -> sql"sa.sample_type = ${t}"

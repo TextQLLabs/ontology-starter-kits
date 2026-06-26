@@ -1,0 +1,22 @@
+-- new_business_premium.tql — new business written (governed). See notes/glossary.md.
+-- Written premium from NEW policies effective in the window (excludes renewals) — the growth KPI,
+-- the counterpart to retention. Backings: ${policy}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  line_of_business: String?
+}
+
+let
+  pol_lob = if line_of_business == null then sql"" else sql"AND pol.line_of_business = ${line_of_business}"
+
+in sql''
+  SELECT
+    COUNT(*)                  AS new_policies,
+    SUM(pol.written_premium)  AS new_business_premium
+  FROM ${policy} pol
+  WHERE pol.renewal_status = 'new'
+    AND pol.effective_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${pol_lob}
+''

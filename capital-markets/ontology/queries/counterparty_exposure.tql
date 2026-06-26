@@ -1,0 +1,29 @@
+-- counterparty_exposure.tql — counterparty trading exposure + concentration over a window (governed).
+-- See notes/counterparty-exposure.md. Total notional traded, distinct counterparties, and the
+-- single-name concentration (largest counterparty's notional and its share of the total).
+-- Backings: ${trade}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    SUM(t.notional)                                              AS total_notional,
+    COUNT(DISTINCT t.counterparty_id)                            AS counterparties,
+    (SELECT MAX(s) FROM (
+       SELECT SUM(notional) AS s
+       FROM ${trade}
+       WHERE trade_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+       GROUP BY counterparty_id
+     ) x)                                                        AS top_counterparty_notional,
+    (SELECT MAX(s) FROM (
+       SELECT SUM(notional) AS s
+       FROM ${trade}
+       WHERE trade_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+       GROUP BY counterparty_id
+     ) x) * 1.0 / NULLIF(SUM(t.notional), 0)                     AS top_counterparty_share
+  FROM ${trade} t
+  WHERE t.trade_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

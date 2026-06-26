@@ -1,0 +1,23 @@
+-- position_concentration.tql — single-name position concentration as of the reporting date (governed).
+-- See notes/position-concentration.md. Distinct instruments held, the largest single instrument's
+-- gross MV, and its share of total gross MV. market_value is SIGNED — concentration uses ABS.
+-- Backings: ${position}.
+
+in sql''
+  SELECT
+    COUNT(DISTINCT pos.instrument_id)                            AS instruments,
+    (SELECT MAX(s) FROM (
+       SELECT SUM(ABS(market_value)) AS s
+       FROM ${position}
+       WHERE as_of_date = ${analysis_end_date}
+       GROUP BY instrument_id
+     ) x)                                                        AS top_instrument_gross_mv,
+    (SELECT MAX(s) FROM (
+       SELECT SUM(ABS(market_value)) AS s
+       FROM ${position}
+       WHERE as_of_date = ${analysis_end_date}
+       GROUP BY instrument_id
+     ) x) * 1.0 / NULLIF(SUM(ABS(pos.market_value)), 0)          AS top_instrument_share
+  FROM ${position} pos
+  WHERE pos.as_of_date = ${analysis_end_date}
+''

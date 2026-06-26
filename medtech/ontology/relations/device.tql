@@ -1,0 +1,15 @@
+-- relations/device.tql — installed unit. Backing: schema.tql `device`.
+-- One row per installed unit in the field. The grain for installed base, attach, complaint, and
+-- availability denominators.
+
+let source = sql"${device}"
+
+-- Expected columns (alias `d`):
+--   device_id          join key (PK)
+--   product_id         FK -> product
+--   account_id         FK -> account
+--   install_date       placement date (as-of <= ${analysis_end_date})
+--   status             'active' | 'decommissioned'
+--   warranty_end_date  warranty horizon
+
+let is_active = sql"d.status = 'active'"

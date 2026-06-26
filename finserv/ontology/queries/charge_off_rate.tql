@@ -1,0 +1,32 @@
+-- charge_off_rate.tql — net charge-off rate (governed), annualized.
+-- = net charge-offs in the period / average loan balance, annualized to a yearly rate.
+-- Dialect: DUCKDB (validated warehouse). ✅ validated 2026-06-12 via fde-workbench:
+--   • denominator FIXED: the original AVG(current_balance) was the per-loan mean, not the book —
+--     now SUM(outstanding_principal) over the active (non-charged-off) book, a snapshot proxy for
+--     the true period-average balance (no daily balance history in the warehouse).
+--   • period defaults = the validated demo-warehouse window (trailing 12m, exactly 365 days).
+--   • ⚠️ demo data carries some FUTURE-dated charge_off_date values (max 2027-03-27) — the period
+--     filter handles them, but don't compute "lifetime" charge-offs without a date bound.
+
+params {
+  period_start: String = "2025-06-01"
+  period_end:   String = "2026-05-31"
+}
+
+let
+  -- annualization factor = 365 / days-in-period
+  ann = sql"(365.0 / NULLIF(DATEDIFF('day', DATE ${period_start}, DATE ${period_end}) + 1, 0))"
+
+in sql''
+  SELECT
+    SUM(CASE WHEN l.charge_off_date BETWEEN DATE ${period_start} AND DATE ${period_end}
+             THEN l.charge_off_amount ELSE 0 END)                       AS net_charge_offs,
+    SUM(CASE WHEN NOT l.charged_off_flag THEN l.outstanding_principal ELSE 0 END) AS avg_loan_balance,
+    SUM(CASE WHEN l.charge_off_date BETWEEN DATE ${period_start} AND DATE ${period_end}
+             THEN l.charge_off_amount ELSE 0 END) * 1.0
+      / NULLIF(SUM(CASE WHEN NOT l.charged_off_flag THEN l.outstanding_principal ELSE 0 END), 0)
+      * ${ann}                                                           AS charge_off_rate_annualized
+  FROM core.loan l
+''
+  -- Note: "net" assumes charge_off_amount is net of recoveries; if recoveries are separate,
+  -- subtract them here and document in a notes file.

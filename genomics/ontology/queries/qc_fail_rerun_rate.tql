@@ -1,0 +1,18 @@
+-- qc_fail_rerun_rate.tql — QC failure / rework rate (governed). See notes/lab-ops.md.
+-- Share of samples that failed QC (the rework / re-sequencing signal — cost + TAT impact).
+-- Backings: ${qc_metric}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    COUNT(*)                                                  AS samples,
+    SUM(CASE WHEN qc.qc_status = 'fail' THEN 1 ELSE 0 END)     AS qc_failed,
+    SUM(CASE WHEN qc.qc_status = 'fail' THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                   AS qc_fail_rate
+  FROM ${qc_metric} qc
+  WHERE qc.result_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

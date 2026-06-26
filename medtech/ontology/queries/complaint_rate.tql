@@ -1,0 +1,24 @@
+-- complaint_rate.tql — post-market complaint rate (governed, regulated). See notes/complaints.md.
+-- Complaints received in the window per 1,000 active installed units. The headline post-market
+-- quality signal (normalize raw counts by installed base). Backings: ${complaint}, ${device}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    COUNT(*)                             AS complaints,
+    (SELECT COUNT(*)
+       FROM ${device} d
+      WHERE d.status = 'active'
+        AND d.install_date <= ${analysis_end_date})  AS active_devices,
+    COUNT(*) * 1000.0
+      / NULLIF((SELECT COUNT(*)
+                  FROM ${device} d
+                 WHERE d.status = 'active'
+                   AND d.install_date <= ${analysis_end_date}), 0)  AS complaints_per_1k_devices
+  FROM ${complaint} c
+  WHERE c.received_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

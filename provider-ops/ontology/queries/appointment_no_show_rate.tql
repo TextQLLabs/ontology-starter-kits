@@ -1,0 +1,25 @@
+-- appointment_no_show_rate.tql — ambulatory access (governed). See notes/access-definition.md.
+-- No-show and cancellation rates over scheduled appointments in the window. The access / utilization
+-- signal for clinics. Backings: ${appointment}.
+
+params {
+  department_id: String?
+  window_start:  String = "2024-01-01"
+  window_end:    String = "2024-12-31"
+}
+
+let
+  dept_filter = if department_id == null then sql"" else sql"AND a.department_id = ${department_id}"
+
+in sql''
+  SELECT
+    COUNT(*)                                                              AS scheduled_appointments,
+    SUM(CASE WHEN a.status = 'no_show' THEN 1 ELSE 0 END)                 AS no_shows,
+    SUM(CASE WHEN a.status = 'no_show' THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                               AS no_show_rate,
+    SUM(CASE WHEN a.status = 'cancelled' THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                               AS cancellation_rate
+  FROM ${appointment} a
+  WHERE CAST(a.scheduled_ts AS DATE) BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${dept_filter}
+''

@@ -1,0 +1,19 @@
+-- relations/trade.tql — Trade / execution. Backing: schema.tql `trade`.
+-- One row per execution. The grain for trading volume + counterparty exposure.
+
+let source = sql"${trade}"
+
+-- Expected columns (alias `t`):
+--   trade_id           join key (PK)
+--   instrument_id      FK -> instrument
+--   book_id            FK -> book
+--   counterparty_id    FK -> counterparty
+--   trade_date         execution date
+--   side               'buy' | 'sell'
+--   quantity           executed quantity
+--   price              execution price
+--   notional           trade notional
+--   venue              execution venue (joins terminology.venue)
+
+let is_buy  = sql"t.side = 'buy'"
+let is_sell = sql"t.side = 'sell'"

@@ -1,0 +1,13 @@
+-- relations/or_case.tql — surgical case. Backing: schema.tql `or_case`. One row per OR case.
+
+let source = sql"${or_case}"
+
+-- Expected columns (alias `o`):
+--   or_case_id        join key (PK)
+--   encounter_id      FK -> encounter
+--   facility_id       FK -> facility
+--   or_room           operating room
+--   case_date
+--   scheduled_minutes booked duration
+--   actual_minutes    in-room (wheels-in to wheels-out) duration — utilization numerator
+--   block_minutes     allocated prime-time block for the room/day — utilization denominator

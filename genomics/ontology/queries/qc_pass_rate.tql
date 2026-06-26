@@ -1,0 +1,18 @@
+-- qc_pass_rate.tql — QC pass rate (governed). See notes/lab-ops.md.
+-- Samples passing QC / samples with a QC result, in a window. The core lab-quality metric.
+-- Backings: ${qc_metric}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    COUNT(*)                                                  AS samples_with_qc,
+    SUM(CASE WHEN qc.qc_status = 'pass' THEN 1 ELSE 0 END)     AS passed,
+    SUM(CASE WHEN qc.qc_status = 'pass' THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                   AS qc_pass_rate
+  FROM ${qc_metric} qc
+  WHERE qc.result_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

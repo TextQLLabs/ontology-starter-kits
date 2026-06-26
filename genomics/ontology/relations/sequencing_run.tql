@@ -1,0 +1,14 @@
+-- relations/sequencing_run.tql — the Sequencing Run. Backing: schema.tql `sequencing_run`.
+-- One row per instrument run (a flowcell may carry many samples/assays). Source for run-level
+-- throughput + platform analysis.
+
+let source = sql"${sequencing_run}"
+
+-- Expected columns (alias `r`):
+--   run_id             join key (PK)
+--   instrument         e.g. 'NovaSeq X' | 'NextSeq 2000' (verify)
+--   platform           'illumina' | 'pacbio' | 'ont' (verify)
+--   run_date           sequencing date
+--   status             'complete' | 'failed' | 'aborted' (verify)
+
+let is_complete = sql"r.status = 'complete'"

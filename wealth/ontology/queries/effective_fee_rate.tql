@@ -1,0 +1,23 @@
+-- effective_fee_rate.tql — realized fee yield on AUM, in bps (governed). See notes/fee-definition.md.
+-- = fee revenue over the window / average AUM over the window × 10,000. The revenue-quality metric.
+-- Backings: ${fee}, ${account_value}, ${account}, ${analysis_end_date}.
+-- ⚠️ Performance fees are lumpy — set fee_type to isolate recurring advisory/mgmt for a run-rate,
+--    or include all for realized yield. Window ≠ 1yr → annualize before comparing (note in file).
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  fee_type: String?
+}
+
+let
+  fee_filter = if fee_type == null then sql"" else sql"AND f.fee_type = ${fee_type}"
+  fee_revenue = sql"(SELECT SUM(f.fee_amount) FROM ${fee} f WHERE f.fee_date BETWEEN DATE ${window_start} AND DATE ${window_end} ${fee_filter})"
+  avg_aum = sql"(SELECT AVG(d.tot) FROM (SELECT av.as_of_date, SUM(av.market_value) AS tot FROM ${account_value} av JOIN ${account} a ON a.account_id = av.account_id WHERE av.as_of_date BETWEEN DATE ${window_start} AND DATE ${window_end} AND a.close_date IS NULL GROUP BY av.as_of_date) d)"
+
+in sql''
+  SELECT
+    ${fee_revenue}                                          AS fee_revenue,
+    ${avg_aum}                                              AS average_aum,
+    (${fee_revenue}) * 1.0 / NULLIF(${avg_aum}, 0) * 10000 AS effective_fee_bps
+''

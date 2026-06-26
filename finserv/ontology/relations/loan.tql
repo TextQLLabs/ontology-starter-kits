@@ -1,0 +1,39 @@
+-- relations/loan.tql — the Loan/credit-facility fact. Backing: schema.tql `loan`.
+-- One row per loan account. Drives delinquency, charge-offs, balances, credit risk.
+
+let source = sql"core.loan"
+
+-- Stable columns (✅ validated 2026-06-12 via fde-workbench introspect_schema):
+--   loan_id / account_id   keys
+--   customer_id
+--   original_principal     original principal (assumed name was principal_amount)
+--   outstanding_principal  outstanding balance (assumed name was current_balance)
+--   interest_rate          APR / note rate
+--   origination_date
+--   days_past_due          DPD -> delinquency buckets (dimensions/... + notes/delinquency-definition.md)
+--   charged_off_flag       BOOLEAN — the warehouse has NO status enum; active book = NOT charged_off_flag
+--   charge_off_amount / charge_off_date   (net charge-offs; ⚠️ some charge_off_date values are future-dated in the demo data)
+--   ❌ missing vs assumed model: maturity_date, status, risk_rating
+
+-- Delinquency bucket from DPD (the canonical grouping; see notes/delinquency-definition.md):
+let dpd_bucket = sql"""
+  CASE
+    WHEN l.days_past_due IS NULL OR l.days_past_due = 0 THEN 'current'
+    WHEN l.days_past_due BETWEEN 1   AND 29  THEN '1-29'
+    WHEN l.days_past_due BETWEEN 30  AND 59  THEN '30-59'
+    WHEN l.days_past_due BETWEEN 60  AND 89  THEN '60-89'
+    WHEN l.days_past_due BETWEEN 90  AND 119 THEN '90-119'
+    ELSE '120+'
+  END
+"""
+
+-- CECL / IFRS-9 stage (risk grouping; see notes/code-systems-overview.md):
+let cecl_stage = sql"""
+  CASE
+    WHEN l.charged_off_flag OR l.days_past_due >= 90 THEN 3         -- credit-impaired
+    WHEN l.days_past_due BETWEEN 30 AND 89 THEN 2                    -- significant increase in risk
+    ELSE 1                                                           -- performing
+  END
+"""
+
+let is_delinquent_30 = sql"l.days_past_due >= 30"

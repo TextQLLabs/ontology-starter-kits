@@ -1,0 +1,17 @@
+-- relations/sales.tql — the sales/revenue fact. Backing: schema.tql `sales`.
+-- 1 row per product × territory × month. Gross and net (after rebates/discounts) sales.
+--
+-- ⚠️ GROSS vs NET (gross-to-net) is the central pharma revenue distinction — rebates, chargebacks,
+--    and discounts are large and channel-specific. Net is the real revenue (notes/gross-to-net.md).
+
+let source = sql"${sales}"
+
+-- Expected columns (alias `s`):
+--   product_id        join key
+--   territory_id      join key -> territory
+--   period_month      month
+--   units             units sold (ex-factory or demand units)
+--   gross_sales       list-price sales (WAC)
+--   net_sales         after gross-to-net deductions (the real revenue)
+
+let gtn_pct = sql"(1 - (s.net_sales / NULLIF(s.gross_sales, 0)))"   -- gross-to-net erosion %

@@ -1,0 +1,13 @@
+-- relations/formulary.tql — payer formulary access. Backing: schema.tql `formulary`.
+-- 1 row per product × plan × month. Source for market access (% of lives with favorable coverage).
+
+let source = sql"${formulary}"
+
+-- Expected columns (alias `f`):
+--   product_id        join key
+--   plan_id           join key -> payer_plan (carries `lives`)
+--   as_of_month       month
+--   tier              formulary tier (1=preferred generic … higher = worse access)
+--   access_status     'preferred' | 'covered' | 'not_covered' | 'prior_auth' | 'step_therapy'
+
+let is_favorable = sql"f.access_status IN ('preferred', 'covered')"

@@ -1,0 +1,11 @@
+-- dimensions/instrument.tql — instrument cuts. Join ${instrument} i ON i.instrument_id = <fact>.instrument_id.
+-- The standard "by what was traded" rollups. Backing: ${instrument}.
+
+let by_asset_class = sql"i.asset_class"   -- 'equity' | 'rates' | 'credit' | 'fx' | 'commodity'
+let by_sector      = sql"i.sector"        -- industry / sub-asset-class
+let by_currency    = sql"i.currency"      -- ISO currency
+let by_issuer      = sql"i.issuer"        -- issuing entity / ticker root
+
+-- super-asset-class rollup via the public terminology seed (federated join).
+--   JOIN ${asset_class_ref} ac ON ac.asset_class = i.asset_class
+let by_super_asset_class = sql"ac.super_asset_class"

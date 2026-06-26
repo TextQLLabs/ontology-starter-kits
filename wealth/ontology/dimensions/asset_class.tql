@@ -1,0 +1,13 @@
+-- dimensions/asset_class.tql — asset-class grouping. THE primary allocation cut.
+-- Backing: relations/security.tql (`s`) + terminology asset_class_ref (schema.tql).
+--
+-- Two levels: the security's asset_class, rolled up to a super-class via the public seed.
+--   equity -> Growth assets; fixed_income/cash -> Defensive; alternatives/real_assets -> Diversifiers
+-- JOIN ${asset_class_ref} ac ON ac.asset_class = s.asset_class
+
+let asset_class = sql"s.asset_class"
+let super_class = sql"ac.super_class"           -- 'growth' | 'defensive' | 'diversifier'
+let description = sql"ac.description"
+
+-- Defensive vs growth flag for risk-on/off views.
+let is_defensive = sql"ac.super_class = 'defensive'"

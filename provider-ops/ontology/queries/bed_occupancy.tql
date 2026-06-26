@@ -1,0 +1,22 @@
+-- bed_occupancy.tql — inpatient bed occupancy / census (governed). See notes/capacity-definition.md.
+-- Occupied bed-days / available bed-days over the window, from the midnight census. The capacity
+-- utilization metric. Backings: ${bed_census}.
+
+params {
+  facility_id:  String?
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+let
+  fac_filter = if facility_id == null then sql"" else sql"AND b.facility_id = ${facility_id}"
+
+in sql''
+  SELECT
+    SUM(b.occupied_beds)                                          AS occupied_bed_days,
+    SUM(b.available_beds)                                         AS available_bed_days,
+    SUM(b.occupied_beds) * 1.0 / NULLIF(SUM(b.available_beds), 0) AS bed_occupancy
+  FROM ${bed_census} b
+  WHERE b.census_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${fac_filter}
+''

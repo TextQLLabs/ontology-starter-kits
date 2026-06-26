@@ -1,0 +1,10 @@
+-- relations/book.tql — trading Book / desk (reference data). Backing: schema.tql `book`.
+-- One row per trading book. The grain for desk / trading-business / region cuts.
+
+let source = sql"${book}"
+
+-- Expected columns (alias `b`):
+--   book_id            join key (PK)
+--   desk               trading desk name
+--   trading_business   business line the desk rolls up to
+--   region             booking region (e.g. AMER / EMEA / APAC)

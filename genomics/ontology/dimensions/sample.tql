@@ -1,0 +1,6 @@
+-- dimensions/sample.tql — sample grouping. Backing: relations/sample.tql (`sa`).
+-- Sample type + status are the operational cuts.
+
+let sample_type = sql"sa.sample_type"        -- blood / tumor_ffpe / saliva / cfDNA …
+let status      = sql"sa.status"
+let is_tumor    = sql"(sa.sample_type LIKE 'tumor%')"

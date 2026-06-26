@@ -1,0 +1,10 @@
+-- relations/counterparty.tql — trading Counterparty (reference data). Backing: schema.tql `counterparty`.
+-- One row per counterparty. The grain for credit-exposure / concentration cuts.
+
+let source = sql"${counterparty}"
+
+-- Expected columns (alias `c`):
+--   counterparty_id    join key (PK)
+--   counterparty_type  e.g. bank / hedge_fund / corporate / asset_manager
+--   rating             external credit rating (joins terminology.cpty_rating)
+--   country            domicile country

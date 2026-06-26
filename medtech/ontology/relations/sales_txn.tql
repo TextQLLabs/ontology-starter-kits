@@ -1,0 +1,12 @@
+-- relations/sales_txn.tql — sales order line. Backing: schema.tql `sales_txn`.
+-- One row per sales order line. Source for product revenue, units, and consumable attach.
+
+let source = sql"${sales_txn}"
+
+-- Expected columns (alias `s`):
+--   product_id         FK -> product
+--   account_id         FK -> account
+--   order_date         booking / recognition date (window filter)
+--   units              quantity sold
+--   revenue            line revenue
+--   channel            'direct' | 'distributor'

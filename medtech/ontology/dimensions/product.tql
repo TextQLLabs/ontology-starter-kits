@@ -1,0 +1,13 @@
+-- dimensions/product.tql — product grouping. Backing: relations/product.tql (`p`) + terminology.
+-- Product family / category / class is the primary catalog cut.
+-- JOIN ${product_category_ref} pc ON pc.product_family = p.product_family (category/modality rollup);
+-- JOIN ${device_class_ref}     dc ON dc.device_class   = p.device_class   (FDA risk class).
+
+let product_family = sql"p.product_family"
+let product_line   = sql"p.product_line"
+let category       = sql"p.category"        -- capital / consumable / service
+let modality       = sql"pc.modality"       -- modality rollup (terminology)
+let device_class   = sql"p.device_class"    -- 'I' | 'II' | 'III'
+let risk_class     = sql"dc.risk"           -- FDA risk class label (terminology)
+let segment        = sql"a.segment"         -- commercial segment (relations/account.tql `a`)
+let region         = sql"a.region"          -- territory rollup (relations/account.tql `a`)

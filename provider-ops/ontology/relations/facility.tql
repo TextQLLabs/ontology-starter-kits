@@ -1,0 +1,9 @@
+-- relations/facility.tql — Facility (hospital/campus). Backing: schema.tql `facility`. One row per facility.
+
+let source = sql"${facility}"
+
+-- Expected columns (alias `f`):
+--   facility_id    join key (PK)
+--   name
+--   region         geography rollup
+--   staffed_beds   licensed/staffed bed count (capacity context)

@@ -1,0 +1,9 @@
+-- dimensions/line_of_business.tql — LOB grouping. THE primary book cut.
+-- Backing: relations (policy/premium/claim carry line_of_business) + terminology lob_ref.
+--
+-- Rolls a granular LOB up to the NAIC major line (personal / commercial / life & health).
+-- JOIN ${lob_ref} l ON l.line_of_business = <fact>.line_of_business
+
+let line_of_business = sql"line_of_business"        -- alias-qualify in the surface (pr./clm./pol.)
+let major_line       = sql"l.major_line"            -- 'personal' | 'commercial' | 'life_health'
+let lob_description  = sql"l.description"

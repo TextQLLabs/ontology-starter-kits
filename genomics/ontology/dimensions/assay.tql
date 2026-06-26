@@ -1,0 +1,7 @@
+-- dimensions/assay.tql — assay grouping. Backing: relations/assay.tql (`a`) + terminology.
+-- Assay type (WGS/WES/panel/RNA) and its category are the lab-portfolio cuts.
+-- JOIN ${assaytype_ref} at ON at.assay_type = a.assay_type.
+
+let assay_type     = sql"a.assay_type"
+let assay_category = sql"at.category"        -- 'sequencing' | 'array' | 'expression' (verify)
+let is_targeted    = sql"(a.assay_type = 'panel')"

@@ -1,0 +1,40 @@
+-- schema.tql — THE PHYSICAL MAPPING LAYER. Edit this one file to re-point the ontology at a
+-- different CTMS / EDC / clinical-trial warehouse. Every relation, dimension, and query references
+-- these logical names via `${name}`; nothing outside this file (and `databases/`) may name a
+-- physical table. See MIGRATION.md + run validation/validate_tql.py.
+--
+-- ── Resolution rule ───────────────────────────────────────────────────────────
+-- A `${name}` resolves first against local `let` bindings, then params/lambda args, then the
+-- backings here. validate_tql.py renders every surface with these backings and checks each
+-- referenced column against the live information_schema. Run after ANY edit here.
+--
+-- ── Current backing: the reference model ───────────────────────────────────────
+-- Authored against a generic CTMS/EDC clinical-trial model (CDISC/SDTM-aligned), ANSI/Spark-portable
+-- SQL. Join keys: study_id, site_id, subject_id. ✅ Validated 2026-06-23 on a synthetic CTMS/EDC
+-- warehouse (Databricks) — 9/9 surfaces pinned; see validation/golden-queries.md + schema-mapping.md.
+-- Generic default; repoint per MIGRATION.md.
+
+-- ── Study & sites ─────────────────────────────────────────────────────────────────
+let study         = sql"ctms.study"          -- 1 row / protocol. PK study_id; phase, therapeutic_area, indication, status, planned_enrollment, planned_sites, first_subject_in
+let site          = sql"ctms.site"           -- 1 row / investigator site. PK site_id; study_id, country, region, status, activation_date, planned_activation_date
+
+-- ── Subjects (the participant grain) ───────────────────────────────────────────────
+-- ⚠️ Subjects are PATIENTS — subject_id is a study identifier; DOB/initials are PII. Treatment arm
+--    is BLINDED during the trial — arm-level analysis can unblind (notes/governance-blinding-pii.md).
+let subject       = sql"ctms.subject"        -- 1 row / participant. PK subject_id; study_id, site_id, arm, status, screen_date, enrollment_date, discontinuation_date, discontinuation_reason
+
+-- ── Operational facts ───────────────────────────────────────────────────────────────
+let visit         = sql"ctms.visit"          -- 1 row / subject visit. subject_id, visit_name, planned_day, visit_date, status
+let adverse_event = sql"ctms.adverse_event"  -- 1 row / AE. ae_id, subject_id, ae_term, start_date, severity (CTCAE grade), serious (SAE), related, outcome
+let deviation     = sql"ctms.protocol_deviation" -- 1 row / deviation. deviation_id, subject_id, site_id, category, deviation_date, severity
+let query         = sql"ctms.edc_query"      -- 1 row / EDC data query. query_id, subject_id, status, open_date, close_date
+
+-- ── Analysis horizon ────────────────────────────────────────────────────────────────
+let analysis_end_date = sql"DATE '2024-12-31'"  -- data-cut date; not the wall clock (dry-run finds it)
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- Default join pattern is FEDERATED (zero warehouse writes — notes/terminology-join-pattern.md).
+let phase_ref     = sql"terminology.trial_phase"     -- phase -> ordinal/label (CDISC CT; public)
+let ctcae_ref     = sql"terminology.ctcae_grade"     -- severity grade 1-5 -> label (NCI CTCAE; public)
+let soc_ref       = sql"terminology.meddra_soc"      -- AE term -> System Organ Class (MedDRA SOC; structure only — MedDRA LICENSED)
+let status_ref    = sql"terminology.subject_status"  -- subject status codelist (CDISC; public)

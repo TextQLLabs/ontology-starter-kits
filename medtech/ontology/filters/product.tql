@@ -1,0 +1,16 @@
+-- filters/product.tql — reusable product / device / complaint filter predicates. Scope a question
+-- to a family, channel, installed-base state, or quality flag without hand-typing.
+
+-- ── Product / sales (alias `p` / `s`) ─────────────────────────────────────────────
+let of_family  = (f: String) -> sql"p.product_family = ${f}"
+let of_category = (c: String) -> sql"p.category = ${c}"      -- capital / consumable / service
+let of_channel = (ch: String) -> sql"s.channel = ${ch}"     -- direct / distributor
+
+-- ── Device (alias `d`) ─────────────────────────────────────────────────────────────
+let active_device = sql"d.status = 'active'"
+let installed_by  = (asof: Sql) -> sql"d.install_date <= ${asof}"
+
+-- ── Complaint (alias `c`) ──────────────────────────────────────────────────────────
+let is_mdr     = sql"c.is_mdr"          -- MDR-reportable per 21 CFR 803 (bool column, use directly)
+let is_serious = sql"c.is_serious"      -- serious event (bool column, use directly)
+let open_complaint = sql"c.closed_date IS NULL"

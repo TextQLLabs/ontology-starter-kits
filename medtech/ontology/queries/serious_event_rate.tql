@@ -1,0 +1,25 @@
+-- serious_event_rate.tql — serious-event rate (governed, regulated). See notes/governance-quality.md.
+-- Serious complaints (injury / death / serious-deterioration) received in the window per 1,000
+-- active installed units. The patient-safety escalation signal. Backings: ${complaint}, ${device}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    COUNT(*)                             AS serious_events,
+    (SELECT COUNT(*)
+       FROM ${device} d
+      WHERE d.status = 'active'
+        AND d.install_date <= ${analysis_end_date})  AS active_devices,
+    COUNT(*) * 1000.0
+      / NULLIF((SELECT COUNT(*)
+                  FROM ${device} d
+                 WHERE d.status = 'active'
+                   AND d.install_date <= ${analysis_end_date}), 0)  AS serious_per_1k_devices
+  FROM ${complaint} c
+  WHERE c.is_serious
+    AND c.received_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

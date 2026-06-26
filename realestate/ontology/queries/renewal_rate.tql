@@ -1,0 +1,31 @@
+-- renewal_rate.tql — lease renewal / retention (governed). See notes/leasing.md.
+-- Of leases that came up for renewal in the window, the share that renewed. The retention KPI.
+-- Backings: ${lease}.
+-- ⚠️ Depends on a renewal-outcome column (renewal_status). If renewal is modeled as a successor
+--    lease instead, adapt (notes/leasing.md). basis="rent" weights by rent (dollar retention).
+
+params {
+  basis: Set<"lease" | "rent"> = ["lease"]
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+let
+  renewed_expr = matchSet basis {
+    "lease" -> sql"SUM(CASE WHEN l.renewal_status = 'renewed' THEN 1 ELSE 0 END)"
+    "rent"  -> sql"SUM(CASE WHEN l.renewal_status = 'renewed' THEN l.monthly_rent ELSE 0 END)"
+  }
+  base_expr = matchSet basis {
+    "lease" -> sql"COUNT(*)"
+    "rent"  -> sql"SUM(l.monthly_rent)"
+  }
+
+in sql''
+  SELECT
+    ${renewed_expr}                                       AS renewed,
+    ${base_expr}                                          AS up_for_renewal,
+    ${renewed_expr} * 1.0 / NULLIF(${base_expr}, 0)       AS renewal_rate
+  FROM ${lease} l
+  WHERE l.end_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    AND l.renewal_status IN ('renewed', 'non_renewed', 'month_to_month')
+''

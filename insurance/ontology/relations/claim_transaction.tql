@@ -1,0 +1,15 @@
+-- relations/claim_transaction.tql — claim payment / reserve-change ledger. Backing: schema.tql `claim_txn`.
+-- One row per payment or reserve movement on a claim. Source for loss DEVELOPMENT (how incurred
+-- estimates mature over time) and paid-vs-incurred timing.
+
+let source = sql"${claim_txn}"
+
+-- Expected columns (alias `ct`):
+--   claim_id           join key
+--   txn_date           movement date
+--   payment_amount     loss paid in this movement (+)
+--   reserve_change     case-reserve adjustment (+/-)
+--
+-- ⚠️ Loss triangles / development factors are built from this ledger by accident year × development
+--    age. Out of scope for v1 surfaces (actuarial); the claim snapshot (relations/claim.tql) carries
+--    the current paid + case_reserve for ratio surfaces. See notes/reserve-definition.md.

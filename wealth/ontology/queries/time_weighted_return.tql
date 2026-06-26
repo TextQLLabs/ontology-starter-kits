@@ -1,0 +1,45 @@
+-- time_weighted_return.tql — portfolio return (governed). See notes/return-definition.md.
+-- GOVERNED = time-weighted return (TWR): geometrically links per-period returns, removing the
+--   effect of client cash flows — the GIPS / comparison standard. Reported at book level here;
+--   add an account_id group for per-portfolio.
+-- The money-weighted (Modified Dietz) variant is exposed separately so the two can't be swapped
+--   silently — they answer different questions (manager skill vs. the client's actual experience).
+-- Backings: ${account_value}, ${account}, ${analysis_end_date}.
+-- ⚠️ Requires a clean net_external_flow on account_value (relations/account_value.tql). LN(1+r)
+--    assumes r > -1 per period; a -100% period needs special handling (note in return-definition.md).
+
+params {
+  definition: Set<"time_weighted" | "money_weighted"> = ["time_weighted"]
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+let
+  ret_expr = matchSet definition {
+    "time_weighted" -> sql"(SELECT EXP(SUM(LN(1 + r))) - 1 FROM (SELECT (mv - mv_begin - flow) / NULLIF(mv_begin, 0) AS r FROM periodic WHERE mv_begin IS NOT NULL) x WHERE r IS NOT NULL)"
+    "money_weighted" -> sql"(SELECT (b.mv_end - b.mv_begin - b.total_flow) / NULLIF(b.mv_begin + 0.5 * b.total_flow, 0) FROM bounds b)"
+  }
+
+in sql''
+  WITH series AS (
+    SELECT av.as_of_date,
+           SUM(av.market_value)       AS mv,
+           SUM(av.net_external_flow)  AS flow
+    FROM ${account_value} av
+    JOIN ${account} a ON a.account_id = av.account_id
+    WHERE av.as_of_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    GROUP BY av.as_of_date
+  ),
+  periodic AS (
+    SELECT as_of_date, mv, flow,
+           LAG(mv) OVER (ORDER BY as_of_date) AS mv_begin
+    FROM series
+  ),
+  bounds AS (
+    SELECT
+      (SELECT mv FROM series ORDER BY as_of_date ASC  LIMIT 1) AS mv_begin,
+      (SELECT mv FROM series ORDER BY as_of_date DESC LIMIT 1) AS mv_end,
+      (SELECT SUM(flow) FROM series)                          AS total_flow
+  )
+  SELECT ${ret_expr} AS portfolio_return
+''

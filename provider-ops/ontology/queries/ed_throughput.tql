@@ -1,0 +1,28 @@
+-- ed_throughput.tql — emergency department throughput (governed). See notes/ed-throughput.md.
+-- ED encounter volume, average ED length of stay (hours), and the left-without-being-seen (LWBS)
+-- rate over an arrival window. The ED flow / access signal. Backings: ${encounter}.
+
+params {
+  facility_id:  String?
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+let
+  fac_filter = if facility_id == null then sql"" else sql"AND e.facility_id = ${facility_id}"
+
+-- ⚠️ Dialect: ED LOS is sub-day, so it uses a timestamp difference. `unix_timestamp` is Spark/
+--    Databricks; on Redshift use DATEDIFF(second, admit_ts, discharge_ts)/3600.0, on BigQuery
+--    TIMESTAMP_DIFF(discharge_ts, admit_ts, SECOND)/3600.0. Flag in the dry-run when re-pointing.
+in sql''
+  SELECT
+    COUNT(*)                                                                       AS ed_encounters,
+    AVG((unix_timestamp(e.discharge_ts) - unix_timestamp(e.admit_ts)) / 3600.0)    AS avg_ed_los_hours,
+    SUM(CASE WHEN e.discharge_disposition = 'lwbs' THEN 1 ELSE 0 END)              AS lwbs,
+    SUM(CASE WHEN e.discharge_disposition = 'lwbs' THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                                        AS lwbs_rate
+  FROM ${encounter} e
+  WHERE e.encounter_type = 'ed'
+    AND CAST(e.admit_ts AS DATE) BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${fac_filter}
+''

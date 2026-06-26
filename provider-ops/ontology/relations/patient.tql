@@ -1,0 +1,12 @@
+-- relations/patient.tql — Patient. Backing: schema.tql `patient`. One row per patient.
+-- ⚠️ PHI. patient_id/mrn are join-key-only; never output identifiers (notes/governance-phi.md).
+
+let source = sql"${patient}"
+
+-- Expected columns (alias `pt`):
+--   patient_id     join key (PK) — JOIN KEY ONLY, never an output column
+--   mrn            medical record number — JOIN KEY ONLY, never output
+--   birth_date     for age math only; emit age/age-band, never raw DOB
+--   sex
+--   zip3           3-digit ZIP (already de-identified to <20k-population rule)
+--   deceased_flag

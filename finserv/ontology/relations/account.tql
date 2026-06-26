@@ -1,0 +1,18 @@
+-- relations/account.tql — the Account entity. Backing: schema.tql `account`.
+-- One row per account. The grain balances, products-per-customer, and attrition sit on.
+
+let source = sql"core.account"
+
+-- Stable columns (✅ validated 2026-06-12 via fde-workbench introspect_schema):
+--   account_id         PK
+--   customer_id        FK -> customer
+--   product_id         FK -> product (checking/savings/time_deposit/loan/card)
+--   opened_date / closed_date     (actual names — assumed open_date/close_date were renamed)
+--   status             'open' | 'closed' (no 'dormant' observed; closed_date IS NULL ⇔ status='open')
+--   current_balance    point-in-time balance (sign by product)
+--   average_balance    period average daily balance — the ADB basis for deposits
+--   interest_accrued_ytd   YTD accrual (income on loan/card, expense on deposits) — the NIM source
+--   currency           ISO 4217
+--   (no account_number column in the validated warehouse — keep the mask rule for repoints)
+
+let is_open = sql"(a.closed_date IS NULL AND a.status = 'open')"

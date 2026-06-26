@@ -1,0 +1,28 @@
+-- filters/transaction.tql — reusable transaction-classification predicates.
+-- The safe way to slice spend by merchant category — via MCC, never a guessed merchant-name match.
+-- Condition fact alias = `t`; MCC normalized to 4 chars.
+
+-- Match by MCC prefix/range (the hierarchy rollup).
+-- ✅ validated 2026-06-12: t.mcc is VARCHAR (4-char) — numeric ranges cast via TRY_CAST.
+let mcc_in = (codes: List<String>) -> sql"LPAD(CAST(t.mcc AS VARCHAR),4,'0') IN (${codes})"
+let mcc_between = (lo: String, hi: String) -> sql"TRY_CAST(t.mcc AS INTEGER) BETWEEN ${lo} AND ${hi}"
+
+-- Match by category once the MCC crosswalk is joined (terminology.mcc_codes mx).
+let in_mcc_category = (category: String) -> sql"mx.category = ${category}"
+
+-- Named seed-free spend value sets (inline MCC ranges/codes — no crosswalk needed).
+let spend_set = (name: Set<"dining" | "groceries" | "fuel" | "travel" | "lodging" | "cash_advance">) ->
+  matchSet name {
+    "dining"       -> sql"TRY_CAST(t.mcc AS INTEGER) BETWEEN 5810 AND 5819"
+    "groceries"    -> sql"t.mcc IN ('5411', '5422', '5451', '5462')"
+    "fuel"         -> sql"t.mcc IN ('5541', '5542', '5983')"
+    "travel"       -> sql"(TRY_CAST(t.mcc AS INTEGER) BETWEEN 3000 AND 3299 OR TRY_CAST(t.mcc AS INTEGER) BETWEEN 4500 AND 4599)"   -- airlines + air travel
+    "lodging"      -> sql"TRY_CAST(t.mcc AS INTEGER) BETWEEN 3500 AND 3999"
+    "cash_advance" -> sql"t.mcc IN ('6010', '6011')"
+  }
+  -- ⚠️ STARTER definitions for demo/exploration. For reporting, load the network's authoritative
+  --    MCC list (reference/terminology/mcc_codes.md) and resolve via mcc_category instead.
+
+-- Confirmed-fraud predicate (drives fraud_rate).
+-- ✅ validated 2026-06-12: fraud_flag is BOOLEAN in the warehouse (not 0/1).
+let is_fraud = sql"t.fraud_flag"

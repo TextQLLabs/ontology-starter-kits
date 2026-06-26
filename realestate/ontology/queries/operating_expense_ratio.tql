@@ -1,0 +1,18 @@
+-- operating_expense_ratio.tql — opex ratio (governed). See notes/noi-definition.md.
+-- Operating expense / total income over the window. The cost-efficiency complement to NOI margin
+-- (opex_ratio + noi_margin ≈ 1). Backings: ${property_financial}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    SUM(pf.operating_expense)                                     AS operating_expense,
+    SUM(pf.rental_income + pf.other_income)                       AS total_income,
+    SUM(pf.operating_expense) * 1.0
+      / NULLIF(SUM(pf.rental_income + pf.other_income), 0)        AS operating_expense_ratio
+  FROM ${property_financial} pf
+  WHERE pf.period_month BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

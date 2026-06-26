@@ -1,0 +1,22 @@
+-- position_value.tql — mark-to-market position value as of the reporting date (governed).
+-- See notes/position-value.md. Net (signed) + gross (absolute) market value and position count.
+-- market_value is SIGNED (+ long / − short). Backings: ${position}, ${instrument}.
+
+params {
+  asset_class: String?
+}
+
+let
+  ac_join   = if asset_class == null then sql"" else sql"JOIN ${instrument} i ON i.instrument_id = pos.instrument_id"
+  ac_filter = if asset_class == null then sql"" else sql"AND i.asset_class = ${asset_class}"
+
+in sql''
+  SELECT
+    SUM(pos.market_value)                                        AS net_market_value,
+    SUM(ABS(pos.market_value))                                   AS gross_market_value,
+    COUNT(*)                                                     AS positions
+  FROM ${position} pos
+  ${ac_join}
+  WHERE pos.as_of_date = ${analysis_end_date}
+    ${ac_filter}
+''

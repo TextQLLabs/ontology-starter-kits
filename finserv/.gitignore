@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+credentials*
+*.secret
+licensed-codesets/
+reference/terminology/_build/

@@ -1,0 +1,10 @@
+-- relations/producer.tql — Agent / Broker (distribution). Backing: schema.tql `producer`.
+-- One row per producer. Book-of-business attribution (premium, loss ratio per producer/channel).
+
+let source = sql"${producer}"
+
+-- Expected columns (alias `prd`):
+--   producer_id        join key (PK)
+--   channel            'independent' | 'captive' | 'direct' | 'bancassurance' (verify)
+--   agency             agency / firm rollup
+--   appointment_status active vs terminated

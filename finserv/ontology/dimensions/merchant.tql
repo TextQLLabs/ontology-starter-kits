@@ -1,0 +1,35 @@
+-- dimensions/merchant.tql — the MCC classification layer. A centerpiece (parallel to ICD-10 in healthcare).
+--
+-- Why: a raw 4-digit MCC on every card transaction is useless as a filter — analysts think in
+-- CATEGORIES ("dining", "travel", "groceries"). This maps MCC -> category so Ana resolves
+-- "restaurant spend" deterministically. Backing: relations/transaction.tql (`t`) + terminology.
+-- Crosswalk joins in Ana's Python sandbox (zero warehouse writes — notes/terminology-join-pattern.md).
+--
+-- MCC (ISO 18245): 4-digit code, e.g. 5411 Grocery Stores, 5812 Eating Places/Restaurants,
+--   5541 Service Stations, 4511 Airlines. Grouped into categories (Retail, Dining, Travel, …).
+
+-- ✅ validated 2026-06-12 via fde-workbench: t.mcc is VARCHAR, already 4-char. The LPAD normalizer
+--    is a harmless no-op here; numeric range comparisons below cast through TRY_CAST.
+let mcc        = sql"LPAD(CAST(t.mcc AS VARCHAR), 4, '0')"
+
+-- Join terminology.mcc_codes mx ON mx.mcc = LPAD(CAST(t.mcc AS VARCHAR),4,'0')
+let mcc_description = sql"mx.description"
+let mcc_category   = sql"mx.category"          -- e.g. 'Dining', 'Travel', 'Groceries', 'Fuel'
+
+-- Range-based fallback groups (no crosswalk needed) — MCC ranges are loosely organized:
+let mcc_group_coarse = sql"""
+  CASE
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 3000 AND 3299 THEN 'Airlines'
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 3300 AND 3499 THEN 'Auto Rental'
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 3500 AND 3999 THEN 'Lodging'
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 5300 AND 5399 THEN 'Wholesale'
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 5400 AND 5499 THEN 'Groceries'
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 5500 AND 5599 THEN 'Automotive/Fuel'
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 5600 AND 5699 THEN 'Apparel'
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 5800 AND 5899 THEN 'Dining'
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 5900 AND 5999 THEN 'Retail'
+    WHEN TRY_CAST(t.mcc AS INTEGER) BETWEEN 7990 AND 7999 THEN 'Recreation'
+    ELSE 'Other'
+  END
+"""
+-- Prefer the crosswalk (mcc_category) when loaded; the coarse range map is the seed-free fallback.

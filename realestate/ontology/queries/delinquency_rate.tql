@@ -1,0 +1,19 @@
+-- delinquency_rate.tql — delinquency (governed). See notes/collections.md.
+-- Past-due outstanding balance / billed, as of the reporting date. The credit-risk / arrears signal.
+-- Backings: ${ledger}, ${analysis_end_date}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    SUM(g.amount_billed)                                          AS billed,
+    SUM(g.amount_billed - g.amount_paid)                          AS outstanding,
+    SUM(CASE WHEN g.due_date < ${analysis_end_date} THEN (g.amount_billed - g.amount_paid) ELSE 0 END) AS past_due_outstanding,
+    SUM(CASE WHEN g.due_date < ${analysis_end_date} THEN (g.amount_billed - g.amount_paid) ELSE 0 END) * 1.0
+      / NULLIF(SUM(g.amount_billed), 0)                           AS delinquency_rate
+  FROM ${ledger} g
+  WHERE g.period_month BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

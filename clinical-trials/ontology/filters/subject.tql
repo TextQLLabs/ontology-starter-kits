@@ -1,0 +1,16 @@
+-- filters/subject.tql — reusable subject/study filter predicates. Scope a question to a study,
+-- site, phase, or subject state without hand-typing status strings.
+
+-- ── Scope (subject alias `su`, study alias `st`) ──────────────────────────────────
+let in_study   = (study: String) -> sql"su.study_id = ${study}"
+let in_site    = (site: String)  -> sql"su.site_id = ${site}"
+let in_phase   = (phase: String) -> sql"st.phase = ${phase}"
+
+-- ── Subject state ─────────────────────────────────────────────────────────────────
+let enrolled       = sql"su.enrollment_date IS NOT NULL"
+let screen_failed  = sql"su.status = 'screen_failed'"
+let discontinued   = sql"su.status = 'discontinued'"
+let completed      = sql"su.status = 'completed'"
+
+-- ⚠️ DO NOT filter/group by `su.arm` (treatment assignment) in default analytics — arm-level cuts
+--    can unblind the study. Arm is gated to unblinded/DSMB roles (notes/governance-blinding-pii.md).

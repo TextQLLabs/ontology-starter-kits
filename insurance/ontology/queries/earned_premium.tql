@@ -1,0 +1,25 @@
+-- earned_premium.tql — earned premium (governed). See notes/premium-definition.md.
+-- EARNED (not written) premium — recognized pro-rata over the term; the correct top line and the
+-- denominator for loss/combined ratio. Backings: ${premium}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  line_of_business: String?
+}
+
+let
+  lob_filter = if line_of_business == null then sql"" else sql"AND pr.line_of_business = ${line_of_business}"
+
+in sql''
+  -- NOTE: report EARNED here. Do NOT SUM(written_premium) off this series — written premium is
+  -- booked once at inception and repeats across the policy's monthly earned rows, so summing it
+  -- over-counts ~12x. Written/in-force premium comes from the policy grain
+  -- (policies_in_force.tql / new_business_premium.tql).
+  SELECT
+    SUM(pr.earned_premium)        AS earned_premium,
+    COUNT(DISTINCT pr.policy_id)  AS policies_earning
+  FROM ${premium} pr
+  WHERE pr.as_of_month BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${lob_filter}
+''

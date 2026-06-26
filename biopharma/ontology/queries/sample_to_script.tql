@@ -1,0 +1,20 @@
+-- sample_to_script.tql — sampling efficiency (governed). See notes/targeting.md.
+-- Sample units dropped / new prescriptions (NRx) for our products. High ratios flag sampling
+-- without conversion. Backings: ${call_activity}, ${rx}, ${product}.
+-- ⚠️ Sample drops are compliance-tracked (PDMA sample accountability — governance-hcp-pii.md §3).
+
+params {
+  period_start: String = "2024-01-01"
+  period_end:   String = "2024-12-31"
+}
+
+let
+  samples = sql"(SELECT SUM(ca.samples_dropped) FROM ${call_activity} ca JOIN ${product} pr ON pr.product_id = ca.product_id WHERE pr.is_own = TRUE AND ca.call_date BETWEEN DATE ${period_start} AND DATE ${period_end})"
+  nrx     = sql"(SELECT SUM(rx.nrx) FROM ${rx} rx JOIN ${product} pr ON pr.product_id = rx.product_id WHERE pr.is_own = TRUE AND rx.period_month BETWEEN DATE ${period_start} AND DATE ${period_end})"
+
+in sql''
+  SELECT
+    ${samples}                          AS samples_dropped,
+    ${nrx}                              AS nrx,
+    ${samples} * 1.0 / NULLIF(${nrx}, 0) AS sample_to_script
+''

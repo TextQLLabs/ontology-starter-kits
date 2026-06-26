@@ -1,0 +1,25 @@
+-- aum.tql — assets under management (governed). See notes/aum-definition.md.
+-- Backings via schema.tql (${account_value}, ${account}, ${client}, ${analysis_end_date}).
+-- DECISION (basis): point_in_time = book value at the horizon snapshot; average_12m = mean of
+--   period-end book totals over the trailing 12 months (smooths flows/markets — the billing/KPI basis).
+-- Grain note: AUM sums portfolio market_value at ONE valuation date — never across dates
+--   (notes/grain.md). Open accounts only (close_date IS NULL).
+
+params {
+  basis: Set<"point_in_time" | "average_12m"> = ["point_in_time"]
+  segment: String?
+}
+
+let
+  seg_join = if segment == null then sql"" else sql"JOIN ${client} cl ON cl.client_id = a.client_id AND cl.segment = ${segment}"
+  aum_expr = matchSet basis {
+    "point_in_time" -> sql"(SELECT SUM(av.market_value) FROM ${account_value} av JOIN ${account} a ON a.account_id = av.account_id ${seg_join} WHERE av.as_of_date = ${analysis_end_date} AND a.close_date IS NULL)"
+    "average_12m"   -> sql"(SELECT AVG(d.tot) FROM (SELECT av.as_of_date, SUM(av.market_value) AS tot FROM ${account_value} av JOIN ${account} a ON a.account_id = av.account_id ${seg_join} WHERE av.as_of_date > ${analysis_end_date} - INTERVAL '12' MONTH AND av.as_of_date <= ${analysis_end_date} AND a.close_date IS NULL GROUP BY av.as_of_date) d)"
+  }
+  acct_count = sql"(SELECT COUNT(*) FROM ${account} a WHERE a.close_date IS NULL)"
+
+in sql''
+  SELECT
+    ${aum_expr}    AS aum,
+    ${acct_count}  AS open_accounts
+''

@@ -1,0 +1,23 @@
+-- or_utilization.tql — operating-room prime-time utilization (governed). See notes/or-utilization.md.
+-- Actual in-room minutes / allocated block minutes over the window. The surgical-capacity metric.
+-- Backings: ${or_case}.
+
+params {
+  facility_id:  String?
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+let
+  fac_filter = if facility_id == null then sql"" else sql"AND o.facility_id = ${facility_id}"
+
+in sql''
+  SELECT
+    COUNT(*)                                                       AS cases,
+    SUM(o.actual_minutes)                                          AS used_minutes,
+    SUM(o.block_minutes)                                           AS block_minutes,
+    SUM(o.actual_minutes) * 1.0 / NULLIF(SUM(o.block_minutes), 0)  AS or_utilization
+  FROM ${or_case} o
+  WHERE o.case_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${fac_filter}
+''

@@ -1,0 +1,21 @@
+-- dv01_exposure.tql — aggregate DV01 (rates sensitivity) as of the reporting date (governed).
+-- See notes/dv01-exposure.md. Dollar P&L impact of a 1bp parallel rate move, summed across books.
+-- Backings: ${risk}, ${book}.
+
+params {
+  desk: String?
+}
+
+let
+  desk_join   = if desk == null then sql"" else sql"JOIN ${book} b ON b.book_id = r.book_id"
+  desk_filter = if desk == null then sql"" else sql"AND b.desk = ${desk}"
+
+in sql''
+  SELECT
+    SUM(r.dv01)                                                  AS dv01,
+    COUNT(*)                                                     AS books
+  FROM ${risk} r
+  ${desk_join}
+  WHERE r.risk_date = ${analysis_end_date}
+    ${desk_filter}
+''

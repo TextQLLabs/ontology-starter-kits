@@ -1,0 +1,21 @@
+-- net_flows.tql — net new money (governed). See notes/aum-definition.md.
+-- Net flows = client-driven contributions minus withdrawals — EXCLUDES market movement. This is
+-- the growth KPI for wealth/asset managers (organic growth vs. market beta).
+-- Source: account_value.net_external_flow (the isolated client-flow series). If your warehouse
+-- lacks it, derive from transactions where flow_type='external' (relations/transaction.tql).
+-- Backings: ${account_value}, ${account}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    SUM(av.net_external_flow)                                          AS net_flows,
+    SUM(CASE WHEN av.net_external_flow > 0 THEN av.net_external_flow ELSE 0 END) AS gross_inflows,
+    SUM(CASE WHEN av.net_external_flow < 0 THEN av.net_external_flow ELSE 0 END) AS gross_outflows
+  FROM ${account_value} av
+  JOIN ${account} a ON a.account_id = av.account_id
+  WHERE av.as_of_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

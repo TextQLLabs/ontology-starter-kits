@@ -1,0 +1,20 @@
+-- complaint_closure_days.tql — complaint handling cycle time (governed, regulated). See notes/complaints.md.
+-- Complaints received in the window, how many remain open, and the average days to close those that
+-- closed. Complaint-handling timeliness is auditable under 21 CFR 820.198. Backings: ${complaint}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+-- ⚠️ Dialect: DATEDIFF(end, start) is the Spark/Databricks 2-arg form (days). Redshift:
+--    DATEDIFF(day, c.received_date, c.closed_date); BigQuery: DATE_DIFF(c.closed_date, c.received_date, DAY).
+in sql''
+  SELECT
+    COUNT(*)                                                       AS complaints,
+    SUM(CASE WHEN c.closed_date IS NULL THEN 1 ELSE 0 END)         AS open_complaints,
+    AVG(CASE WHEN c.closed_date IS NOT NULL
+             THEN DATEDIFF(c.closed_date, c.received_date) END)    AS avg_closure_days
+  FROM ${complaint} c
+  WHERE c.received_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

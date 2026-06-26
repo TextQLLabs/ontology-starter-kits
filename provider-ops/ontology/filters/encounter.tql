@@ -1,0 +1,17 @@
+-- filters/encounter.tql — reusable encounter / charge / appointment predicates. Scope a question to
+-- an encounter type, service line, or window without hand-typing.
+
+-- ── Encounter (alias `e`) ─────────────────────────────────────────────────────────
+let of_type        = (t: String) -> sql"e.encounter_type = ${t}"
+let inpatient      = sql"e.encounter_type = 'inpatient'"
+let ed             = sql"e.encounter_type = 'ed'"
+let discharged     = sql"e.discharge_ts IS NOT NULL"
+let alive_at_disch = sql"e.discharge_disposition <> 'expired'"
+let discharged_in  = (start: String, end: String) -> sql"CAST(e.discharge_ts AS DATE) BETWEEN DATE ${start} AND DATE ${end}"
+
+-- ── Charge (alias `c`) ──────────────────────────────────────────────────────────
+let of_payer       = (p: String) -> sql"c.payer_type = ${p}"
+let denied         = sql"c.denial_flag"
+
+-- ── Appointment (alias `a`) ─────────────────────────────────────────────────────
+let no_show        = sql"a.status = 'no_show'"

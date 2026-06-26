@@ -1,0 +1,10 @@
+complaint_type,grouping,description
+device_malfunction,malfunction,Device failed to perform to specification (no patient harm reported)
+software_error,malfunction,Software/firmware fault or unexpected behavior
+mechanical_failure,malfunction,Physical / mechanical component failure
+patient_injury,injury,Event associated with patient injury
+serious_injury,injury,Serious injury (potential MDR / 21 CFR 803)
+death,injury,Event associated with a death (MDR-reportable)
+use_error,use_error,Error in device use / human-factors issue
+labeling_ifu,use_error,Unclear or insufficient labeling / instructions-for-use
+setup_handling,use_error,Improper setup, handling, or maintenance by the user

@@ -1,0 +1,21 @@
+-- installed_base.tql — active installed base (governed). See notes/installed-base.md.
+-- Count of devices in the field that are active as of the reporting date. The denominator behind
+-- attach, complaint, and availability rates. Backings: ${device}, ${product}.
+
+params {
+  product_family: String?
+}
+
+let
+  pf_join   = if product_family == null then sql"" else sql"JOIN ${product} p ON p.product_id = d.product_id"
+  pf_filter = if product_family == null then sql"" else sql"AND p.product_family = ${product_family}"
+
+in sql''
+  SELECT
+    COUNT(*)                             AS active_devices
+  FROM ${device} d
+  ${pf_join}
+  WHERE d.status = 'active'
+    AND d.install_date <= ${analysis_end_date}
+    ${pf_filter}
+''

@@ -1,0 +1,35 @@
+-- delinquency_rate.tql — loan delinquency (governed). See notes/delinquency-definition.md.
+-- DECISION (basis): "dollar" = delinquent balance / total balance (the reported default);
+--   "account" = delinquent accounts / total accounts. DECISION (threshold): DPD cutoff (30/60/90).
+-- Dialect: DUCKDB (validated warehouse). ✅ validated 2026-06-12 via fde-workbench:
+--   balance column = outstanding_principal (assumed current_balance); active book = NOT
+--   charged_off_flag (no status enum — paid-off loans simply carry 0 outstanding);
+--   loan has no region column (param unbacked, kept for repoints).
+
+params {
+  basis: Set<"dollar" | "account"> = ["dollar"]
+  dpd_threshold: Set<"30" | "60" | "90"> = ["30"]
+  region: String?    -- ⚠️ unbacked in validated warehouse
+}
+
+let
+  region_filter = if region == null then sql"" else sql"AND l.region = ${region}"
+  thr = matchSet dpd_threshold { "30" -> sql"30"  "60" -> sql"60"  "90" -> sql"90" }
+  numer = matchSet basis {
+    "dollar"  -> sql"SUM(CASE WHEN l.days_past_due >= ${thr} THEN l.outstanding_principal ELSE 0 END)"
+    "account" -> sql"SUM(CASE WHEN l.days_past_due >= ${thr} THEN 1 ELSE 0 END)"
+  }
+  denom = matchSet basis {
+    "dollar"  -> sql"SUM(l.outstanding_principal)"
+    "account" -> sql"COUNT(*)"
+  }
+
+in sql''
+  SELECT
+    ${numer}                              AS delinquent,
+    ${denom}                              AS total,
+    ${numer} * 1.0 / NULLIF(${denom}, 0) AS delinquency_rate
+  FROM core.loan l
+  WHERE NOT l.charged_off_flag
+    ${region_filter}
+''

@@ -1,0 +1,20 @@
+-- relations/account.tql — the Account/Portfolio entity. Backing: schema.tql `account`.
+-- One row per portfolio. The grain almost everything joins to (positions, transactions, values).
+
+let source = sql"${account}"
+
+-- Expected columns (alias `a`):
+--   account_id        join key (PK)
+--   client_id         FK -> client
+--   advisor_id        FK -> advisor (attribution; may be null for self-directed)
+--   account_type      'taxable' | 'ira' | 'roth' | '401k' | 'trust' | 'institutional' (verify)
+--   custodian         custody venue
+--   mandate           discretionary vs advisory vs brokerage
+--   target_model_id   model portfolio for drift analysis (may be null)
+--   inception_date    performance-since-inception anchor
+--   open_date, close_date    -- close_date IS NULL = open (the canonical open filter)
+--   base_currency     reporting currency for the portfolio
+
+-- Canonical status flags (used across AUM / flows / attrition surfaces).
+let is_open    = sql"a.close_date IS NULL"
+let is_managed = sql"a.mandate IN ('discretionary', 'advisory')"   -- fee-generating; verify values

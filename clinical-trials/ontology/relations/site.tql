@@ -1,0 +1,14 @@
+-- relations/site.tql — investigator Site. Backing: schema.tql `site`.
+-- One row per site on a study. Drives site activation + enrollment-per-site velocity.
+
+let source = sql"${site}"
+
+-- Expected columns (alias `si`):
+--   site_id            join key (PK)
+--   study_id           FK -> study
+--   country, region    geography
+--   status             'selected' | 'activated' | 'enrolling' | 'closed' (verify)
+--   activation_date    when the site went live (null = not yet activated)
+--   planned_activation_date  for cycle-time vs plan
+
+let is_activated = sql"si.activation_date IS NOT NULL"

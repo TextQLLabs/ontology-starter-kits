@@ -1,0 +1,20 @@
+-- dimensions/product.tql — product grouping. Backing: relations/account.tql joined to `product`.
+-- Drives products-per-customer (cross-sell) and product-level balance/volume breakdowns.
+
+-- Join core.product p ON p.product_id = a.product_id
+-- ✅ validated 2026-06-12 via fde-workbench: product_type is granular — there is NO generic 'deposit'.
+let product_type = sql"p.product_type"     -- 'checking' | 'savings' | 'time_deposit' | 'loan' | 'card'
+let product_name = sql"p.product_name"     -- (assumed name was p.name)
+
+-- Deposit predicate (the governed deposits definition — see queries/deposit_balance.tql):
+let is_deposit_product = sql"p.product_type IN ('checking', 'savings', 'time_deposit')"
+
+-- Coarse family for cross-sell counting (distinct families a customer holds):
+let product_family = sql"""
+  CASE
+    WHEN p.product_type IN ('checking', 'savings', 'time_deposit') THEN 'Deposits'
+    WHEN p.product_type = 'loan'    THEN 'Lending'
+    WHEN p.product_type = 'card'    THEN 'Cards'
+    ELSE 'Other'
+  END
+"""

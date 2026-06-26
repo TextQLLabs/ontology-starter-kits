@@ -1,0 +1,20 @@
+-- relations/policy.tql — the Policy entity. Backing: schema.tql `policy`.
+-- One row per policy (contract). The spine for in-force, retention, new business, and the join
+-- target for premium + claims.
+
+let source = sql"${policy}"
+
+-- Expected columns (alias `pol`):
+--   policy_id          join key (PK)
+--   policyholder_id    FK -> policyholder
+--   producer_id        FK -> producer (distribution attribution)
+--   line_of_business   'personal_auto' | 'homeowners' | 'commercial_property' | 'life' | … (verify)
+--   effective_date, expiration_date    -- the policy term
+--   status             'active' | 'cancelled' | 'expired' (verify enum)
+--   written_premium    booked premium for the term (NOT the earned denominator — see premium)
+--   renewal_status     'new' | 'renewed' | 'non_renewed' | 'lapsed'  (drives retention + new business)
+
+-- In-force at a date: term covers the date and not cancelled.
+let in_force_at = (d: Sql) -> sql"pol.effective_date <= ${d} AND pol.expiration_date > ${d} AND pol.status = 'active'"
+let is_new      = sql"pol.renewal_status = 'new'"
+let is_renewed  = sql"pol.renewal_status = 'renewed'"

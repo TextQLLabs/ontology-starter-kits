@@ -1,0 +1,20 @@
+-- relations/hcp.tql — Health Care Professional (prescriber). Backing: schema.tql `hcp`.
+-- One row per prescriber. The demand-side grain for Rx, targeting, and reach/frequency.
+--
+-- ⚠️ HCP-level data is regulated (HCP privacy + Sunshine Act / Open Payments for spend). npi/name
+--    are direct identifiers — join keys only, never output (notes/governance-hcp-pii.md §0).
+--    Decile/Rx are competitively sensitive (often licensed Rx data — LICENSING.md).
+
+let source = sql"${hcp}"
+
+-- Expected columns (alias `h`):
+--   hcp_id            join key (PK)
+--   npi               National Provider Identifier (identifier — not an output)
+--   specialty         NUCC specialty (joins specialty_ref)
+--   decile            1-10 prescribing-volume rank in the relevant market (10 = highest)
+--   target_tier       targeting segment (e.g. A/B/C) for field deployment
+--   hco_id            FK -> hco (affiliation)
+--   territory_id      FK -> territory (alignment)
+
+let is_high_decile = sql"h.decile >= 8"          -- the high-value prescribers
+let is_target      = sql"h.target_tier IS NOT NULL AND h.target_tier <> 'no_see'"

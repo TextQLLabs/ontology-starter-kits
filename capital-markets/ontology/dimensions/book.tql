@@ -1,0 +1,6 @@
+-- dimensions/book.tql — book / desk cuts. Join ${book} b ON b.book_id = <fact>.book_id.
+-- The standard "by who traded it" rollups. Backing: ${book}.
+
+let by_desk             = sql"b.desk"
+let by_trading_business = sql"b.trading_business"
+let by_region           = sql"b.region"

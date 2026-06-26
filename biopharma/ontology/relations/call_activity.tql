@@ -1,0 +1,16 @@
+-- relations/call_activity.tql — field-force call/detail activity. Backing: schema.tql `call_activity`.
+-- 1 row per rep call/detail on an HCP. Source for reach, frequency, Rx-per-call, sample-to-script.
+--
+-- ⚠️ Sample drops are regulated (PDMA sample accountability — notes/governance-hcp-pii.md §3).
+
+let source = sql"${call_activity}"
+
+-- Expected columns (alias `ca`):
+--   rep_id            join key -> rep
+--   hcp_id            join key -> prescriber
+--   product_id        product detailed on the call
+--   call_date         date
+--   details           number of products detailed in the interaction
+--   samples_dropped   sample units left (compliance-tracked)
+
+let in_window = (start: String, end: String) -> sql"ca.call_date BETWEEN DATE ${start} AND DATE ${end}"

@@ -1,0 +1,14 @@
+-- relations/instrument.tql — tradeable Instrument (reference data). Backing: schema.tql `instrument`.
+-- One row per instrument. The grain for asset-class / sector / issuer cuts.
+
+let source = sql"${instrument}"
+
+-- Expected columns (alias `i`):
+--   instrument_id      join key (PK)
+--   asset_class        'equity' | 'rates' | 'credit' | 'fx' | 'commodity'
+--   sector             industry / sub-asset-class
+--   currency           ISO currency of the instrument
+--   issuer             issuing entity / ticker root
+
+let is_equity = sql"i.asset_class = 'equity'"
+let is_credit = sql"i.asset_class = 'credit'"

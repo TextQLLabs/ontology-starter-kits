@@ -1,0 +1,23 @@
+-- relations/security.tql — the Instrument master. Backing: schema.tql `security`.
+-- One row per security. Carries the identifier tuple + classification used by every allocation cut.
+--
+-- ⚠️ Security identifiers are a TUPLE, like clinical codes — original (ticker) + normalized
+--    (figi) + system + version. Group/join on the NORMALIZED, license-clean id (FIGI), never a
+--    hand-typed ticker. CUSIP/ISIN are licensed; FIGI is public. See notes/coding-tuple.md +
+--    LICENSING.md.
+
+let source = sql"${security}"
+
+-- Expected columns (alias `s`):
+--   security_id        join key (PK; the warehouse surrogate)
+--   figi               OpenFIGI id (PUBLIC normalized identifier — prefer for joins)
+--   cusip, isin        licensed identifiers (structural; do not redistribute)
+--   ticker             human/original symbol (the "source_value"; never the join key)
+--   asset_class        'equity' | 'fixed_income' | 'cash' | 'alternatives' | 'real_assets' (verify)
+--   gics_sector        GICS sector code (equities; mapping is licensed — LICENSING.md)
+--   issuer_id          issuer entity (single-issuer concentration)
+--   currency           ISO-4217 trading currency
+
+let figi          = sql"s.figi"
+let asset_class   = sql"s.asset_class"
+let is_equity     = sql"s.asset_class = 'equity'"

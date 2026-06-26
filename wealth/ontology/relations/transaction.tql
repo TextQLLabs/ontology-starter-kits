@@ -1,0 +1,20 @@
+-- relations/transaction.tql — trades + cash flows. Backing: schema.tql `transaction`.
+-- One row per posting. Source for net flows, turnover, realized gains, and (if no clean
+-- account_value.net_external_flow) the derived external-flow series for returns.
+
+let source = sql"${transaction}"
+
+-- Expected columns (alias `t`):
+--   account_id        join key
+--   security_id       FK -> security (null for pure cash flows)
+--   txn_type          'buy' | 'sell' | 'dividend' | 'interest' | 'contribution' | 'withdrawal' | 'fee' | 'transfer_in' | 'transfer_out' (verify exact values — dry-run)
+--   flow_type         'external' (client money in/out) vs 'internal' (buy/sell/income) — CRITICAL for flows/returns
+--   trade_date, settle_date
+--   quantity, price
+--   gross_amount      signed cash amount (+ into account / - out)
+
+-- External flows = client-driven money in/out (the net-flows numerator; excluded from TWR market return).
+-- ⚠️ flow_type values are dataset-specific — confirm before trusting flows. If absent, classify by txn_type.
+let is_external_flow = sql"t.flow_type = 'external'"
+let is_contribution  = sql"t.txn_type IN ('contribution', 'transfer_in')"
+let is_withdrawal    = sql"t.txn_type IN ('withdrawal', 'transfer_out')"

@@ -1,0 +1,15 @@
+-- relations/product.tql — the marketed Product. Backing: schema.tql `product`.
+-- One row per product/brand. The join target for Rx, sales, calls, formulary, and the market basket.
+
+let source = sql"${product}"
+
+-- Expected columns (alias `pr`):
+--   product_id        join key (PK)
+--   brand             brand/trade name
+--   molecule          active ingredient (the generic-equivalent grouping)
+--   therapeutic_area  e.g. oncology, immunology, cardiometabolic (joins ta_ref)
+--   ndc               product NDC (public; joins ndc_ref)
+--   market_id         FK -> market (the competitive basket for share)
+--   is_own            TRUE = our product, FALSE = competitor (for market share)
+
+let is_own = sql"pr.is_own = TRUE"

@@ -1,0 +1,39 @@
+-- market_share.tql — market share within the competitive basket (governed). See notes/rx-metrics.md.
+-- OUR volume / TOTAL market volume, per market basket (market_id groups competitors). metric picks
+-- TRx (share of total scripts), NRx, or NBRx (new-to-brand share — the leading share signal).
+-- Backings: ${rx}, ${product}.
+
+params {
+  metric: Set<"trx" | "nrx" | "nbrx"> = ["trx"]
+  period_start: String = "2024-01-01"
+  period_end:   String = "2024-12-31"
+  market: String?
+}
+
+let
+  metric_col = matchSet metric {
+    "trx"  -> sql"rx.trx"
+    "nrx"  -> sql"rx.nrx"
+    "nbrx" -> sql"rx.nbrx"
+  }
+  market_filter = if market == null then sql"" else sql"AND pr.market_id = ${market}"
+
+in sql''
+  WITH mkt AS (
+    SELECT pr.market_id,
+           SUM(${metric_col})                                      AS market_vol,
+           SUM(CASE WHEN pr.is_own THEN ${metric_col} ELSE 0 END)  AS own_vol
+    FROM ${rx} rx
+    JOIN ${product} pr ON pr.product_id = rx.product_id
+    WHERE rx.period_month BETWEEN DATE ${period_start} AND DATE ${period_end}
+      ${market_filter}
+    GROUP BY pr.market_id
+  )
+  SELECT
+    market_id,
+    own_vol,
+    market_vol,
+    own_vol * 1.0 / NULLIF(market_vol, 0) AS market_share
+  FROM mkt
+  ORDER BY market_vol DESC
+''

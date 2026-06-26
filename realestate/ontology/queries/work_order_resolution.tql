@@ -1,0 +1,18 @@
+-- work_order_resolution.tql — maintenance resolution (governed). See notes/operations.md.
+-- Open work orders, average resolution time (closed), and total cost over the window. The
+-- operations/resident-experience signal. Backings: ${work_order}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+}
+
+in sql''
+  SELECT
+    SUM(CASE WHEN w.closed_date IS NULL THEN 1 ELSE 0 END)                                 AS open_work_orders,
+    COUNT(*)                                                                               AS total_work_orders,
+    AVG(CASE WHEN w.closed_date IS NOT NULL THEN DATEDIFF(w.closed_date, w.opened_date) END) AS avg_resolution_days,
+    SUM(w.cost)                                                                            AS total_cost
+  FROM ${work_order} w
+  WHERE w.opened_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+''

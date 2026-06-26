@@ -1,0 +1,20 @@
+-- relations/position.tql — the Holding fact. Backing: schema.tql `position`.
+-- 1 row per account / security / as_of_date. Drives allocation, concentration, holdings analysis.
+--
+-- ⚠️ GRAIN: positions are a SNAPSHOT per as_of_date. Always filter to ONE as_of_date (the
+--    analysis horizon) before summing market_value — summing across dates multiplies AUM by the
+--    number of snapshots. The #1 holdings-analysis bug. (notes/claim-grain analog → here it's
+--    "one snapshot date", see notes/grain.md.)
+
+let source = sql"${position}"
+
+-- Expected columns (alias `p`):
+--   account_id        join key
+--   security_id       FK -> security
+--   as_of_date        snapshot date  (FILTER to one date)
+--   quantity          units / shares / par held
+--   market_value      position MV in account base currency
+--   cost_basis        for unrealized gain/loss
+--
+-- The latest-snapshot predicate (use the analysis horizon, or MAX(as_of_date) per account):
+let at_horizon = sql"p.as_of_date = ${analysis_end_date}"

@@ -1,0 +1,28 @@
+-- advisor_book.tql — book of business per advisor (governed).
+-- AUM, account count, client count per advisor at the horizon. See notes/glossary.md.
+-- Backings: ${account}, ${account_value}, ${analysis_end_date}.
+-- Governance: advisor_id is internal; client counts are aggregates — suppress books below
+-- min_cell_size and never emit client identifiers (notes/governance-mnpi-pii.md).
+
+params {
+  min_aum: String?    -- optional floor to focus on material books
+}
+
+let
+  having_clause = if min_aum == null then sql"" else sql"HAVING SUM(av.market_value) >= ${min_aum}"
+
+in sql''
+  SELECT
+    a.advisor_id,
+    COUNT(DISTINCT a.account_id)  AS accounts,
+    COUNT(DISTINCT a.client_id)   AS clients,
+    SUM(av.market_value)          AS aum
+  FROM ${account} a
+  JOIN ${account_value} av
+    ON av.account_id = a.account_id
+   AND av.as_of_date = ${analysis_end_date}
+  WHERE a.close_date IS NULL
+  GROUP BY a.advisor_id
+  ${having_clause}
+  ORDER BY aum DESC
+''

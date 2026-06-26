@@ -1,0 +1,22 @@
+-- query_aging.tql — EDC data-query backlog & aging (governed). See notes/data-management.md.
+-- Open queries, total queries, and average age of open queries (days as of the data cut). The
+-- database-lock-readiness signal. Backings: ${query}, ${subject}, ${analysis_end_date}.
+
+params {
+  study_id: String?
+}
+
+let
+  join_filter = if study_id == null then sql"" else sql"AND su.study_id = ${study_id}"
+
+in sql''
+  SELECT
+    SUM(CASE WHEN q.status = 'open' THEN 1 ELSE 0 END)   AS open_queries,
+    COUNT(*)                                             AS total_queries,
+    SUM(CASE WHEN q.status = 'open' THEN 1 ELSE 0 END) * 1.0 / NULLIF(COUNT(*), 0) AS open_rate,
+    AVG(CASE WHEN q.status = 'open' THEN DATEDIFF(${analysis_end_date}, q.open_date) END) AS avg_open_age_days
+  FROM ${query} q
+  JOIN ${subject} su ON su.subject_id = q.subject_id
+  WHERE 1=1
+    ${join_filter}
+''

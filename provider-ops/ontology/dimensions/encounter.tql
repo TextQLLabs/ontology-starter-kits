@@ -1,0 +1,10 @@
+-- dimensions/encounter.tql — encounter grouping. Backing: relations/encounter.tql (`e`) +
+-- department (`d`) + terminology. Service line is the primary clinical cut; reach it through the
+-- department. JOIN ${service_line_ref} sl ON sl.key = d.service_line for the curated rollup.
+
+let encounter_type = sql"e.encounter_type"
+let disposition    = sql"e.discharge_disposition"
+let service_line   = sql"d.service_line"          -- via relations/department.tql
+let dept_type      = sql"d.dept_type"
+let drg            = sql"e.drg_code"               -- JOIN ${drg_ref} for description/MDC/weight
+let is_planned     = sql"e.is_planned_admission"

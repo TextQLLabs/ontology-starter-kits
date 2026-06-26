@@ -1,0 +1,6 @@
+-- dimensions/geography.tql — market/region grouping. Backing: relations/property.tql (`p`) +
+-- terminology market_ref. JOIN ${market_ref} m ON m.market = p.market.
+
+let market   = sql"p.market"
+let cbsa     = sql"m.cbsa"        -- Core-Based Statistical Area (US Census)
+let region   = sql"m.region"      -- national region rollup

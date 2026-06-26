@@ -1,0 +1,28 @@
+-- trading_volume.tql — executed trading volume over a window (governed). See notes/trading-volume.md.
+-- Notional, trade count, and quantity from the execution store. The headline flow metric.
+-- Backings: ${trade}, ${instrument}, ${book}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  asset_class:  String?
+  desk:         String?
+}
+
+let
+  ac_join   = if asset_class == null then sql"" else sql"JOIN ${instrument} i ON i.instrument_id = t.instrument_id"
+  ac_filter = if asset_class == null then sql"" else sql"AND i.asset_class = ${asset_class}"
+  desk_join   = if desk == null then sql"" else sql"JOIN ${book} b ON b.book_id = t.book_id"
+  desk_filter = if desk == null then sql"" else sql"AND b.desk = ${desk}"
+
+in sql''
+  SELECT
+    SUM(t.notional)                                              AS notional,
+    COUNT(*)                                                     AS trades,
+    SUM(t.quantity)                                              AS quantity
+  FROM ${trade} t
+  ${ac_join}
+  ${desk_join}
+  WHERE t.trade_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${ac_filter} ${desk_filter}
+''

@@ -1,0 +1,46 @@
+-- schema.tql — THE PHYSICAL MAPPING LAYER. Edit this one file to re-point the ontology at a
+-- different property-management / real-estate book of record (Yardi, MRI, RealPage, Entrata…).
+-- Every relation, dimension, and query references these logical names via `${name}`; nothing
+-- outside this file (and `databases/`) may name a physical table. See MIGRATION.md + validate_tql.py.
+--
+-- ── Resolution rule ───────────────────────────────────────────────────────────
+-- A `${name}` resolves first against local `let` bindings, then params/lambda args, then the
+-- backings here. validate_tql.py renders every surface with these backings and checks each
+-- referenced column against the live information_schema. Run after ANY edit here.
+--
+-- ── Current backing: the reference model ───────────────────────────────────────
+-- Authored against a generic commercial/residential REAL-ESTATE + property-management model,
+-- ANSI/Spark-portable SQL. Join keys: property_id, unit_id, lease_id, tenant_id. ⚠️ v1 — statically
+-- validated (validate_tql.py); not yet run on a live connector. Confirm names via dry-run.
+--
+-- ⚠️ Scope: real estate / property operations (the AWS ECRT vertical). Construction-project and
+--    transportation/logistics are separate future siblings — see notes/glossary.md.
+
+-- ── Assets & space ────────────────────────────────────────────────────────────────
+let property      = sql"core.property"        -- 1 row / property. PK property_id; name, property_type, market, region, units_count, rentable_sqft, acquisition_date, status, owner_id
+let unit          = sql"core.unit"            -- 1 row / leasable unit. PK unit_id; property_id, unit_type, sqft, market_rent, status (occupied/vacant/down)
+
+-- ── Leases & tenants ────────────────────────────────────────────────────────────
+let lease         = sql"core.lease"           -- 1 row / lease. PK lease_id; unit_id, property_id, tenant_id, start_date, end_date, monthly_rent, status, renewal_status, lease_type
+let tenant        = sql"core.tenant"          -- 1 row / tenant. PK tenant_id; tenant_type (residential/commercial), segment
+-- ⚠️ Tenant identity (name, SSN for residential) is PII; leasing analysis is FAIR-HOUSING regulated
+--    (notes/governance-pii-fairhousing.md).
+
+-- ── Financials ──────────────────────────────────────────────────────────────────
+let ledger        = sql"core.lease_ledger"    -- 1 row / lease / period / charge. lease_id, period_month, charge_type, amount_billed, amount_paid, due_date
+let property_financial = sql"core.property_financial" -- 1 row / property / month. rental_income, other_income, operating_expense (the NOI inputs)
+
+-- ── Operations ──────────────────────────────────────────────────────────────────
+let work_order    = sql"core.work_order"      -- 1 row / maintenance work order. work_order_id, property_id, unit_id, category, opened_date, closed_date, status, cost
+
+-- ── Ownership (asset management) ──────────────────────────────────────────────────
+let owner         = sql"core.owner"           -- 1 row / owner/fund. PK owner_id; fund, sponsor (multi-owner managers segregate by this — see governance)
+
+-- ── Analysis horizon ────────────────────────────────────────────────────────────────
+let analysis_end_date = sql"DATE '2024-12-31'"   -- reporting date; not the wall clock (dry-run finds it)
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- Default join pattern is FEDERATED (zero warehouse writes — notes/terminology-join-pattern.md).
+let property_type_ref = sql"terminology.property_type"   -- property_type -> sector (multifamily/office/retail/industrial; public seed)
+let charge_type_ref   = sql"terminology.charge_type"      -- charge_type -> revenue/recoverable grouping (seed)
+let market_ref        = sql"terminology.cbsa_market"      -- market -> CBSA/region (US Census; public)

@@ -1,0 +1,7 @@
+variant_type,variant_group,so_term
+SNV,short,SO:0001483
+indel,short,SO:1000032
+MNV,short,SO:0002007
+CNV,structural,SO:0001019
+SV,structural,SO:0001537
+fusion,structural,SO:0000806

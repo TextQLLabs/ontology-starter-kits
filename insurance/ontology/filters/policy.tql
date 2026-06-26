@@ -1,0 +1,14 @@
+-- filters/policy.tql — reusable policy/claim filter predicates. Pair with dimensions/line_of_business
+-- + dimensions/peril. Scope a question to a slice of the book without hand-typing codes.
+
+-- ── By line of business (alias-qualify the column at the call site) ───────────────
+let in_lob = (lob: String) -> sql"line_of_business = ${lob}"
+let in_lob_set = (lobs: List<String>) -> sql"line_of_business IN (${lobs})"
+
+-- ── Policy status / in-force (policy alias `pol`) ────────────────────────────────
+let policy_active = sql"pol.status = 'active'"
+let in_force_at   = (d: Sql) -> sql"pol.effective_date <= ${d} AND pol.expiration_date > ${d} AND pol.status = 'active'"
+
+-- ── Claim status (claim alias `clm`) ─────────────────────────────────────────────
+let claim_open   = sql"clm.status = 'open'"
+let claim_in_window = (start: String, end: String) -> sql"clm.loss_date BETWEEN DATE ${start} AND DATE ${end}"

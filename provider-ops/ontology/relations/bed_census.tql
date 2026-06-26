@@ -1,0 +1,11 @@
+-- relations/bed_census.tql — daily bed census. Backing: schema.tql `bed_census`.
+-- One row per facility per census date (the midnight snapshot). Grain for bed occupancy.
+
+let source = sql"${bed_census}"
+
+-- Expected columns (alias `b`):
+--   facility_id     FK -> facility  (grain: facility × census_date)
+--   census_date     the census day
+--   available_beds  staffed/available beds that day (occupancy denominator)
+--   occupied_beds   beds occupied at census (occupancy numerator)
+-- ⚠️ Census is a point-in-time snapshot summed to bed-days over a window — NOT a row per patient.

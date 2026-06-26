@@ -1,0 +1,17 @@
+-- coverage_adequacy.tql — sequencing depth adequacy (governed). See notes/lab-ops.md.
+-- % of samples whose mean coverage meets the minimum depth threshold. Under-covered samples can
+-- miss true variants — a sensitivity guardrail. Backings: ${qc_metric}.
+
+params {
+  min_coverage: Int = 30    -- e.g. 30x WGS, 100x+ targeted panels (set per assay)
+}
+
+in sql''
+  SELECT
+    COUNT(*)                                                            AS samples,
+    SUM(CASE WHEN qc.mean_coverage >= ${min_coverage} THEN 1 ELSE 0 END) AS adequate,
+    AVG(qc.mean_coverage)                                               AS avg_coverage,
+    SUM(CASE WHEN qc.mean_coverage >= ${min_coverage} THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                             AS coverage_adequacy_rate
+  FROM ${qc_metric} qc
+''

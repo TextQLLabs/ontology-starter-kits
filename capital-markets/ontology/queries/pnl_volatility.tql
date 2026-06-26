@@ -1,0 +1,24 @@
+-- pnl_volatility.tql — daily P&L volatility over a window (governed). See notes/pnl-volatility.md.
+-- Standard deviation of daily trading P&L, plus the annualized figure (× √252 trading days).
+-- The earnings-stability metric. Backings: ${pnl}, ${book}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  desk:         String?
+}
+
+let
+  desk_join   = if desk == null then sql"" else sql"JOIN ${book} b ON b.book_id = p.book_id"
+  desk_filter = if desk == null then sql"" else sql"AND b.desk = ${desk}"
+
+in sql''
+  SELECT
+    STDDEV(p.trading_pnl)                                        AS daily_pnl_stddev,
+    AVG(p.trading_pnl)                                           AS avg_daily_pnl,
+    STDDEV(p.trading_pnl) * SQRT(252)                            AS annualized_pnl_vol
+  FROM ${pnl} p
+  ${desk_join}
+  WHERE p.pnl_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${desk_filter}
+''

@@ -1,0 +1,13 @@
+-- dimensions/geography.tql — state / region grouping. Backing: relations/policyholder.tql (`ph`)
+-- + terminology state_ref.
+--
+-- State is the regulatory + rating unit in US insurance (rates are filed by state). Roll up to
+-- region for book-level views. JOIN ${state_ref} st ON st.state_code = ph.state
+--
+-- ⚠️ FAIR PRICING: geographic + protected-class rating is regulated (unfair-discrimination /
+--    redlining rules). Surface geographic loss/pricing analysis in aggregate, with the §4
+--    safeguards in notes/governance-pii.md.
+
+let state    = sql"ph.state"
+let region   = sql"st.region"
+let state_name = sql"st.state_name"

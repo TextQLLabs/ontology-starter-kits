@@ -1,0 +1,22 @@
+-- ae_rate.tql — adverse-event rate (governed). See notes/safety.md.
+-- % of enrolled subjects with ≥1 AE, and AEs per subject. Backings: ${adverse_event}, ${subject}.
+-- ⚠️ Arm-AGNOSTIC by design — arm-level AE cuts can unblind (notes/governance-blinding-pii.md).
+
+params {
+  study_id: String?
+}
+
+let
+  su_filter = if study_id == null then sql"" else sql"AND su.study_id = ${study_id}"
+  enrolled        = sql"(SELECT COUNT(*) FROM ${subject} su WHERE su.enrollment_date IS NOT NULL ${su_filter})"
+  subj_with_ae    = sql"(SELECT COUNT(DISTINCT ae.subject_id) FROM ${adverse_event} ae JOIN ${subject} su ON su.subject_id = ae.subject_id WHERE su.enrollment_date IS NOT NULL ${su_filter})"
+  total_aes       = sql"(SELECT COUNT(*) FROM ${adverse_event} ae JOIN ${subject} su ON su.subject_id = ae.subject_id WHERE su.enrollment_date IS NOT NULL ${su_filter})"
+
+in sql''
+  SELECT
+    ${enrolled}                                  AS enrolled_subjects,
+    ${subj_with_ae}                              AS subjects_with_ae,
+    ${total_aes}                                 AS total_aes,
+    ${subj_with_ae} * 1.0 / NULLIF(${enrolled}, 0) AS pct_subjects_with_ae,
+    ${total_aes}    * 1.0 / NULLIF(${enrolled}, 0) AS aes_per_subject
+''

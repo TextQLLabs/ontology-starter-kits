@@ -1,0 +1,17 @@
+-- relations/card.tql — the Card entity. Backing: schema.tql `card`.
+-- One row per issued card. Supports card-spend, interchange, and fraud analysis (via transactions).
+
+let source = sql"core.card"
+
+-- Stable columns (✅ validated 2026-06-12 via fde-workbench introspect_schema):
+--   card_id            PK
+--   account_id         FK -> account
+--   customer_id        FK -> customer (denormalized)
+--   issued_date        (assumed name was issue_date)
+--   credit_limit
+--   card_status        (assumed name was status)
+--   ❌ missing vs assumed model: card_type, pan_last4, expiry_date
+--      (no PAN data at all in validated warehouse — PCI rule kept for repoints)
+
+let is_active = sql"cd.card_status = 'active'"
+-- ⚠️ governance-pii.md: never join to or emit a full PAN; card analytics use pan_last4 + account_id.

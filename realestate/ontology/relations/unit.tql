@@ -1,0 +1,15 @@
+-- relations/unit.tql — leasable Unit. Backing: schema.tql `unit`.
+-- One row per unit. The grain for physical occupancy + availability.
+
+let source = sql"${unit}"
+
+-- Expected columns (alias `u`):
+--   unit_id            join key (PK)
+--   property_id        FK -> property
+--   unit_type          floorplan / suite type
+--   sqft
+--   market_rent        asking rent (for loss-to-lease / gain-to-lease)
+--   status             'occupied' | 'vacant' | 'down' (off-line / not rentable)
+
+let is_occupied = sql"u.status = 'occupied'"
+let is_rentable = sql"u.status <> 'down'"      -- exclude down units from occupancy denominator

@@ -1,0 +1,11 @@
+-- relations/risk.tql — daily Risk snapshot. Backing: schema.tql `risk`.
+-- One row per book / risk_date. ⚠️ snapshot grain — filter to ${analysis_end_date} for an as-of view.
+
+let source = sql"${risk}"
+
+-- Expected columns (alias `r`):
+--   book_id            FK -> book
+--   risk_date          risk snapshot date
+--   var_95             1-day 95% Value-at-Risk
+--   var_limit          approved VaR limit for the book
+--   dv01               dollar value of a 01 (rates sensitivity)

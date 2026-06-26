@@ -1,0 +1,51 @@
+-- schema.tql — THE PHYSICAL MAPPING LAYER. Edit this one file to re-point the ontology at a
+-- different policy-admin / claims / actuarial warehouse. Every relation, dimension, and query
+-- references these logical names via `${name}`; nothing outside this file (and `databases/`) may
+-- name a physical table. See MIGRATION.md + run validation/validate_tql.py.
+--
+-- ── Resolution rule ───────────────────────────────────────────────────────────
+-- A `${name}` resolves first against local `let` bindings in the file, then params/lambda args,
+-- then the backings declared here. validate_tql.py renders every surface with these backings and
+-- checks each referenced column against the live information_schema. Run after ANY edit here.
+--
+-- ── Current backing: the reference model ───────────────────────────────────────
+-- Authored against a generic P&C-leaning INSURANCE model (policy admin + claims + premium),
+-- ANSI/Spark-portable SQL. Join keys: policy_id, policyholder_id, claim_id. Life/health extend the
+-- same spine (face amount, in-force, lapse) — see notes/glossary.md. ✅ Validated 2026-06-18 on a
+-- synthetic P&C carrier warehouse (Databricks) — 9/9 surfaces pinned; see validation/golden-queries.md
+-- + validation/schema-mapping.md. This default points at the GENERIC model; repoint per MIGRATION.md.
+
+-- ── Parties & distribution ──────────────────────────────────────────────────────
+let policyholder  = sql"policy.policyholder"     -- 1 row / insured party. PK policyholder_id; segment, state
+let producer      = sql"policy.producer"         -- 1 row / agent/broker. PK producer_id; channel, agency
+
+-- ── Policies & coverage ─────────────────────────────────────────────────────────
+let policy        = sql"policy.policy"           -- 1 row / policy. PK policy_id; FK policyholder_id, producer_id; line_of_business, effective_date, expiration_date, status, written_premium, renewal_status
+let coverage      = sql"policy.coverage"         -- 1 row / coverage line. coverage_id, policy_id, peril, coverage_limit, deductible
+
+-- ── Premium (earned series — THE denominator for ratios) ──────────────────────────
+-- 1 row / policy / period. Written premium is booked at inception; EARNED premium recognizes it
+-- pro-rata over the policy term — earned is the correct denominator for loss/combined ratio
+-- (notes/premium-definition.md).
+let premium       = sql"policy.premium_earned"   -- policy_id, as_of_month, written_premium, earned_premium, commission, uw_expense, line_of_business
+
+-- ── Claims (the loss side) ────────────────────────────────────────────────────────
+let claim         = sql"policy.claim"            -- 1 row / claim. claim_id, policy_id, line_of_business, loss_date, report_date, status, cause_of_loss, paid_loss, case_reserve  (incurred = paid_loss + case_reserve)
+let claim_txn     = sql"policy.claim_transaction" -- 1 row / claim payment or reserve change (loss development). claim_id, txn_date, payment_amount, reserve_change
+
+-- ── Exposure ──────────────────────────────────────────────────────────────────────
+-- Frequency denominators. Reference model uses policies-in-force; many carriers use earned
+-- exposure units (car-years, house-years) — repoint to your exposure fact if present.
+-- (No separate table in the reference model — PIF is derived from `policy`.)
+
+-- ── Analysis horizon ────────────────────────────────────────────────────────────────
+-- "Today" for in-force counts and trailing windows = the LAST DATE PRESENT IN YOUR DATA, not the
+-- wall clock. Update on re-point (dry-run finds it).
+let analysis_end_date = sql"DATE '2024-12-31'"
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- Default join pattern is FEDERATED (zero warehouse writes — notes/terminology-join-pattern.md).
+let lob_ref       = sql"terminology.naic_lob"        -- line_of_business -> major_line (NAIC annual-statement lines; public)
+let peril_ref     = sql"terminology.peril"           -- peril/cause-of-loss -> peril_group (public taxonomy seed)
+let state_ref     = sql"terminology.fips_state"      -- state code -> name/region (public)
+let country_ref   = sql"terminology.iso_3166"        -- country codes (public)

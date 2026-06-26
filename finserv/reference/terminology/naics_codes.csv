@@ -1,0 +1,2123 @@
+naics,sector_name,industry_name,source_version
+11,"Agriculture, Forestry, Fishing and Hunting","Agriculture, Forestry, Fishing and Hunting",naics_2022
+111,"Agriculture, Forestry, Fishing and Hunting",Crop Production,naics_2022
+1111,"Agriculture, Forestry, Fishing and Hunting",Oilseed and Grain Farming,naics_2022
+11111,"Agriculture, Forestry, Fishing and Hunting",Soybean Farming,naics_2022
+111110,"Agriculture, Forestry, Fishing and Hunting",Soybean Farming,naics_2022
+11112,"Agriculture, Forestry, Fishing and Hunting",Oilseed (except Soybean) Farming,naics_2022
+111120,"Agriculture, Forestry, Fishing and Hunting",Oilseed (except Soybean) Farming,naics_2022
+11113,"Agriculture, Forestry, Fishing and Hunting",Dry Pea and Bean Farming,naics_2022
+111130,"Agriculture, Forestry, Fishing and Hunting",Dry Pea and Bean Farming,naics_2022
+11114,"Agriculture, Forestry, Fishing and Hunting",Wheat Farming,naics_2022
+111140,"Agriculture, Forestry, Fishing and Hunting",Wheat Farming,naics_2022
+11115,"Agriculture, Forestry, Fishing and Hunting",Corn Farming,naics_2022
+111150,"Agriculture, Forestry, Fishing and Hunting",Corn Farming,naics_2022
+11116,"Agriculture, Forestry, Fishing and Hunting",Rice Farming,naics_2022
+111160,"Agriculture, Forestry, Fishing and Hunting",Rice Farming,naics_2022
+11119,"Agriculture, Forestry, Fishing and Hunting",Other Grain Farming,naics_2022
+111191,"Agriculture, Forestry, Fishing and Hunting",Oilseed and Grain Combination Farming,naics_2022
+111199,"Agriculture, Forestry, Fishing and Hunting",All Other Grain Farming,naics_2022
+1112,"Agriculture, Forestry, Fishing and Hunting",Vegetable and Melon Farming,naics_2022
+11121,"Agriculture, Forestry, Fishing and Hunting",Vegetable and Melon Farming,naics_2022
+111211,"Agriculture, Forestry, Fishing and Hunting",Potato Farming,naics_2022
+111219,"Agriculture, Forestry, Fishing and Hunting",Other Vegetable (except Potato) and Melon Farming,naics_2022
+1113,"Agriculture, Forestry, Fishing and Hunting",Fruit and Tree Nut Farming,naics_2022
+11131,"Agriculture, Forestry, Fishing and Hunting",Orange Groves,naics_2022
+111310,"Agriculture, Forestry, Fishing and Hunting",Orange Groves,naics_2022
+11132,"Agriculture, Forestry, Fishing and Hunting",Citrus (except Orange) Groves,naics_2022
+111320,"Agriculture, Forestry, Fishing and Hunting",Citrus (except Orange) Groves,naics_2022
+11133,"Agriculture, Forestry, Fishing and Hunting",Noncitrus Fruit and Tree Nut Farming,naics_2022
+111331,"Agriculture, Forestry, Fishing and Hunting",Apple Orchards,naics_2022
+111332,"Agriculture, Forestry, Fishing and Hunting",Grape Vineyards,naics_2022
+111333,"Agriculture, Forestry, Fishing and Hunting",Strawberry Farming,naics_2022
+111334,"Agriculture, Forestry, Fishing and Hunting",Berry (except Strawberry) Farming,naics_2022
+111335,"Agriculture, Forestry, Fishing and Hunting",Tree Nut Farming,naics_2022
+111336,"Agriculture, Forestry, Fishing and Hunting",Fruit and Tree Nut Combination Farming,naics_2022
+111339,"Agriculture, Forestry, Fishing and Hunting",Other Noncitrus Fruit Farming,naics_2022
+1114,"Agriculture, Forestry, Fishing and Hunting","Greenhouse, Nursery, and Floriculture Production",naics_2022
+11141,"Agriculture, Forestry, Fishing and Hunting",Food Crops Grown Under Cover,naics_2022
+111411,"Agriculture, Forestry, Fishing and Hunting",Mushroom Production,naics_2022
+111419,"Agriculture, Forestry, Fishing and Hunting",Other Food Crops Grown Under Cover,naics_2022
+11142,"Agriculture, Forestry, Fishing and Hunting",Nursery and Floriculture Production,naics_2022
+111421,"Agriculture, Forestry, Fishing and Hunting",Nursery and Tree Production,naics_2022
+111422,"Agriculture, Forestry, Fishing and Hunting",Floriculture Production,naics_2022
+1119,"Agriculture, Forestry, Fishing and Hunting",Other Crop Farming,naics_2022
+11191,"Agriculture, Forestry, Fishing and Hunting",Tobacco Farming,naics_2022
+111910,"Agriculture, Forestry, Fishing and Hunting",Tobacco Farming,naics_2022
+11192,"Agriculture, Forestry, Fishing and Hunting",Cotton Farming,naics_2022
+111920,"Agriculture, Forestry, Fishing and Hunting",Cotton Farming,naics_2022
+11193,"Agriculture, Forestry, Fishing and Hunting",Sugarcane Farming,naics_2022
+111930,"Agriculture, Forestry, Fishing and Hunting",Sugarcane Farming,naics_2022
+11194,"Agriculture, Forestry, Fishing and Hunting",Hay Farming,naics_2022
+111940,"Agriculture, Forestry, Fishing and Hunting",Hay Farming,naics_2022
+11199,"Agriculture, Forestry, Fishing and Hunting",All Other Crop Farming,naics_2022
+111991,"Agriculture, Forestry, Fishing and Hunting",Sugar Beet Farming,naics_2022
+111992,"Agriculture, Forestry, Fishing and Hunting",Peanut Farming,naics_2022
+111998,"Agriculture, Forestry, Fishing and Hunting",All Other Miscellaneous Crop Farming,naics_2022
+112,"Agriculture, Forestry, Fishing and Hunting",Animal Production and Aquaculture,naics_2022
+1121,"Agriculture, Forestry, Fishing and Hunting",Cattle Ranching and Farming,naics_2022
+11211,"Agriculture, Forestry, Fishing and Hunting","Beef Cattle Ranching and Farming, including Feedlots",naics_2022
+112111,"Agriculture, Forestry, Fishing and Hunting",Beef Cattle Ranching and Farming,naics_2022
+112112,"Agriculture, Forestry, Fishing and Hunting",Cattle Feedlots,naics_2022
+11212,"Agriculture, Forestry, Fishing and Hunting",Dairy Cattle and Milk Production,naics_2022
+112120,"Agriculture, Forestry, Fishing and Hunting",Dairy Cattle and Milk Production,naics_2022
+11213,"Agriculture, Forestry, Fishing and Hunting",Dual-Purpose Cattle Ranching and Farming,naics_2022
+112130,"Agriculture, Forestry, Fishing and Hunting",Dual-Purpose Cattle Ranching and Farming,naics_2022
+1122,"Agriculture, Forestry, Fishing and Hunting",Hog and Pig Farming,naics_2022
+11221,"Agriculture, Forestry, Fishing and Hunting",Hog and Pig Farming,naics_2022
+112210,"Agriculture, Forestry, Fishing and Hunting",Hog and Pig Farming,naics_2022
+1123,"Agriculture, Forestry, Fishing and Hunting",Poultry and Egg Production,naics_2022
+11231,"Agriculture, Forestry, Fishing and Hunting",Chicken Egg Production,naics_2022
+112310,"Agriculture, Forestry, Fishing and Hunting",Chicken Egg Production,naics_2022
+11232,"Agriculture, Forestry, Fishing and Hunting",Broilers and Other Meat Type Chicken Production,naics_2022
+112320,"Agriculture, Forestry, Fishing and Hunting",Broilers and Other Meat Type Chicken Production,naics_2022
+11233,"Agriculture, Forestry, Fishing and Hunting",Turkey Production,naics_2022
+112330,"Agriculture, Forestry, Fishing and Hunting",Turkey Production,naics_2022
+11234,"Agriculture, Forestry, Fishing and Hunting",Poultry Hatcheries,naics_2022
+112340,"Agriculture, Forestry, Fishing and Hunting",Poultry Hatcheries,naics_2022
+11239,"Agriculture, Forestry, Fishing and Hunting",Other Poultry Production,naics_2022
+112390,"Agriculture, Forestry, Fishing and Hunting",Other Poultry Production,naics_2022
+1124,"Agriculture, Forestry, Fishing and Hunting",Sheep and Goat Farming,naics_2022
+11241,"Agriculture, Forestry, Fishing and Hunting",Sheep Farming,naics_2022
+112410,"Agriculture, Forestry, Fishing and Hunting",Sheep Farming,naics_2022
+11242,"Agriculture, Forestry, Fishing and Hunting",Goat Farming,naics_2022
+112420,"Agriculture, Forestry, Fishing and Hunting",Goat Farming,naics_2022
+1125,"Agriculture, Forestry, Fishing and Hunting",Aquaculture,naics_2022
+11251,"Agriculture, Forestry, Fishing and Hunting",Aquaculture,naics_2022
+112511,"Agriculture, Forestry, Fishing and Hunting",Finfish Farming and Fish Hatcheries,naics_2022
+112512,"Agriculture, Forestry, Fishing and Hunting",Shellfish Farming,naics_2022
+112519,"Agriculture, Forestry, Fishing and Hunting",Other Aquaculture,naics_2022
+1129,"Agriculture, Forestry, Fishing and Hunting",Other Animal Production,naics_2022
+11291,"Agriculture, Forestry, Fishing and Hunting",Apiculture,naics_2022
+112910,"Agriculture, Forestry, Fishing and Hunting",Apiculture,naics_2022
+11292,"Agriculture, Forestry, Fishing and Hunting",Horses and Other Equine Production,naics_2022
+112920,"Agriculture, Forestry, Fishing and Hunting",Horses and Other Equine Production,naics_2022
+11293,"Agriculture, Forestry, Fishing and Hunting",Fur-Bearing Animal and Rabbit Production,naics_2022
+112930,"Agriculture, Forestry, Fishing and Hunting",Fur-Bearing Animal and Rabbit Production,naics_2022
+11299,"Agriculture, Forestry, Fishing and Hunting",All Other Animal Production,naics_2022
+112990,"Agriculture, Forestry, Fishing and Hunting",All Other Animal Production,naics_2022
+113,"Agriculture, Forestry, Fishing and Hunting",Forestry and Logging,naics_2022
+1131,"Agriculture, Forestry, Fishing and Hunting",Timber Tract Operations,naics_2022
+11311,"Agriculture, Forestry, Fishing and Hunting",Timber Tract Operations,naics_2022
+113110,"Agriculture, Forestry, Fishing and Hunting",Timber Tract Operations,naics_2022
+1132,"Agriculture, Forestry, Fishing and Hunting",Forest Nurseries and Gathering of Forest Products,naics_2022
+11321,"Agriculture, Forestry, Fishing and Hunting",Forest Nurseries and Gathering of Forest Products,naics_2022
+113210,"Agriculture, Forestry, Fishing and Hunting",Forest Nurseries and Gathering of Forest Products,naics_2022
+1133,"Agriculture, Forestry, Fishing and Hunting",Logging,naics_2022
+11331,"Agriculture, Forestry, Fishing and Hunting",Logging,naics_2022
+113310,"Agriculture, Forestry, Fishing and Hunting",Logging,naics_2022
+114,"Agriculture, Forestry, Fishing and Hunting","Fishing, Hunting and Trapping",naics_2022
+1141,"Agriculture, Forestry, Fishing and Hunting",Fishing,naics_2022
+11411,"Agriculture, Forestry, Fishing and Hunting",Fishing,naics_2022
+114111,"Agriculture, Forestry, Fishing and Hunting",Finfish Fishing,naics_2022
+114112,"Agriculture, Forestry, Fishing and Hunting",Shellfish Fishing,naics_2022
+114119,"Agriculture, Forestry, Fishing and Hunting",Other Marine Fishing,naics_2022
+1142,"Agriculture, Forestry, Fishing and Hunting",Hunting and Trapping,naics_2022
+11421,"Agriculture, Forestry, Fishing and Hunting",Hunting and Trapping,naics_2022
+114210,"Agriculture, Forestry, Fishing and Hunting",Hunting and Trapping,naics_2022
+115,"Agriculture, Forestry, Fishing and Hunting",Support Activities for Agriculture and Forestry,naics_2022
+1151,"Agriculture, Forestry, Fishing and Hunting",Support Activities for Crop Production,naics_2022
+11511,"Agriculture, Forestry, Fishing and Hunting",Support Activities for Crop Production,naics_2022
+115111,"Agriculture, Forestry, Fishing and Hunting",Cotton Ginning,naics_2022
+115112,"Agriculture, Forestry, Fishing and Hunting","Soil Preparation, Planting, and Cultivating",naics_2022
+115113,"Agriculture, Forestry, Fishing and Hunting","Crop Harvesting, Primarily by Machine",naics_2022
+115114,"Agriculture, Forestry, Fishing and Hunting",Postharvest Crop Activities (except Cotton Ginning),naics_2022
+115115,"Agriculture, Forestry, Fishing and Hunting",Farm Labor Contractors and Crew Leaders,naics_2022
+115116,"Agriculture, Forestry, Fishing and Hunting",Farm Management Services,naics_2022
+1152,"Agriculture, Forestry, Fishing and Hunting",Support Activities for Animal Production,naics_2022
+11521,"Agriculture, Forestry, Fishing and Hunting",Support Activities for Animal Production,naics_2022
+115210,"Agriculture, Forestry, Fishing and Hunting",Support Activities for Animal Production,naics_2022
+1153,"Agriculture, Forestry, Fishing and Hunting",Support Activities for Forestry,naics_2022
+11531,"Agriculture, Forestry, Fishing and Hunting",Support Activities for Forestry,naics_2022
+115310,"Agriculture, Forestry, Fishing and Hunting",Support Activities for Forestry,naics_2022
+21,"Mining, Quarrying, and Oil and Gas Extraction","Mining, Quarrying, and Oil and Gas Extraction",naics_2022
+211,"Mining, Quarrying, and Oil and Gas Extraction",Oil and Gas Extraction,naics_2022
+2111,"Mining, Quarrying, and Oil and Gas Extraction",Oil and Gas Extraction,naics_2022
+21112,"Mining, Quarrying, and Oil and Gas Extraction",Crude Petroleum Extraction,naics_2022
+211120,"Mining, Quarrying, and Oil and Gas Extraction",Crude Petroleum Extraction,naics_2022
+21113,"Mining, Quarrying, and Oil and Gas Extraction",Natural Gas Extraction,naics_2022
+211130,"Mining, Quarrying, and Oil and Gas Extraction",Natural Gas Extraction,naics_2022
+212,"Mining, Quarrying, and Oil and Gas Extraction",Mining (except Oil and Gas),naics_2022
+2121,"Mining, Quarrying, and Oil and Gas Extraction",Coal Mining,naics_2022
+21211,"Mining, Quarrying, and Oil and Gas Extraction",Coal Mining,naics_2022
+212114,"Mining, Quarrying, and Oil and Gas Extraction",Surface Coal Mining,naics_2022
+212115,"Mining, Quarrying, and Oil and Gas Extraction",Underground Coal Mining,naics_2022
+2122,"Mining, Quarrying, and Oil and Gas Extraction",Metal Ore Mining,naics_2022
+21221,"Mining, Quarrying, and Oil and Gas Extraction",Iron Ore Mining,naics_2022
+212210,"Mining, Quarrying, and Oil and Gas Extraction",Iron Ore Mining,naics_2022
+21222,"Mining, Quarrying, and Oil and Gas Extraction",Gold Ore and Silver Ore Mining,naics_2022
+212220,"Mining, Quarrying, and Oil and Gas Extraction",Gold Ore and Silver Ore Mining,naics_2022
+21223,"Mining, Quarrying, and Oil and Gas Extraction","Copper, Nickel, Lead, and Zinc Mining",naics_2022
+212230,"Mining, Quarrying, and Oil and Gas Extraction","Copper, Nickel, Lead, and Zinc Mining",naics_2022
+21229,"Mining, Quarrying, and Oil and Gas Extraction",Other Metal Ore Mining,naics_2022
+212290,"Mining, Quarrying, and Oil and Gas Extraction",Other Metal Ore Mining,naics_2022
+2123,"Mining, Quarrying, and Oil and Gas Extraction",Nonmetallic Mineral Mining and Quarrying,naics_2022
+21231,"Mining, Quarrying, and Oil and Gas Extraction",Stone Mining and Quarrying,naics_2022
+212311,"Mining, Quarrying, and Oil and Gas Extraction",Dimension Stone Mining and Quarrying,naics_2022
+212312,"Mining, Quarrying, and Oil and Gas Extraction",Crushed and Broken Limestone Mining and Quarrying,naics_2022
+212313,"Mining, Quarrying, and Oil and Gas Extraction",Crushed and Broken Granite Mining and Quarrying,naics_2022
+212319,"Mining, Quarrying, and Oil and Gas Extraction",Other Crushed and Broken Stone Mining and Quarrying,naics_2022
+21232,"Mining, Quarrying, and Oil and Gas Extraction","Sand, Gravel, Clay, and Ceramic and Refractory Minerals Mining and Quarrying",naics_2022
+212321,"Mining, Quarrying, and Oil and Gas Extraction",Construction Sand and Gravel Mining,naics_2022
+212322,"Mining, Quarrying, and Oil and Gas Extraction",Industrial Sand Mining,naics_2022
+212323,"Mining, Quarrying, and Oil and Gas Extraction","Kaolin, Clay, and Ceramic and Refractory Minerals Mining",naics_2022
+21239,"Mining, Quarrying, and Oil and Gas Extraction",Other Nonmetallic Mineral Mining and Quarrying,naics_2022
+212390,"Mining, Quarrying, and Oil and Gas Extraction",Other Nonmetallic Mineral Mining and Quarrying,naics_2022
+213,"Mining, Quarrying, and Oil and Gas Extraction",Support Activities for Mining,naics_2022
+2131,"Mining, Quarrying, and Oil and Gas Extraction",Support Activities for Mining,naics_2022
+21311,"Mining, Quarrying, and Oil and Gas Extraction",Support Activities for Mining,naics_2022
+213111,"Mining, Quarrying, and Oil and Gas Extraction",Drilling Oil and Gas Wells,naics_2022
+213112,"Mining, Quarrying, and Oil and Gas Extraction",Support Activities for Oil and Gas Operations,naics_2022
+213113,"Mining, Quarrying, and Oil and Gas Extraction",Support Activities for Coal Mining,naics_2022
+213114,"Mining, Quarrying, and Oil and Gas Extraction",Support Activities for Metal Mining,naics_2022
+213115,"Mining, Quarrying, and Oil and Gas Extraction",Support Activities for Nonmetallic Minerals (except Fuels) Mining,naics_2022
+22,Utilities,Utilities,naics_2022
+221,Utilities,Utilities,naics_2022
+2211,Utilities,"Electric Power Generation, Transmission and Distribution",naics_2022
+22111,Utilities,Electric Power Generation,naics_2022
+221111,Utilities,Hydroelectric Power Generation,naics_2022
+221112,Utilities,Fossil Fuel Electric Power Generation,naics_2022
+221113,Utilities,Nuclear Electric Power Generation,naics_2022
+221114,Utilities,Solar Electric Power Generation,naics_2022
+221115,Utilities,Wind Electric Power Generation,naics_2022
+221116,Utilities,Geothermal Electric Power Generation,naics_2022
+221117,Utilities,Biomass Electric Power Generation,naics_2022
+221118,Utilities,Other Electric Power Generation,naics_2022
+22112,Utilities,"Electric Power Transmission, Control, and Distribution",naics_2022
+221121,Utilities,Electric Bulk Power Transmission and Control,naics_2022
+221122,Utilities,Electric Power Distribution,naics_2022
+2212,Utilities,Natural Gas Distribution,naics_2022
+22121,Utilities,Natural Gas Distribution,naics_2022
+221210,Utilities,Natural Gas Distribution,naics_2022
+2213,Utilities,"Water, Sewage and Other Systems",naics_2022
+22131,Utilities,Water Supply and Irrigation Systems,naics_2022
+221310,Utilities,Water Supply and Irrigation Systems,naics_2022
+22132,Utilities,Sewage Treatment Facilities,naics_2022
+221320,Utilities,Sewage Treatment Facilities,naics_2022
+22133,Utilities,Steam and Air-Conditioning Supply,naics_2022
+221330,Utilities,Steam and Air-Conditioning Supply,naics_2022
+23,Construction,Construction,naics_2022
+236,Construction,Construction of Buildings,naics_2022
+2361,Construction,Residential Building Construction,naics_2022
+23611,Construction,Residential Building Construction,naics_2022
+236115,Construction,New Single-Family Housing Construction (except For-Sale Builders),naics_2022
+236116,Construction,New Multifamily Housing Construction (except For-Sale Builders),naics_2022
+236117,Construction,New Housing For-Sale Builders,naics_2022
+236118,Construction,Residential Remodelers,naics_2022
+2362,Construction,Nonresidential Building Construction,naics_2022
+23621,Construction,Industrial Building Construction,naics_2022
+236210,Construction,Industrial Building Construction,naics_2022
+23622,Construction,Commercial and Institutional Building Construction,naics_2022
+236220,Construction,Commercial and Institutional Building Construction,naics_2022
+237,Construction,Heavy and Civil Engineering Construction,naics_2022
+2371,Construction,Utility System Construction,naics_2022
+23711,Construction,Water and Sewer Line and Related Structures Construction,naics_2022
+237110,Construction,Water and Sewer Line and Related Structures Construction,naics_2022
+23712,Construction,Oil and Gas Pipeline and Related Structures Construction,naics_2022
+237120,Construction,Oil and Gas Pipeline and Related Structures Construction,naics_2022
+23713,Construction,Power and Communication Line and Related Structures Construction,naics_2022
+237130,Construction,Power and Communication Line and Related Structures Construction,naics_2022
+2372,Construction,Land Subdivision,naics_2022
+23721,Construction,Land Subdivision,naics_2022
+237210,Construction,Land Subdivision,naics_2022
+2373,Construction,"Highway, Street, and Bridge Construction",naics_2022
+23731,Construction,"Highway, Street, and Bridge Construction",naics_2022
+237310,Construction,"Highway, Street, and Bridge Construction",naics_2022
+2379,Construction,Other Heavy and Civil Engineering Construction,naics_2022
+23799,Construction,Other Heavy and Civil Engineering Construction,naics_2022
+237990,Construction,Other Heavy and Civil Engineering Construction,naics_2022
+238,Construction,Specialty Trade Contractors,naics_2022
+2381,Construction,"Foundation, Structure, and Building Exterior Contractors",naics_2022
+23811,Construction,Poured Concrete Foundation and Structure Contractors,naics_2022
+238110,Construction,Poured Concrete Foundation and Structure Contractors,naics_2022
+23812,Construction,Structural Steel and Precast Concrete Contractors,naics_2022
+238120,Construction,Structural Steel and Precast Concrete Contractors,naics_2022
+23813,Construction,Framing Contractors,naics_2022
+238130,Construction,Framing Contractors,naics_2022
+23814,Construction,Masonry Contractors,naics_2022
+238140,Construction,Masonry Contractors,naics_2022
+23815,Construction,Glass and Glazing Contractors,naics_2022
+238150,Construction,Glass and Glazing Contractors,naics_2022
+23816,Construction,Roofing Contractors,naics_2022
+238160,Construction,Roofing Contractors,naics_2022
+23817,Construction,Siding Contractors,naics_2022
+238170,Construction,Siding Contractors,naics_2022
+23819,Construction,"Other Foundation, Structure, and Building Exterior Contractors",naics_2022
+238190,Construction,"Other Foundation, Structure, and Building Exterior Contractors",naics_2022
+2382,Construction,Building Equipment Contractors,naics_2022
+23821,Construction,Electrical Contractors and Other Wiring Installation Contractors,naics_2022
+238210,Construction,Electrical Contractors and Other Wiring Installation Contractors,naics_2022
+23822,Construction,"Plumbing, Heating, and Air-Conditioning Contractors",naics_2022
+238220,Construction,"Plumbing, Heating, and Air-Conditioning Contractors",naics_2022
+23829,Construction,Other Building Equipment Contractors,naics_2022
+238290,Construction,Other Building Equipment Contractors,naics_2022
+2383,Construction,Building Finishing Contractors,naics_2022
+23831,Construction,Drywall and Insulation Contractors,naics_2022
+238310,Construction,Drywall and Insulation Contractors,naics_2022
+23832,Construction,Painting and Wall Covering Contractors,naics_2022
+238320,Construction,Painting and Wall Covering Contractors,naics_2022
+23833,Construction,Flooring Contractors,naics_2022
+238330,Construction,Flooring Contractors,naics_2022
+23834,Construction,Tile and Terrazzo Contractors,naics_2022
+238340,Construction,Tile and Terrazzo Contractors,naics_2022
+23835,Construction,Finish Carpentry Contractors,naics_2022
+238350,Construction,Finish Carpentry Contractors,naics_2022
+23839,Construction,Other Building Finishing Contractors,naics_2022
+238390,Construction,Other Building Finishing Contractors,naics_2022
+2389,Construction,Other Specialty Trade Contractors,naics_2022
+23891,Construction,Site Preparation Contractors,naics_2022
+238910,Construction,Site Preparation Contractors,naics_2022
+23899,Construction,All Other Specialty Trade Contractors,naics_2022
+238990,Construction,All Other Specialty Trade Contractors,naics_2022
+311,Food Manufacturing,Food Manufacturing,naics_2022
+3111,Animal Food Manufacturing,Animal Food Manufacturing,naics_2022
+31111,Animal Food Manufacturing,Animal Food Manufacturing,naics_2022
+311111,Dog and Cat Food Manufacturing,Dog and Cat Food Manufacturing,naics_2022
+311119,Other Animal Food Manufacturing,Other Animal Food Manufacturing,naics_2022
+3112,Grain and Oilseed Milling,Grain and Oilseed Milling,naics_2022
+31121,Flour Milling and Malt Manufacturing,Flour Milling and Malt Manufacturing,naics_2022
+311211,Flour Milling,Flour Milling,naics_2022
+311212,Rice Milling,Rice Milling,naics_2022
+311213,Malt Manufacturing,Malt Manufacturing,naics_2022
+31122,Starch and Vegetable Fats and Oils Manufacturing,Starch and Vegetable Fats and Oils Manufacturing,naics_2022
+311221,Wet Corn Milling and Starch Manufacturing,Wet Corn Milling and Starch Manufacturing,naics_2022
+311224,Soybean and Other Oilseed Processing,Soybean and Other Oilseed Processing,naics_2022
+311225,Fats and Oils Refining and Blending,Fats and Oils Refining and Blending,naics_2022
+31123,Breakfast Cereal Manufacturing,Breakfast Cereal Manufacturing,naics_2022
+311230,Breakfast Cereal Manufacturing,Breakfast Cereal Manufacturing,naics_2022
+3113,Sugar and Confectionery Product Manufacturing,Sugar and Confectionery Product Manufacturing,naics_2022
+31131,Sugar Manufacturing,Sugar Manufacturing,naics_2022
+311313,Beet Sugar Manufacturing,Beet Sugar Manufacturing,naics_2022
+311314,Cane Sugar Manufacturing,Cane Sugar Manufacturing,naics_2022
+31134,Nonchocolate Confectionery Manufacturing,Nonchocolate Confectionery Manufacturing,naics_2022
+311340,Nonchocolate Confectionery Manufacturing,Nonchocolate Confectionery Manufacturing,naics_2022
+31135,Chocolate and Confectionery Manufacturing,Chocolate and Confectionery Manufacturing,naics_2022
+311351,Chocolate and Confectionery Manufacturing from Cacao Beans,Chocolate and Confectionery Manufacturing from Cacao Beans,naics_2022
+311352,Confectionery Manufacturing from Purchased Chocolate,Confectionery Manufacturing from Purchased Chocolate,naics_2022
+3114,Fruit and Vegetable Preserving and Specialty Food Manufacturing,Fruit and Vegetable Preserving and Specialty Food Manufacturing,naics_2022
+31141,Frozen Food Manufacturing,Frozen Food Manufacturing,naics_2022
+311411,"Frozen Fruit, Juice, and Vegetable Manufacturing","Frozen Fruit, Juice, and Vegetable Manufacturing",naics_2022
+311412,Frozen Specialty Food Manufacturing,Frozen Specialty Food Manufacturing,naics_2022
+31142,"Fruit and Vegetable Canning, Pickling, and Drying","Fruit and Vegetable Canning, Pickling, and Drying",naics_2022
+311421,Fruit and Vegetable Canning,Fruit and Vegetable Canning,naics_2022
+311422,Specialty Canning,Specialty Canning,naics_2022
+311423,Dried and Dehydrated Food Manufacturing,Dried and Dehydrated Food Manufacturing,naics_2022
+3115,Dairy Product Manufacturing,Dairy Product Manufacturing,naics_2022
+31151,Dairy Product (except Frozen) Manufacturing,Dairy Product (except Frozen) Manufacturing,naics_2022
+311511,Fluid Milk Manufacturing,Fluid Milk Manufacturing,naics_2022
+311512,Creamery Butter Manufacturing,Creamery Butter Manufacturing,naics_2022
+311513,Cheese Manufacturing,Cheese Manufacturing,naics_2022
+311514,"Dry, Condensed, and Evaporated Dairy Product Manufacturing","Dry, Condensed, and Evaporated Dairy Product Manufacturing",naics_2022
+31152,Ice Cream and Frozen Dessert Manufacturing,Ice Cream and Frozen Dessert Manufacturing,naics_2022
+311520,Ice Cream and Frozen Dessert Manufacturing,Ice Cream and Frozen Dessert Manufacturing,naics_2022
+3116,Animal Slaughtering and Processing,Animal Slaughtering and Processing,naics_2022
+31161,Animal Slaughtering and Processing,Animal Slaughtering and Processing,naics_2022
+311611,Animal (except Poultry) Slaughtering,Animal (except Poultry) Slaughtering,naics_2022
+311612,Meat Processed from Carcasses,Meat Processed from Carcasses,naics_2022
+311613,Rendering and Meat Byproduct Processing,Rendering and Meat Byproduct Processing,naics_2022
+311615,Poultry Processing,Poultry Processing,naics_2022
+3117,Seafood Product Preparation and Packaging,Seafood Product Preparation and Packaging,naics_2022
+31171,Seafood Product Preparation and Packaging,Seafood Product Preparation and Packaging,naics_2022
+311710,Seafood Product Preparation and Packaging,Seafood Product Preparation and Packaging,naics_2022
+3118,Bakeries and Tortilla Manufacturing,Bakeries and Tortilla Manufacturing,naics_2022
+31181,Bread and Bakery Product Manufacturing,Bread and Bakery Product Manufacturing,naics_2022
+311811,Retail Bakeries,Retail Bakeries,naics_2022
+311812,Commercial Bakeries,Commercial Bakeries,naics_2022
+311813,"Frozen Cakes, Pies, and Other Pastries Manufacturing","Frozen Cakes, Pies, and Other Pastries Manufacturing",naics_2022
+31182,"Cookie, Cracker, and Pasta Manufacturing","Cookie, Cracker, and Pasta Manufacturing",naics_2022
+311821,Cookie and Cracker Manufacturing,Cookie and Cracker Manufacturing,naics_2022
+311824,"Dry Pasta, Dough, and Flour Mixes Manufacturing from Purchased Flour","Dry Pasta, Dough, and Flour Mixes Manufacturing from Purchased Flour",naics_2022
+31183,Tortilla Manufacturing,Tortilla Manufacturing,naics_2022
+311830,Tortilla Manufacturing,Tortilla Manufacturing,naics_2022
+3119,Other Food Manufacturing,Other Food Manufacturing,naics_2022
+31191,Snack Food Manufacturing,Snack Food Manufacturing,naics_2022
+311911,Roasted Nuts and Peanut Butter Manufacturing,Roasted Nuts and Peanut Butter Manufacturing,naics_2022
+311919,Other Snack Food Manufacturing,Other Snack Food Manufacturing,naics_2022
+31192,Coffee and Tea Manufacturing,Coffee and Tea Manufacturing,naics_2022
+311920,Coffee and Tea Manufacturing,Coffee and Tea Manufacturing,naics_2022
+31193,Flavoring Syrup and Concentrate Manufacturing,Flavoring Syrup and Concentrate Manufacturing,naics_2022
+311930,Flavoring Syrup and Concentrate Manufacturing,Flavoring Syrup and Concentrate Manufacturing,naics_2022
+31194,Seasoning and Dressing Manufacturing,Seasoning and Dressing Manufacturing,naics_2022
+311941,"Mayonnaise, Dressing, and Other Prepared Sauce Manufacturing","Mayonnaise, Dressing, and Other Prepared Sauce Manufacturing",naics_2022
+311942,Spice and Extract Manufacturing,Spice and Extract Manufacturing,naics_2022
+31199,All Other Food Manufacturing,All Other Food Manufacturing,naics_2022
+311991,Perishable Prepared Food Manufacturing,Perishable Prepared Food Manufacturing,naics_2022
+311999,All Other Miscellaneous Food Manufacturing,All Other Miscellaneous Food Manufacturing,naics_2022
+312,Beverage and Tobacco Product Manufacturing,Beverage and Tobacco Product Manufacturing,naics_2022
+3121,Beverage Manufacturing,Beverage Manufacturing,naics_2022
+31211,Soft Drink and Ice Manufacturing,Soft Drink and Ice Manufacturing,naics_2022
+312111,Soft Drink Manufacturing,Soft Drink Manufacturing,naics_2022
+312112,Bottled Water Manufacturing,Bottled Water Manufacturing,naics_2022
+312113,Ice Manufacturing,Ice Manufacturing,naics_2022
+31212,Breweries,Breweries,naics_2022
+312120,Breweries,Breweries,naics_2022
+31213,Wineries,Wineries,naics_2022
+312130,Wineries,Wineries,naics_2022
+31214,Distilleries,Distilleries,naics_2022
+312140,Distilleries,Distilleries,naics_2022
+3122,Tobacco Manufacturing,Tobacco Manufacturing,naics_2022
+31223,Tobacco Manufacturing,Tobacco Manufacturing,naics_2022
+312230,Tobacco Manufacturing,Tobacco Manufacturing,naics_2022
+313,Textile Mills,Textile Mills,naics_2022
+3131,"Fiber, Yarn, and Thread Mills","Fiber, Yarn, and Thread Mills",naics_2022
+31311,"Fiber, Yarn, and Thread Mills","Fiber, Yarn, and Thread Mills",naics_2022
+313110,"Fiber, Yarn, and Thread Mills","Fiber, Yarn, and Thread Mills",naics_2022
+3132,Fabric Mills,Fabric Mills,naics_2022
+31321,Broadwoven Fabric Mills,Broadwoven Fabric Mills,naics_2022
+313210,Broadwoven Fabric Mills,Broadwoven Fabric Mills,naics_2022
+31322,Narrow Fabric Mills and Schiffli Machine Embroidery,Narrow Fabric Mills and Schiffli Machine Embroidery,naics_2022
+313220,Narrow Fabric Mills and Schiffli Machine Embroidery,Narrow Fabric Mills and Schiffli Machine Embroidery,naics_2022
+31323,Nonwoven Fabric Mills,Nonwoven Fabric Mills,naics_2022
+313230,Nonwoven Fabric Mills,Nonwoven Fabric Mills,naics_2022
+31324,Knit Fabric Mills,Knit Fabric Mills,naics_2022
+313240,Knit Fabric Mills,Knit Fabric Mills,naics_2022
+3133,Textile and Fabric Finishing and Fabric Coating Mills,Textile and Fabric Finishing and Fabric Coating Mills,naics_2022
+31331,Textile and Fabric Finishing Mills,Textile and Fabric Finishing Mills,naics_2022
+313310,Textile and Fabric Finishing Mills,Textile and Fabric Finishing Mills,naics_2022
+31332,Fabric Coating Mills,Fabric Coating Mills,naics_2022
+313320,Fabric Coating Mills,Fabric Coating Mills,naics_2022
+314,Textile Product Mills,Textile Product Mills,naics_2022
+3141,Textile Furnishings Mills,Textile Furnishings Mills,naics_2022
+31411,Carpet and Rug Mills,Carpet and Rug Mills,naics_2022
+314110,Carpet and Rug Mills,Carpet and Rug Mills,naics_2022
+31412,Curtain and Linen Mills,Curtain and Linen Mills,naics_2022
+314120,Curtain and Linen Mills,Curtain and Linen Mills,naics_2022
+3149,Other Textile Product Mills,Other Textile Product Mills,naics_2022
+31491,Textile Bag and Canvas Mills,Textile Bag and Canvas Mills,naics_2022
+314910,Textile Bag and Canvas Mills,Textile Bag and Canvas Mills,naics_2022
+31499,All Other Textile Product Mills,All Other Textile Product Mills,naics_2022
+314994,"Rope, Cordage, Twine, Tire Cord, and Tire Fabric Mills","Rope, Cordage, Twine, Tire Cord, and Tire Fabric Mills",naics_2022
+314999,All Other Miscellaneous Textile Product Mills,All Other Miscellaneous Textile Product Mills,naics_2022
+315,Apparel Manufacturing,Apparel Manufacturing,naics_2022
+3151,Apparel Knitting Mills,Apparel Knitting Mills,naics_2022
+31512,Apparel Knitting Mills,Apparel Knitting Mills,naics_2022
+315120,Apparel Knitting Mills,Apparel Knitting Mills,naics_2022
+3152,Cut and Sew Apparel Manufacturing,Cut and Sew Apparel Manufacturing,naics_2022
+31521,Cut and Sew Apparel Contractors,Cut and Sew Apparel Contractors,naics_2022
+315210,Cut and Sew Apparel Contractors,Cut and Sew Apparel Contractors,naics_2022
+31525,Cut and Sew Apparel Manufacturing (except Contractors),Cut and Sew Apparel Manufacturing (except Contractors),naics_2022
+315250,Cut and Sew Apparel Manufacturing (except Contractors),Cut and Sew Apparel Manufacturing (except Contractors),naics_2022
+3159,Apparel Accessories and Other Apparel Manufacturing,Apparel Accessories and Other Apparel Manufacturing,naics_2022
+31599,Apparel Accessories and Other Apparel Manufacturing,Apparel Accessories and Other Apparel Manufacturing,naics_2022
+315990,Apparel Accessories and Other Apparel Manufacturing,Apparel Accessories and Other Apparel Manufacturing,naics_2022
+316,Leather and Allied Product Manufacturing,Leather and Allied Product Manufacturing,naics_2022
+3161,Leather and Hide Tanning and Finishing,Leather and Hide Tanning and Finishing,naics_2022
+31611,Leather and Hide Tanning and Finishing,Leather and Hide Tanning and Finishing,naics_2022
+316110,Leather and Hide Tanning and Finishing,Leather and Hide Tanning and Finishing,naics_2022
+3162,Footwear Manufacturing,Footwear Manufacturing,naics_2022
+31621,Footwear Manufacturing,Footwear Manufacturing,naics_2022
+316210,Footwear Manufacturing,Footwear Manufacturing,naics_2022
+3169,Other Leather and Allied Product Manufacturing,Other Leather and Allied Product Manufacturing,naics_2022
+31699,Other Leather and Allied Product Manufacturing,Other Leather and Allied Product Manufacturing,naics_2022
+316990,Other Leather and Allied Product Manufacturing,Other Leather and Allied Product Manufacturing,naics_2022
+321,Wood Product Manufacturing,Wood Product Manufacturing,naics_2022
+3211,Sawmills and Wood Preservation,Sawmills and Wood Preservation,naics_2022
+32111,Sawmills and Wood Preservation,Sawmills and Wood Preservation,naics_2022
+321113,Sawmills,Sawmills,naics_2022
+321114,Wood Preservation,Wood Preservation,naics_2022
+3212,"Veneer, Plywood, and Engineered Wood Product Manufacturing","Veneer, Plywood, and Engineered Wood Product Manufacturing",naics_2022
+32121,"Veneer, Plywood, and Engineered Wood Product Manufacturing","Veneer, Plywood, and Engineered Wood Product Manufacturing",naics_2022
+321211,Hardwood Veneer and Plywood Manufacturing,Hardwood Veneer and Plywood Manufacturing,naics_2022
+321212,Softwood Veneer and Plywood Manufacturing,Softwood Veneer and Plywood Manufacturing,naics_2022
+321215,Engineered Wood Member Manufacturing,Engineered Wood Member Manufacturing,naics_2022
+321219,Reconstituted Wood Product Manufacturing,Reconstituted Wood Product Manufacturing,naics_2022
+3219,Other Wood Product Manufacturing,Other Wood Product Manufacturing,naics_2022
+32191,Millwork,Millwork,naics_2022
+321911,Wood Window and Door Manufacturing,Wood Window and Door Manufacturing,naics_2022
+321912,"Cut Stock, Resawing Lumber, and Planing","Cut Stock, Resawing Lumber, and Planing",naics_2022
+321918,Other Millwork (including Flooring),Other Millwork (including Flooring),naics_2022
+32192,Wood Container and Pallet Manufacturing,Wood Container and Pallet Manufacturing,naics_2022
+321920,Wood Container and Pallet Manufacturing,Wood Container and Pallet Manufacturing,naics_2022
+32199,All Other Wood Product Manufacturing,All Other Wood Product Manufacturing,naics_2022
+321991,Manufactured Home (Mobile Home) Manufacturing,Manufactured Home (Mobile Home) Manufacturing,naics_2022
+321992,Prefabricated Wood Building Manufacturing,Prefabricated Wood Building Manufacturing,naics_2022
+321999,All Other Miscellaneous Wood Product Manufacturing,All Other Miscellaneous Wood Product Manufacturing,naics_2022
+322,Paper Manufacturing,Paper Manufacturing,naics_2022
+3221,"Pulp, Paper, and Paperboard Mills","Pulp, Paper, and Paperboard Mills",naics_2022
+32211,Pulp Mills,Pulp Mills,naics_2022
+322110,Pulp Mills,Pulp Mills,naics_2022
+32212,Paper Mills,Paper Mills,naics_2022
+322120,Paper Mills,Paper Mills,naics_2022
+32213,Paperboard Mills,Paperboard Mills,naics_2022
+322130,Paperboard Mills,Paperboard Mills,naics_2022
+3222,Converted Paper Product Manufacturing,Converted Paper Product Manufacturing,naics_2022
+32221,Paperboard Container Manufacturing,Paperboard Container Manufacturing,naics_2022
+322211,Corrugated and Solid Fiber Box Manufacturing,Corrugated and Solid Fiber Box Manufacturing,naics_2022
+322212,Folding Paperboard Box Manufacturing,Folding Paperboard Box Manufacturing,naics_2022
+322219,Other Paperboard Container Manufacturing,Other Paperboard Container Manufacturing,naics_2022
+32222,Paper Bag and Coated and Treated Paper Manufacturing,Paper Bag and Coated and Treated Paper Manufacturing,naics_2022
+322220,Paper Bag and Coated and Treated Paper Manufacturing,Paper Bag and Coated and Treated Paper Manufacturing,naics_2022
+32223,Stationery Product Manufacturing,Stationery Product Manufacturing,naics_2022
+322230,Stationery Product Manufacturing,Stationery Product Manufacturing,naics_2022
+32229,Other Converted Paper Product Manufacturing,Other Converted Paper Product Manufacturing,naics_2022
+322291,Sanitary Paper Product Manufacturing,Sanitary Paper Product Manufacturing,naics_2022
+322299,All Other Converted Paper Product Manufacturing,All Other Converted Paper Product Manufacturing,naics_2022
+323,Printing and Related Support Activities,Printing and Related Support Activities,naics_2022
+3231,Printing and Related Support Activities,Printing and Related Support Activities,naics_2022
+32311,Printing,Printing,naics_2022
+323111,Commercial Printing (except Screen and Books),Commercial Printing (except Screen and Books),naics_2022
+323113,Commercial Screen Printing,Commercial Screen Printing,naics_2022
+323117,Books Printing,Books Printing,naics_2022
+32312,Support Activities for Printing,Support Activities for Printing,naics_2022
+323120,Support Activities for Printing,Support Activities for Printing,naics_2022
+324,Petroleum and Coal Products Manufacturing,Petroleum and Coal Products Manufacturing,naics_2022
+3241,Petroleum and Coal Products Manufacturing,Petroleum and Coal Products Manufacturing,naics_2022
+32411,Petroleum Refineries,Petroleum Refineries,naics_2022
+324110,Petroleum Refineries,Petroleum Refineries,naics_2022
+32412,"Asphalt Paving, Roofing, and Saturated Materials Manufacturing","Asphalt Paving, Roofing, and Saturated Materials Manufacturing",naics_2022
+324121,Asphalt Paving Mixture and Block Manufacturing,Asphalt Paving Mixture and Block Manufacturing,naics_2022
+324122,Asphalt Shingle and Coating Materials Manufacturing,Asphalt Shingle and Coating Materials Manufacturing,naics_2022
+32419,Other Petroleum and Coal Products Manufacturing,Other Petroleum and Coal Products Manufacturing,naics_2022
+324191,Petroleum Lubricating Oil and Grease Manufacturing,Petroleum Lubricating Oil and Grease Manufacturing,naics_2022
+324199,All Other Petroleum and Coal Products Manufacturing,All Other Petroleum and Coal Products Manufacturing,naics_2022
+325,Chemical Manufacturing,Chemical Manufacturing,naics_2022
+3251,Basic Chemical Manufacturing,Basic Chemical Manufacturing,naics_2022
+32511,Petrochemical Manufacturing,Petrochemical Manufacturing,naics_2022
+325110,Petrochemical Manufacturing,Petrochemical Manufacturing,naics_2022
+32512,Industrial Gas Manufacturing,Industrial Gas Manufacturing,naics_2022
+325120,Industrial Gas Manufacturing,Industrial Gas Manufacturing,naics_2022
+32513,Synthetic Dye and Pigment Manufacturing,Synthetic Dye and Pigment Manufacturing,naics_2022
+325130,Synthetic Dye and Pigment Manufacturing,Synthetic Dye and Pigment Manufacturing,naics_2022
+32518,Other Basic Inorganic Chemical Manufacturing,Other Basic Inorganic Chemical Manufacturing,naics_2022
+325180,Other Basic Inorganic Chemical Manufacturing,Other Basic Inorganic Chemical Manufacturing,naics_2022
+32519,Other Basic Organic Chemical Manufacturing,Other Basic Organic Chemical Manufacturing,naics_2022
+325193,Ethyl Alcohol Manufacturing,Ethyl Alcohol Manufacturing,naics_2022
+325194,"Cyclic Crude, Intermediate, and Gum and Wood Chemical Manufacturing","Cyclic Crude, Intermediate, and Gum and Wood Chemical Manufacturing",naics_2022
+325199,All Other Basic Organic Chemical Manufacturing,All Other Basic Organic Chemical Manufacturing,naics_2022
+3252,"Resin, Synthetic Rubber, and Artificial and Synthetic Fibers and Filaments Manufacturing","Resin, Synthetic Rubber, and Artificial and Synthetic Fibers and Filaments Manufacturing",naics_2022
+32521,Resin and Synthetic Rubber Manufacturing,Resin and Synthetic Rubber Manufacturing,naics_2022
+325211,Plastics Material and Resin Manufacturing,Plastics Material and Resin Manufacturing,naics_2022
+325212,Synthetic Rubber Manufacturing,Synthetic Rubber Manufacturing,naics_2022
+32522,Artificial and Synthetic Fibers and Filaments Manufacturing,Artificial and Synthetic Fibers and Filaments Manufacturing,naics_2022
+325220,Artificial and Synthetic Fibers and Filaments Manufacturing,Artificial and Synthetic Fibers and Filaments Manufacturing,naics_2022
+3253,"Pesticide, Fertilizer, and Other Agricultural Chemical Manufacturing","Pesticide, Fertilizer, and Other Agricultural Chemical Manufacturing",naics_2022
+32531,Fertilizer and Compost Manufacturing,Fertilizer and Compost Manufacturing,naics_2022
+325311,Nitrogenous Fertilizer Manufacturing,Nitrogenous Fertilizer Manufacturing,naics_2022
+325312,Phosphatic Fertilizer Manufacturing,Phosphatic Fertilizer Manufacturing,naics_2022
+325314,Fertilizer (Mixing Only) Manufacturing,Fertilizer (Mixing Only) Manufacturing,naics_2022
+325315,Compost Manufacturing,Compost Manufacturing,naics_2022
+32532,Pesticide and Other Agricultural Chemical Manufacturing,Pesticide and Other Agricultural Chemical Manufacturing,naics_2022
+325320,Pesticide and Other Agricultural Chemical Manufacturing,Pesticide and Other Agricultural Chemical Manufacturing,naics_2022
+3254,Pharmaceutical and Medicine Manufacturing,Pharmaceutical and Medicine Manufacturing,naics_2022
+32541,Pharmaceutical and Medicine Manufacturing,Pharmaceutical and Medicine Manufacturing,naics_2022
+325411,Medicinal and Botanical Manufacturing,Medicinal and Botanical Manufacturing,naics_2022
+325412,Pharmaceutical Preparation Manufacturing,Pharmaceutical Preparation Manufacturing,naics_2022
+325413,In-Vitro Diagnostic Substance Manufacturing,In-Vitro Diagnostic Substance Manufacturing,naics_2022
+325414,Biological Product (except Diagnostic) Manufacturing,Biological Product (except Diagnostic) Manufacturing,naics_2022
+3255,"Paint, Coating, and Adhesive Manufacturing","Paint, Coating, and Adhesive Manufacturing",naics_2022
+32551,Paint and Coating Manufacturing,Paint and Coating Manufacturing,naics_2022
+325510,Paint and Coating Manufacturing,Paint and Coating Manufacturing,naics_2022
+32552,Adhesive Manufacturing,Adhesive Manufacturing,naics_2022
+325520,Adhesive Manufacturing,Adhesive Manufacturing,naics_2022
+3256,"Soap, Cleaning Compound, and Toilet Preparation Manufacturing","Soap, Cleaning Compound, and Toilet Preparation Manufacturing",naics_2022
+32561,Soap and Cleaning Compound Manufacturing,Soap and Cleaning Compound Manufacturing,naics_2022
+325611,Soap and Other Detergent Manufacturing,Soap and Other Detergent Manufacturing,naics_2022
+325612,Polish and Other Sanitation Good Manufacturing,Polish and Other Sanitation Good Manufacturing,naics_2022
+325613,Surface Active Agent Manufacturing,Surface Active Agent Manufacturing,naics_2022
+32562,Toilet Preparation Manufacturing,Toilet Preparation Manufacturing,naics_2022
+325620,Toilet Preparation Manufacturing,Toilet Preparation Manufacturing,naics_2022
+3259,Other Chemical Product and Preparation Manufacturing,Other Chemical Product and Preparation Manufacturing,naics_2022
+32591,Printing Ink Manufacturing,Printing Ink Manufacturing,naics_2022
+325910,Printing Ink Manufacturing,Printing Ink Manufacturing,naics_2022
+32592,Explosives Manufacturing,Explosives Manufacturing,naics_2022
+325920,Explosives Manufacturing,Explosives Manufacturing,naics_2022
+32599,All Other Chemical Product and Preparation Manufacturing,All Other Chemical Product and Preparation Manufacturing,naics_2022
+325991,Custom Compounding of Purchased Resins,Custom Compounding of Purchased Resins,naics_2022
+325992,"Photographic Film, Paper, Plate, Chemical, and Copy Toner Manufacturing","Photographic Film, Paper, Plate, Chemical, and Copy Toner Manufacturing",naics_2022
+325998,All Other Miscellaneous Chemical Product and Preparation Manufacturing,All Other Miscellaneous Chemical Product and Preparation Manufacturing,naics_2022
+326,Plastics and Rubber Products Manufacturing,Plastics and Rubber Products Manufacturing,naics_2022
+3261,Plastics Product Manufacturing,Plastics Product Manufacturing,naics_2022
+32611,Plastics Packaging Materials and Unlaminated Film and Sheet Manufacturing,Plastics Packaging Materials and Unlaminated Film and Sheet Manufacturing,naics_2022
+326111,Plastics Bag and Pouch Manufacturing,Plastics Bag and Pouch Manufacturing,naics_2022
+326112,Plastics Packaging Film and Sheet (including Laminated) Manufacturing,Plastics Packaging Film and Sheet (including Laminated) Manufacturing,naics_2022
+326113,Unlaminated Plastics Film and Sheet (except Packaging) Manufacturing,Unlaminated Plastics Film and Sheet (except Packaging) Manufacturing,naics_2022
+32612,"Plastics Pipe, Pipe Fitting, and Unlaminated Profile Shape Manufacturing","Plastics Pipe, Pipe Fitting, and Unlaminated Profile Shape Manufacturing",naics_2022
+326121,Unlaminated Plastics Profile Shape Manufacturing,Unlaminated Plastics Profile Shape Manufacturing,naics_2022
+326122,Plastics Pipe and Pipe Fitting Manufacturing,Plastics Pipe and Pipe Fitting Manufacturing,naics_2022
+32613,"Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing","Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing",naics_2022
+326130,"Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing","Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing",naics_2022
+32614,Polystyrene Foam Product Manufacturing,Polystyrene Foam Product Manufacturing,naics_2022
+326140,Polystyrene Foam Product Manufacturing,Polystyrene Foam Product Manufacturing,naics_2022
+32615,Urethane and Other Foam Product (except Polystyrene) Manufacturing,Urethane and Other Foam Product (except Polystyrene) Manufacturing,naics_2022
+326150,Urethane and Other Foam Product (except Polystyrene) Manufacturing,Urethane and Other Foam Product (except Polystyrene) Manufacturing,naics_2022
+32616,Plastics Bottle Manufacturing,Plastics Bottle Manufacturing,naics_2022
+326160,Plastics Bottle Manufacturing,Plastics Bottle Manufacturing,naics_2022
+32619,Other Plastics Product Manufacturing,Other Plastics Product Manufacturing,naics_2022
+326191,Plastics Plumbing Fixture Manufacturing,Plastics Plumbing Fixture Manufacturing,naics_2022
+326199,All Other Plastics Product Manufacturing,All Other Plastics Product Manufacturing,naics_2022
+3262,Rubber Product Manufacturing,Rubber Product Manufacturing,naics_2022
+32621,Tire Manufacturing,Tire Manufacturing,naics_2022
+326211,Tire Manufacturing (except Retreading),Tire Manufacturing (except Retreading),naics_2022
+326212,Tire Retreading,Tire Retreading,naics_2022
+32622,Rubber and Plastics Hoses and Belting Manufacturing,Rubber and Plastics Hoses and Belting Manufacturing,naics_2022
+326220,Rubber and Plastics Hoses and Belting Manufacturing,Rubber and Plastics Hoses and Belting Manufacturing,naics_2022
+32629,Other Rubber Product Manufacturing,Other Rubber Product Manufacturing,naics_2022
+326291,Rubber Product Manufacturing for Mechanical Use,Rubber Product Manufacturing for Mechanical Use,naics_2022
+326299,All Other Rubber Product Manufacturing,All Other Rubber Product Manufacturing,naics_2022
+327,Nonmetallic Mineral Product Manufacturing,Nonmetallic Mineral Product Manufacturing,naics_2022
+3271,Clay Product and Refractory Manufacturing,Clay Product and Refractory Manufacturing,naics_2022
+32711,"Pottery, Ceramics, and Plumbing Fixture Manufacturing","Pottery, Ceramics, and Plumbing Fixture Manufacturing",naics_2022
+327110,"Pottery, Ceramics, and Plumbing Fixture Manufacturing","Pottery, Ceramics, and Plumbing Fixture Manufacturing",naics_2022
+32712,Clay Building Material and Refractories Manufacturing,Clay Building Material and Refractories Manufacturing,naics_2022
+327120,Clay Building Material and Refractories Manufacturing,Clay Building Material and Refractories Manufacturing,naics_2022
+3272,Glass and Glass Product Manufacturing,Glass and Glass Product Manufacturing,naics_2022
+32721,Glass and Glass Product Manufacturing,Glass and Glass Product Manufacturing,naics_2022
+327211,Flat Glass Manufacturing,Flat Glass Manufacturing,naics_2022
+327212,Other Pressed and Blown Glass and Glassware Manufacturing,Other Pressed and Blown Glass and Glassware Manufacturing,naics_2022
+327213,Glass Container Manufacturing,Glass Container Manufacturing,naics_2022
+327215,Glass Product Manufacturing Made of Purchased Glass,Glass Product Manufacturing Made of Purchased Glass,naics_2022
+3273,Cement and Concrete Product Manufacturing,Cement and Concrete Product Manufacturing,naics_2022
+32731,Cement Manufacturing,Cement Manufacturing,naics_2022
+327310,Cement Manufacturing,Cement Manufacturing,naics_2022
+32732,Ready-Mix Concrete Manufacturing,Ready-Mix Concrete Manufacturing,naics_2022
+327320,Ready-Mix Concrete Manufacturing,Ready-Mix Concrete Manufacturing,naics_2022
+32733,"Concrete Pipe, Brick, and Block Manufacturing","Concrete Pipe, Brick, and Block Manufacturing",naics_2022
+327331,Concrete Block and Brick Manufacturing,Concrete Block and Brick Manufacturing,naics_2022
+327332,Concrete Pipe Manufacturing,Concrete Pipe Manufacturing,naics_2022
+32739,Other Concrete Product Manufacturing,Other Concrete Product Manufacturing,naics_2022
+327390,Other Concrete Product Manufacturing,Other Concrete Product Manufacturing,naics_2022
+3274,Lime and Gypsum Product Manufacturing,Lime and Gypsum Product Manufacturing,naics_2022
+32741,Lime Manufacturing,Lime Manufacturing,naics_2022
+327410,Lime Manufacturing,Lime Manufacturing,naics_2022
+32742,Gypsum Product Manufacturing,Gypsum Product Manufacturing,naics_2022
+327420,Gypsum Product Manufacturing,Gypsum Product Manufacturing,naics_2022
+3279,Other Nonmetallic Mineral Product Manufacturing,Other Nonmetallic Mineral Product Manufacturing,naics_2022
+32791,Abrasive Product Manufacturing,Abrasive Product Manufacturing,naics_2022
+327910,Abrasive Product Manufacturing,Abrasive Product Manufacturing,naics_2022
+32799,All Other Nonmetallic Mineral Product Manufacturing,All Other Nonmetallic Mineral Product Manufacturing,naics_2022
+327991,Cut Stone and Stone Product Manufacturing,Cut Stone and Stone Product Manufacturing,naics_2022
+327992,Ground or Treated Mineral and Earth Manufacturing,Ground or Treated Mineral and Earth Manufacturing,naics_2022
+327993,Mineral Wool Manufacturing,Mineral Wool Manufacturing,naics_2022
+327999,All Other Miscellaneous Nonmetallic Mineral Product Manufacturing,All Other Miscellaneous Nonmetallic Mineral Product Manufacturing,naics_2022
+331,Primary Metal Manufacturing,Primary Metal Manufacturing,naics_2022
+3311,Iron and Steel Mills and Ferroalloy Manufacturing,Iron and Steel Mills and Ferroalloy Manufacturing,naics_2022
+33111,Iron and Steel Mills and Ferroalloy Manufacturing,Iron and Steel Mills and Ferroalloy Manufacturing,naics_2022
+331110,Iron and Steel Mills and Ferroalloy Manufacturing,Iron and Steel Mills and Ferroalloy Manufacturing,naics_2022
+3312,Steel Product Manufacturing from Purchased Steel,Steel Product Manufacturing from Purchased Steel,naics_2022
+33121,Iron and Steel Pipe and Tube Manufacturing from Purchased Steel,Iron and Steel Pipe and Tube Manufacturing from Purchased Steel,naics_2022
+331210,Iron and Steel Pipe and Tube Manufacturing from Purchased Steel,Iron and Steel Pipe and Tube Manufacturing from Purchased Steel,naics_2022
+33122,Rolling and Drawing of Purchased Steel,Rolling and Drawing of Purchased Steel,naics_2022
+331221,Rolled Steel Shape Manufacturing,Rolled Steel Shape Manufacturing,naics_2022
+331222,Steel Wire Drawing,Steel Wire Drawing,naics_2022
+3313,Alumina and Aluminum Production and Processing,Alumina and Aluminum Production and Processing,naics_2022
+33131,Alumina and Aluminum Production and Processing,Alumina and Aluminum Production and Processing,naics_2022
+331313,Alumina Refining and Primary Aluminum Production,Alumina Refining and Primary Aluminum Production,naics_2022
+331314,Secondary Smelting and Alloying of Aluminum,Secondary Smelting and Alloying of Aluminum,naics_2022
+331315,"Aluminum Sheet, Plate, and Foil Manufacturing","Aluminum Sheet, Plate, and Foil Manufacturing",naics_2022
+331318,"Other Aluminum Rolling, Drawing, and Extruding","Other Aluminum Rolling, Drawing, and Extruding",naics_2022
+3314,Nonferrous Metal (except Aluminum) Production and Processing,Nonferrous Metal (except Aluminum) Production and Processing,naics_2022
+33141,Nonferrous Metal (except Aluminum) Smelting and Refining,Nonferrous Metal (except Aluminum) Smelting and Refining,naics_2022
+331410,Nonferrous Metal (except Aluminum) Smelting and Refining,Nonferrous Metal (except Aluminum) Smelting and Refining,naics_2022
+33142,"Copper Rolling, Drawing, Extruding, and Alloying","Copper Rolling, Drawing, Extruding, and Alloying",naics_2022
+331420,"Copper Rolling, Drawing, Extruding, and Alloying","Copper Rolling, Drawing, Extruding, and Alloying",naics_2022
+33149,"Nonferrous Metal (except Copper and Aluminum) Rolling, Drawing, Extruding, and Alloying","Nonferrous Metal (except Copper and Aluminum) Rolling, Drawing, Extruding, and Alloying",naics_2022
+331491,"Nonferrous Metal (except Copper and Aluminum) Rolling, Drawing, and Extruding","Nonferrous Metal (except Copper and Aluminum) Rolling, Drawing, and Extruding",naics_2022
+331492,"Secondary Smelting, Refining, and Alloying of Nonferrous Metal (except Copper and Aluminum)","Secondary Smelting, Refining, and Alloying of Nonferrous Metal (except Copper and Aluminum)",naics_2022
+3315,Foundries,Foundries,naics_2022
+33151,Ferrous Metal Foundries,Ferrous Metal Foundries,naics_2022
+331511,Iron Foundries,Iron Foundries,naics_2022
+331512,Steel Investment Foundries,Steel Investment Foundries,naics_2022
+331513,Steel Foundries (except Investment),Steel Foundries (except Investment),naics_2022
+33152,Nonferrous Metal Foundries,Nonferrous Metal Foundries,naics_2022
+331523,Nonferrous Metal Die-Casting Foundries,Nonferrous Metal Die-Casting Foundries,naics_2022
+331524,Aluminum Foundries (except Die-Casting),Aluminum Foundries (except Die-Casting),naics_2022
+331529,Other Nonferrous Metal Foundries (except Die-Casting),Other Nonferrous Metal Foundries (except Die-Casting),naics_2022
+332,Fabricated Metal Product Manufacturing,Fabricated Metal Product Manufacturing,naics_2022
+3321,Forging and Stamping,Forging and Stamping,naics_2022
+33211,Forging and Stamping,Forging and Stamping,naics_2022
+332111,Iron and Steel Forging,Iron and Steel Forging,naics_2022
+332112,Nonferrous Forging,Nonferrous Forging,naics_2022
+332114,Custom Roll Forming,Custom Roll Forming,naics_2022
+332117,Powder Metallurgy Part Manufacturing,Powder Metallurgy Part Manufacturing,naics_2022
+332119,"Metal Crown, Closure, and Other Metal Stamping (except Automotive)","Metal Crown, Closure, and Other Metal Stamping (except Automotive)",naics_2022
+3322,Cutlery and Handtool Manufacturing,Cutlery and Handtool Manufacturing,naics_2022
+33221,Cutlery and Handtool Manufacturing,Cutlery and Handtool Manufacturing,naics_2022
+332215,"Metal Kitchen Cookware, Utensil, Cutlery, and Flatware (except Precious) Manufacturing","Metal Kitchen Cookware, Utensil, Cutlery, and Flatware (except Precious) Manufacturing",naics_2022
+332216,Saw Blade and Handtool Manufacturing,Saw Blade and Handtool Manufacturing,naics_2022
+3323,Architectural and Structural Metals Manufacturing,Architectural and Structural Metals Manufacturing,naics_2022
+33231,Plate Work and Fabricated Structural Product Manufacturing,Plate Work and Fabricated Structural Product Manufacturing,naics_2022
+332311,Prefabricated Metal Building and Component Manufacturing,Prefabricated Metal Building and Component Manufacturing,naics_2022
+332312,Fabricated Structural Metal Manufacturing,Fabricated Structural Metal Manufacturing,naics_2022
+332313,Plate Work Manufacturing,Plate Work Manufacturing,naics_2022
+33232,Ornamental and Architectural Metal Products Manufacturing,Ornamental and Architectural Metal Products Manufacturing,naics_2022
+332321,Metal Window and Door Manufacturing,Metal Window and Door Manufacturing,naics_2022
+332322,Sheet Metal Work Manufacturing,Sheet Metal Work Manufacturing,naics_2022
+332323,Ornamental and Architectural Metal Work Manufacturing,Ornamental and Architectural Metal Work Manufacturing,naics_2022
+3324,"Boiler, Tank, and Shipping Container Manufacturing","Boiler, Tank, and Shipping Container Manufacturing",naics_2022
+33241,Power Boiler and Heat Exchanger Manufacturing,Power Boiler and Heat Exchanger Manufacturing,naics_2022
+332410,Power Boiler and Heat Exchanger Manufacturing,Power Boiler and Heat Exchanger Manufacturing,naics_2022
+33242,Metal Tank (Heavy Gauge) Manufacturing,Metal Tank (Heavy Gauge) Manufacturing,naics_2022
+332420,Metal Tank (Heavy Gauge) Manufacturing,Metal Tank (Heavy Gauge) Manufacturing,naics_2022
+33243,"Metal Can, Box, and Other Metal Container (Light Gauge) Manufacturing","Metal Can, Box, and Other Metal Container (Light Gauge) Manufacturing",naics_2022
+332431,Metal Can Manufacturing,Metal Can Manufacturing,naics_2022
+332439,Other Metal Container Manufacturing,Other Metal Container Manufacturing,naics_2022
+3325,Hardware Manufacturing,Hardware Manufacturing,naics_2022
+33251,Hardware Manufacturing,Hardware Manufacturing,naics_2022
+332510,Hardware Manufacturing,Hardware Manufacturing,naics_2022
+3326,Spring and Wire Product Manufacturing,Spring and Wire Product Manufacturing,naics_2022
+33261,Spring and Wire Product Manufacturing,Spring and Wire Product Manufacturing,naics_2022
+332613,Spring Manufacturing,Spring Manufacturing,naics_2022
+332618,Other Fabricated Wire Product Manufacturing,Other Fabricated Wire Product Manufacturing,naics_2022
+3327,"Machine Shops; Turned Product; and Screw, Nut, and Bolt Manufacturing","Machine Shops; Turned Product; and Screw, Nut, and Bolt Manufacturing",naics_2022
+33271,Machine Shops,Machine Shops,naics_2022
+332710,Machine Shops,Machine Shops,naics_2022
+33272,"Turned Product and Screw, Nut, and Bolt Manufacturing","Turned Product and Screw, Nut, and Bolt Manufacturing",naics_2022
+332721,Precision Turned Product Manufacturing,Precision Turned Product Manufacturing,naics_2022
+332722,"Bolt, Nut, Screw, Rivet, and Washer Manufacturing","Bolt, Nut, Screw, Rivet, and Washer Manufacturing",naics_2022
+3328,"Coating, Engraving, Heat Treating, and Allied Activities","Coating, Engraving, Heat Treating, and Allied Activities",naics_2022
+33281,"Coating, Engraving, Heat Treating, and Allied Activities","Coating, Engraving, Heat Treating, and Allied Activities",naics_2022
+332811,Metal Heat Treating,Metal Heat Treating,naics_2022
+332812,"Metal Coating, Engraving (except Jewelry and Silverware), and Allied Services to Manufacturers","Metal Coating, Engraving (except Jewelry and Silverware), and Allied Services to Manufacturers",naics_2022
+332813,"Electroplating, Plating, Polishing, Anodizing, and Coloring","Electroplating, Plating, Polishing, Anodizing, and Coloring",naics_2022
+3329,Other Fabricated Metal Product Manufacturing,Other Fabricated Metal Product Manufacturing,naics_2022
+33291,Metal Valve Manufacturing,Metal Valve Manufacturing,naics_2022
+332911,Industrial Valve Manufacturing,Industrial Valve Manufacturing,naics_2022
+332912,Fluid Power Valve and Hose Fitting Manufacturing,Fluid Power Valve and Hose Fitting Manufacturing,naics_2022
+332913,Plumbing Fixture Fitting and Trim Manufacturing,Plumbing Fixture Fitting and Trim Manufacturing,naics_2022
+332919,Other Metal Valve and Pipe Fitting Manufacturing,Other Metal Valve and Pipe Fitting Manufacturing,naics_2022
+33299,All Other Fabricated Metal Product Manufacturing,All Other Fabricated Metal Product Manufacturing,naics_2022
+332991,Ball and Roller Bearing Manufacturing,Ball and Roller Bearing Manufacturing,naics_2022
+332992,Small Arms Ammunition Manufacturing,Small Arms Ammunition Manufacturing,naics_2022
+332993,Ammunition (except Small Arms) Manufacturing,Ammunition (except Small Arms) Manufacturing,naics_2022
+332994,"Small Arms, Ordnance, and Ordnance Accessories Manufacturing","Small Arms, Ordnance, and Ordnance Accessories Manufacturing",naics_2022
+332996,Fabricated Pipe and Pipe Fitting Manufacturing,Fabricated Pipe and Pipe Fitting Manufacturing,naics_2022
+332999,All Other Miscellaneous Fabricated Metal Product Manufacturing,All Other Miscellaneous Fabricated Metal Product Manufacturing,naics_2022
+333,Machinery Manufacturing,Machinery Manufacturing,naics_2022
+3331,"Agriculture, Construction, and Mining Machinery Manufacturing","Agriculture, Construction, and Mining Machinery Manufacturing",naics_2022
+33311,Agricultural Implement Manufacturing,Agricultural Implement Manufacturing,naics_2022
+333111,Farm Machinery and Equipment Manufacturing,Farm Machinery and Equipment Manufacturing,naics_2022
+333112,Lawn and Garden Tractor and Home Lawn and Garden Equipment Manufacturing,Lawn and Garden Tractor and Home Lawn and Garden Equipment Manufacturing,naics_2022
+33312,Construction Machinery Manufacturing,Construction Machinery Manufacturing,naics_2022
+333120,Construction Machinery Manufacturing,Construction Machinery Manufacturing,naics_2022
+33313,Mining and Oil and Gas Field Machinery Manufacturing,Mining and Oil and Gas Field Machinery Manufacturing,naics_2022
+333131,Mining Machinery and Equipment Manufacturing,Mining Machinery and Equipment Manufacturing,naics_2022
+333132,Oil and Gas Field Machinery and Equipment Manufacturing,Oil and Gas Field Machinery and Equipment Manufacturing,naics_2022
+3332,Industrial Machinery Manufacturing,Industrial Machinery Manufacturing,naics_2022
+33324,Industrial Machinery Manufacturing,Industrial Machinery Manufacturing,naics_2022
+333241,Food Product Machinery Manufacturing,Food Product Machinery Manufacturing,naics_2022
+333242,Semiconductor Machinery Manufacturing,Semiconductor Machinery Manufacturing,naics_2022
+333243,"Sawmill, Woodworking, and Paper Machinery Manufacturing","Sawmill, Woodworking, and Paper Machinery Manufacturing",naics_2022
+333248,All Other Industrial Machinery Manufacturing,All Other Industrial Machinery Manufacturing,naics_2022
+3333,Commercial and Service Industry Machinery Manufacturing,Commercial and Service Industry Machinery Manufacturing,naics_2022
+33331,Commercial and Service Industry Machinery Manufacturing,Commercial and Service Industry Machinery Manufacturing,naics_2022
+333310,Commercial and Service Industry Machinery Manufacturing,Commercial and Service Industry Machinery Manufacturing,naics_2022
+3334,"Ventilation, Heating, Air-Conditioning, and Commercial Refrigeration Equipment Manufacturing","Ventilation, Heating, Air-Conditioning, and Commercial Refrigeration Equipment Manufacturing",naics_2022
+33341,"Ventilation, Heating, Air-Conditioning, and Commercial Refrigeration Equipment Manufacturing","Ventilation, Heating, Air-Conditioning, and Commercial Refrigeration Equipment Manufacturing",naics_2022
+333413,Industrial and Commercial Fan and Blower and Air Purification Equipment Manufacturing,Industrial and Commercial Fan and Blower and Air Purification Equipment Manufacturing,naics_2022
+333414,Heating Equipment (except Warm Air Furnaces) Manufacturing,Heating Equipment (except Warm Air Furnaces) Manufacturing,naics_2022
+333415,Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment Manufacturing,Air-Conditioning and Warm Air Heating Equipment and Commercial and Industrial Refrigeration Equipment Manufacturing,naics_2022
+3335,Metalworking Machinery Manufacturing,Metalworking Machinery Manufacturing,naics_2022
+33351,Metalworking Machinery Manufacturing,Metalworking Machinery Manufacturing,naics_2022
+333511,Industrial Mold Manufacturing,Industrial Mold Manufacturing,naics_2022
+333514,"Special Die and Tool, Die Set, Jig, and Fixture Manufacturing","Special Die and Tool, Die Set, Jig, and Fixture Manufacturing",naics_2022
+333515,Cutting Tool and Machine Tool Accessory Manufacturing,Cutting Tool and Machine Tool Accessory Manufacturing,naics_2022
+333517,Machine Tool Manufacturing,Machine Tool Manufacturing,naics_2022
+333519,Rolling Mill and Other Metalworking Machinery Manufacturing,Rolling Mill and Other Metalworking Machinery Manufacturing,naics_2022
+3336,"Engine, Turbine, and Power Transmission Equipment Manufacturing","Engine, Turbine, and Power Transmission Equipment Manufacturing",naics_2022
+33361,"Engine, Turbine, and Power Transmission Equipment Manufacturing","Engine, Turbine, and Power Transmission Equipment Manufacturing",naics_2022
+333611,Turbine and Turbine Generator Set Units Manufacturing,Turbine and Turbine Generator Set Units Manufacturing,naics_2022
+333612,"Speed Changer, Industrial High-Speed Drive, and Gear Manufacturing","Speed Changer, Industrial High-Speed Drive, and Gear Manufacturing",naics_2022
+333613,Mechanical Power Transmission Equipment Manufacturing,Mechanical Power Transmission Equipment Manufacturing,naics_2022
+333618,Other Engine Equipment Manufacturing,Other Engine Equipment Manufacturing,naics_2022
+3339,Other General Purpose Machinery Manufacturing,Other General Purpose Machinery Manufacturing,naics_2022
+33391,Pump and Compressor Manufacturing,Pump and Compressor Manufacturing,naics_2022
+333912,Air and Gas Compressor Manufacturing,Air and Gas Compressor Manufacturing,naics_2022
+333914,"Measuring, Dispensing, and Other Pumping Equipment Manufacturing","Measuring, Dispensing, and Other Pumping Equipment Manufacturing",naics_2022
+33392,Material Handling Equipment Manufacturing,Material Handling Equipment Manufacturing,naics_2022
+333921,Elevator and Moving Stairway Manufacturing,Elevator and Moving Stairway Manufacturing,naics_2022
+333922,Conveyor and Conveying Equipment Manufacturing,Conveyor and Conveying Equipment Manufacturing,naics_2022
+333923,"Overhead Traveling Crane, Hoist, and Monorail System Manufacturing","Overhead Traveling Crane, Hoist, and Monorail System Manufacturing",naics_2022
+333924,"Industrial Truck, Tractor, Trailer, and Stacker Machinery Manufacturing","Industrial Truck, Tractor, Trailer, and Stacker Machinery Manufacturing",naics_2022
+33399,All Other General Purpose Machinery Manufacturing,All Other General Purpose Machinery Manufacturing,naics_2022
+333991,Power-Driven Handtool Manufacturing,Power-Driven Handtool Manufacturing,naics_2022
+333992,Welding and Soldering Equipment Manufacturing,Welding and Soldering Equipment Manufacturing,naics_2022
+333993,Packaging Machinery Manufacturing,Packaging Machinery Manufacturing,naics_2022
+333994,Industrial Process Furnace and Oven Manufacturing,Industrial Process Furnace and Oven Manufacturing,naics_2022
+333995,Fluid Power Cylinder and Actuator Manufacturing,Fluid Power Cylinder and Actuator Manufacturing,naics_2022
+333996,Fluid Power Pump and Motor Manufacturing,Fluid Power Pump and Motor Manufacturing,naics_2022
+333998,All Other Miscellaneous General Purpose Machinery Manufacturing,All Other Miscellaneous General Purpose Machinery Manufacturing,naics_2022
+334,Computer and Electronic Product Manufacturing,Computer and Electronic Product Manufacturing,naics_2022
+3341,Computer and Peripheral Equipment Manufacturing,Computer and Peripheral Equipment Manufacturing,naics_2022
+33411,Computer and Peripheral Equipment Manufacturing,Computer and Peripheral Equipment Manufacturing,naics_2022
+334111,Electronic Computer Manufacturing,Electronic Computer Manufacturing,naics_2022
+334112,Computer Storage Device Manufacturing,Computer Storage Device Manufacturing,naics_2022
+334118,Computer Terminal and Other Computer Peripheral Equipment Manufacturing,Computer Terminal and Other Computer Peripheral Equipment Manufacturing,naics_2022
+3342,Communications Equipment Manufacturing,Communications Equipment Manufacturing,naics_2022
+33421,Telephone Apparatus Manufacturing,Telephone Apparatus Manufacturing,naics_2022
+334210,Telephone Apparatus Manufacturing,Telephone Apparatus Manufacturing,naics_2022
+33422,Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing,Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing,naics_2022
+334220,Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing,Radio and Television Broadcasting and Wireless Communications Equipment Manufacturing,naics_2022
+33429,Other Communications Equipment Manufacturing,Other Communications Equipment Manufacturing,naics_2022
+334290,Other Communications Equipment Manufacturing,Other Communications Equipment Manufacturing,naics_2022
+3343,Audio and Video Equipment Manufacturing,Audio and Video Equipment Manufacturing,naics_2022
+33431,Audio and Video Equipment Manufacturing,Audio and Video Equipment Manufacturing,naics_2022
+334310,Audio and Video Equipment Manufacturing,Audio and Video Equipment Manufacturing,naics_2022
+3344,Semiconductor and Other Electronic Component Manufacturing,Semiconductor and Other Electronic Component Manufacturing,naics_2022
+33441,Semiconductor and Other Electronic Component Manufacturing,Semiconductor and Other Electronic Component Manufacturing,naics_2022
+334412,Bare Printed Circuit Board Manufacturing,Bare Printed Circuit Board Manufacturing,naics_2022
+334413,Semiconductor and Related Device Manufacturing,Semiconductor and Related Device Manufacturing,naics_2022
+334416,"Capacitor, Resistor, Coil, Transformer, and Other Inductor Manufacturing","Capacitor, Resistor, Coil, Transformer, and Other Inductor Manufacturing",naics_2022
+334417,Electronic Connector Manufacturing,Electronic Connector Manufacturing,naics_2022
+334418,Printed Circuit Assembly (Electronic Assembly) Manufacturing,Printed Circuit Assembly (Electronic Assembly) Manufacturing,naics_2022
+334419,Other Electronic Component Manufacturing,Other Electronic Component Manufacturing,naics_2022
+3345,"Navigational, Measuring, Electromedical, and Control Instruments Manufacturing","Navigational, Measuring, Electromedical, and Control Instruments Manufacturing",naics_2022
+33451,"Navigational, Measuring, Electromedical, and Control Instruments Manufacturing","Navigational, Measuring, Electromedical, and Control Instruments Manufacturing",naics_2022
+334510,Electromedical and Electrotherapeutic Apparatus Manufacturing,Electromedical and Electrotherapeutic Apparatus Manufacturing,naics_2022
+334511,"Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing","Search, Detection, Navigation, Guidance, Aeronautical, and Nautical System and Instrument Manufacturing",naics_2022
+334512,"Automatic Environmental Control Manufacturing for Residential, Commercial, and Appliance Use","Automatic Environmental Control Manufacturing for Residential, Commercial, and Appliance Use",naics_2022
+334513,"Instruments and Related Products Manufacturing for Measuring, Displaying, and Controlling Industrial Process Variables","Instruments and Related Products Manufacturing for Measuring, Displaying, and Controlling Industrial Process Variables",naics_2022
+334514,Totalizing Fluid Meter and Counting Device Manufacturing,Totalizing Fluid Meter and Counting Device Manufacturing,naics_2022
+334515,Instrument Manufacturing for Measuring and Testing Electricity and Electrical Signals,Instrument Manufacturing for Measuring and Testing Electricity and Electrical Signals,naics_2022
+334516,Analytical Laboratory Instrument Manufacturing,Analytical Laboratory Instrument Manufacturing,naics_2022
+334517,Irradiation Apparatus Manufacturing,Irradiation Apparatus Manufacturing,naics_2022
+334519,Other Measuring and Controlling Device Manufacturing,Other Measuring and Controlling Device Manufacturing,naics_2022
+3346,Manufacturing and Reproducing Magnetic and Optical Media,Manufacturing and Reproducing Magnetic and Optical Media,naics_2022
+33461,Manufacturing and Reproducing Magnetic and Optical Media,Manufacturing and Reproducing Magnetic and Optical Media,naics_2022
+334610,Manufacturing and Reproducing Magnetic and Optical Media,Manufacturing and Reproducing Magnetic and Optical Media,naics_2022
+335,"Electrical Equipment, Appliance, and Component Manufacturing","Electrical Equipment, Appliance, and Component Manufacturing",naics_2022
+3351,Electric Lighting Equipment Manufacturing,Electric Lighting Equipment Manufacturing,naics_2022
+33513,Electric Lighting Equipment Manufacturing,Electric Lighting Equipment Manufacturing,naics_2022
+335131,Residential Electric Lighting Fixture Manufacturing,Residential Electric Lighting Fixture Manufacturing,naics_2022
+335132,"Commercial, Industrial, and Institutional Electric Lighting Fixture Manufacturing","Commercial, Industrial, and Institutional Electric Lighting Fixture Manufacturing",naics_2022
+335139,Electric Lamp Bulb and Other Lighting Equipment Manufacturing,Electric Lamp Bulb and Other Lighting Equipment Manufacturing,naics_2022
+3352,Household Appliance Manufacturing,Household Appliance Manufacturing,naics_2022
+33521,Small Electrical Appliance Manufacturing,Small Electrical Appliance Manufacturing,naics_2022
+335210,Small Electrical Appliance Manufacturing,Small Electrical Appliance Manufacturing,naics_2022
+33522,Major Household Appliance Manufacturing,Major Household Appliance Manufacturing,naics_2022
+335220,Major Household Appliance Manufacturing,Major Household Appliance Manufacturing,naics_2022
+3353,Electrical Equipment Manufacturing,Electrical Equipment Manufacturing,naics_2022
+33531,Electrical Equipment Manufacturing,Electrical Equipment Manufacturing,naics_2022
+335311,"Power, Distribution, and Specialty Transformer Manufacturing","Power, Distribution, and Specialty Transformer Manufacturing",naics_2022
+335312,Motor and Generator Manufacturing,Motor and Generator Manufacturing,naics_2022
+335313,Switchgear and Switchboard Apparatus Manufacturing,Switchgear and Switchboard Apparatus Manufacturing,naics_2022
+335314,Relay and Industrial Control Manufacturing,Relay and Industrial Control Manufacturing,naics_2022
+3359,Other Electrical Equipment and Component Manufacturing,Other Electrical Equipment and Component Manufacturing,naics_2022
+33591,Battery Manufacturing,Battery Manufacturing,naics_2022
+335910,Battery Manufacturing,Battery Manufacturing,naics_2022
+33592,Communication and Energy Wire and Cable Manufacturing,Communication and Energy Wire and Cable Manufacturing,naics_2022
+335921,Fiber Optic Cable Manufacturing,Fiber Optic Cable Manufacturing,naics_2022
+335929,Other Communication and Energy Wire Manufacturing,Other Communication and Energy Wire Manufacturing,naics_2022
+33593,Wiring Device Manufacturing,Wiring Device Manufacturing,naics_2022
+335931,Current-Carrying Wiring Device Manufacturing,Current-Carrying Wiring Device Manufacturing,naics_2022
+335932,Noncurrent-Carrying Wiring Device Manufacturing,Noncurrent-Carrying Wiring Device Manufacturing,naics_2022
+33599,All Other Electrical Equipment and Component Manufacturing,All Other Electrical Equipment and Component Manufacturing,naics_2022
+335991,Carbon and Graphite Product Manufacturing,Carbon and Graphite Product Manufacturing,naics_2022
+335999,All Other Miscellaneous Electrical Equipment and Component Manufacturing,All Other Miscellaneous Electrical Equipment and Component Manufacturing,naics_2022
+336,Transportation Equipment Manufacturing,Transportation Equipment Manufacturing,naics_2022
+3361,Motor Vehicle Manufacturing,Motor Vehicle Manufacturing,naics_2022
+33611,Automobile and Light Duty Motor Vehicle Manufacturing,Automobile and Light Duty Motor Vehicle Manufacturing,naics_2022
+336110,Automobile and Light Duty Motor Vehicle Manufacturing,Automobile and Light Duty Motor Vehicle Manufacturing,naics_2022
+33612,Heavy Duty Truck Manufacturing,Heavy Duty Truck Manufacturing,naics_2022
+336120,Heavy Duty Truck Manufacturing,Heavy Duty Truck Manufacturing,naics_2022
+3362,Motor Vehicle Body and Trailer Manufacturing,Motor Vehicle Body and Trailer Manufacturing,naics_2022
+33621,Motor Vehicle Body and Trailer Manufacturing,Motor Vehicle Body and Trailer Manufacturing,naics_2022
+336211,Motor Vehicle Body Manufacturing,Motor Vehicle Body Manufacturing,naics_2022
+336212,Truck Trailer Manufacturing,Truck Trailer Manufacturing,naics_2022
+336213,Motor Home Manufacturing,Motor Home Manufacturing,naics_2022
+336214,Travel Trailer and Camper Manufacturing,Travel Trailer and Camper Manufacturing,naics_2022
+3363,Motor Vehicle Parts Manufacturing,Motor Vehicle Parts Manufacturing,naics_2022
+33631,Motor Vehicle Gasoline Engine and Engine Parts Manufacturing,Motor Vehicle Gasoline Engine and Engine Parts Manufacturing,naics_2022
+336310,Motor Vehicle Gasoline Engine and Engine Parts Manufacturing,Motor Vehicle Gasoline Engine and Engine Parts Manufacturing,naics_2022
+33632,Motor Vehicle Electrical and Electronic Equipment Manufacturing,Motor Vehicle Electrical and Electronic Equipment Manufacturing,naics_2022
+336320,Motor Vehicle Electrical and Electronic Equipment Manufacturing,Motor Vehicle Electrical and Electronic Equipment Manufacturing,naics_2022
+33633,Motor Vehicle Steering and Suspension Components (except Spring) Manufacturing,Motor Vehicle Steering and Suspension Components (except Spring) Manufacturing,naics_2022
+336330,Motor Vehicle Steering and Suspension Components (except Spring) Manufacturing,Motor Vehicle Steering and Suspension Components (except Spring) Manufacturing,naics_2022
+33634,Motor Vehicle Brake System Manufacturing,Motor Vehicle Brake System Manufacturing,naics_2022
+336340,Motor Vehicle Brake System Manufacturing,Motor Vehicle Brake System Manufacturing,naics_2022
+33635,Motor Vehicle Transmission and Power Train Parts Manufacturing,Motor Vehicle Transmission and Power Train Parts Manufacturing,naics_2022
+336350,Motor Vehicle Transmission and Power Train Parts Manufacturing,Motor Vehicle Transmission and Power Train Parts Manufacturing,naics_2022
+33636,Motor Vehicle Seating and Interior Trim Manufacturing,Motor Vehicle Seating and Interior Trim Manufacturing,naics_2022
+336360,Motor Vehicle Seating and Interior Trim Manufacturing,Motor Vehicle Seating and Interior Trim Manufacturing,naics_2022
+33637,Motor Vehicle Metal Stamping,Motor Vehicle Metal Stamping,naics_2022
+336370,Motor Vehicle Metal Stamping,Motor Vehicle Metal Stamping,naics_2022
+33639,Other Motor Vehicle Parts Manufacturing,Other Motor Vehicle Parts Manufacturing,naics_2022
+336390,Other Motor Vehicle Parts Manufacturing,Other Motor Vehicle Parts Manufacturing,naics_2022
+3364,Aerospace Product and Parts Manufacturing,Aerospace Product and Parts Manufacturing,naics_2022
+33641,Aerospace Product and Parts Manufacturing,Aerospace Product and Parts Manufacturing,naics_2022
+336411,Aircraft Manufacturing,Aircraft Manufacturing,naics_2022
+336412,Aircraft Engine and Engine Parts Manufacturing,Aircraft Engine and Engine Parts Manufacturing,naics_2022
+336413,Other Aircraft Parts and Auxiliary Equipment Manufacturing,Other Aircraft Parts and Auxiliary Equipment Manufacturing,naics_2022
+336414,Guided Missile and Space Vehicle Manufacturing,Guided Missile and Space Vehicle Manufacturing,naics_2022
+336415,Guided Missile and Space Vehicle Propulsion Unit and Propulsion Unit Parts Manufacturing,Guided Missile and Space Vehicle Propulsion Unit and Propulsion Unit Parts Manufacturing,naics_2022
+336419,Other Guided Missile and Space Vehicle Parts and Auxiliary Equipment Manufacturing,Other Guided Missile and Space Vehicle Parts and Auxiliary Equipment Manufacturing,naics_2022
+3365,Railroad Rolling Stock Manufacturing,Railroad Rolling Stock Manufacturing,naics_2022
+33651,Railroad Rolling Stock Manufacturing,Railroad Rolling Stock Manufacturing,naics_2022
+336510,Railroad Rolling Stock Manufacturing,Railroad Rolling Stock Manufacturing,naics_2022
+3366,Ship and Boat Building,Ship and Boat Building,naics_2022
+33661,Ship and Boat Building,Ship and Boat Building,naics_2022
+336611,Ship Building and Repairing,Ship Building and Repairing,naics_2022
+336612,Boat Building,Boat Building,naics_2022
+3369,Other Transportation Equipment Manufacturing,Other Transportation Equipment Manufacturing,naics_2022
+33699,Other Transportation Equipment Manufacturing,Other Transportation Equipment Manufacturing,naics_2022
+336991,"Motorcycle, Bicycle, and Parts Manufacturing","Motorcycle, Bicycle, and Parts Manufacturing",naics_2022
+336992,"Military Armored Vehicle, Tank, and Tank Component Manufacturing","Military Armored Vehicle, Tank, and Tank Component Manufacturing",naics_2022
+336999,All Other Transportation Equipment Manufacturing,All Other Transportation Equipment Manufacturing,naics_2022
+337,Furniture and Related Product Manufacturing,Furniture and Related Product Manufacturing,naics_2022
+3371,Household and Institutional Furniture and Kitchen Cabinet Manufacturing,Household and Institutional Furniture and Kitchen Cabinet Manufacturing,naics_2022
+33711,Wood Kitchen Cabinet and Countertop Manufacturing,Wood Kitchen Cabinet and Countertop Manufacturing,naics_2022
+337110,Wood Kitchen Cabinet and Countertop Manufacturing,Wood Kitchen Cabinet and Countertop Manufacturing,naics_2022
+33712,Household and Institutional Furniture Manufacturing,Household and Institutional Furniture Manufacturing,naics_2022
+337121,Upholstered Household Furniture Manufacturing,Upholstered Household Furniture Manufacturing,naics_2022
+337122,Nonupholstered Wood Household Furniture Manufacturing,Nonupholstered Wood Household Furniture Manufacturing,naics_2022
+337126,Household Furniture (except Wood and Upholstered) Manufacturing,Household Furniture (except Wood and Upholstered) Manufacturing,naics_2022
+337127,Institutional Furniture Manufacturing,Institutional Furniture Manufacturing,naics_2022
+3372,Office Furniture (including Fixtures) Manufacturing,Office Furniture (including Fixtures) Manufacturing,naics_2022
+33721,Office Furniture (including Fixtures) Manufacturing,Office Furniture (including Fixtures) Manufacturing,naics_2022
+337211,Wood Office Furniture Manufacturing,Wood Office Furniture Manufacturing,naics_2022
+337212,Custom Architectural Woodwork and Millwork Manufacturing,Custom Architectural Woodwork and Millwork Manufacturing,naics_2022
+337214,Office Furniture (except Wood) Manufacturing,Office Furniture (except Wood) Manufacturing,naics_2022
+337215,"Showcase, Partition, Shelving, and Locker Manufacturing","Showcase, Partition, Shelving, and Locker Manufacturing",naics_2022
+3379,Other Furniture Related Product Manufacturing,Other Furniture Related Product Manufacturing,naics_2022
+33791,Mattress Manufacturing,Mattress Manufacturing,naics_2022
+337910,Mattress Manufacturing,Mattress Manufacturing,naics_2022
+33792,Blind and Shade Manufacturing,Blind and Shade Manufacturing,naics_2022
+337920,Blind and Shade Manufacturing,Blind and Shade Manufacturing,naics_2022
+339,Miscellaneous Manufacturing,Miscellaneous Manufacturing,naics_2022
+3391,Medical Equipment and Supplies Manufacturing,Medical Equipment and Supplies Manufacturing,naics_2022
+33911,Medical Equipment and Supplies Manufacturing,Medical Equipment and Supplies Manufacturing,naics_2022
+339112,Surgical and Medical Instrument Manufacturing,Surgical and Medical Instrument Manufacturing,naics_2022
+339113,Surgical Appliance and Supplies Manufacturing,Surgical Appliance and Supplies Manufacturing,naics_2022
+339114,Dental Equipment and Supplies Manufacturing,Dental Equipment and Supplies Manufacturing,naics_2022
+339115,Ophthalmic Goods Manufacturing,Ophthalmic Goods Manufacturing,naics_2022
+339116,Dental Laboratories,Dental Laboratories,naics_2022
+3399,Other Miscellaneous Manufacturing,Other Miscellaneous Manufacturing,naics_2022
+33991,Jewelry and Silverware Manufacturing,Jewelry and Silverware Manufacturing,naics_2022
+339910,Jewelry and Silverware Manufacturing,Jewelry and Silverware Manufacturing,naics_2022
+33992,Sporting and Athletic Goods Manufacturing,Sporting and Athletic Goods Manufacturing,naics_2022
+339920,Sporting and Athletic Goods Manufacturing,Sporting and Athletic Goods Manufacturing,naics_2022
+33993,"Doll, Toy, and Game Manufacturing","Doll, Toy, and Game Manufacturing",naics_2022
+339930,"Doll, Toy, and Game Manufacturing","Doll, Toy, and Game Manufacturing",naics_2022
+33994,Office Supplies (except Paper) Manufacturing,Office Supplies (except Paper) Manufacturing,naics_2022
+339940,Office Supplies (except Paper) Manufacturing,Office Supplies (except Paper) Manufacturing,naics_2022
+33995,Sign Manufacturing,Sign Manufacturing,naics_2022
+339950,Sign Manufacturing,Sign Manufacturing,naics_2022
+33999,All Other Miscellaneous Manufacturing,All Other Miscellaneous Manufacturing,naics_2022
+339991,"Gasket, Packing, and Sealing Device Manufacturing","Gasket, Packing, and Sealing Device Manufacturing",naics_2022
+339992,Musical Instrument Manufacturing,Musical Instrument Manufacturing,naics_2022
+339993,"Fastener, Button, Needle, and Pin Manufacturing","Fastener, Button, Needle, and Pin Manufacturing",naics_2022
+339994,"Broom, Brush, and Mop Manufacturing","Broom, Brush, and Mop Manufacturing",naics_2022
+339995,Burial Casket Manufacturing,Burial Casket Manufacturing,naics_2022
+339999,All Other Miscellaneous Manufacturing,All Other Miscellaneous Manufacturing,naics_2022
+42,Wholesale Trade,Wholesale Trade,naics_2022
+423,Wholesale Trade,"Merchant Wholesalers, Durable Goods",naics_2022
+4231,Wholesale Trade,Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers,naics_2022
+42311,Wholesale Trade,Automobile and Other Motor Vehicle Merchant Wholesalers,naics_2022
+423110,Wholesale Trade,Automobile and Other Motor Vehicle Merchant Wholesalers,naics_2022
+42312,Wholesale Trade,Motor Vehicle Supplies and New Parts Merchant Wholesalers,naics_2022
+423120,Wholesale Trade,Motor Vehicle Supplies and New Parts Merchant Wholesalers,naics_2022
+42313,Wholesale Trade,Tire and Tube Merchant Wholesalers,naics_2022
+423130,Wholesale Trade,Tire and Tube Merchant Wholesalers,naics_2022
+42314,Wholesale Trade,Motor Vehicle Parts (Used) Merchant Wholesalers,naics_2022
+423140,Wholesale Trade,Motor Vehicle Parts (Used) Merchant Wholesalers,naics_2022
+4232,Wholesale Trade,Furniture and Home Furnishing Merchant Wholesalers,naics_2022
+42321,Wholesale Trade,Furniture Merchant Wholesalers,naics_2022
+423210,Wholesale Trade,Furniture Merchant Wholesalers,naics_2022
+42322,Wholesale Trade,Home Furnishing Merchant Wholesalers,naics_2022
+423220,Wholesale Trade,Home Furnishing Merchant Wholesalers,naics_2022
+4233,Wholesale Trade,Lumber and Other Construction Materials Merchant Wholesalers,naics_2022
+42331,Wholesale Trade,"Lumber, Plywood, Millwork, and Wood Panel Merchant Wholesalers",naics_2022
+423310,Wholesale Trade,"Lumber, Plywood, Millwork, and Wood Panel Merchant Wholesalers",naics_2022
+42332,Wholesale Trade,"Brick, Stone, and Related Construction Material Merchant Wholesalers",naics_2022
+423320,Wholesale Trade,"Brick, Stone, and Related Construction Material Merchant Wholesalers",naics_2022
+42333,Wholesale Trade,"Roofing, Siding, and Insulation Material Merchant Wholesalers",naics_2022
+423330,Wholesale Trade,"Roofing, Siding, and Insulation Material Merchant Wholesalers",naics_2022
+42339,Wholesale Trade,Other Construction Material Merchant Wholesalers,naics_2022
+423390,Wholesale Trade,Other Construction Material Merchant Wholesalers,naics_2022
+4234,Wholesale Trade,Professional and Commercial Equipment and Supplies Merchant Wholesalers,naics_2022
+42341,Wholesale Trade,Photographic Equipment and Supplies Merchant Wholesalers,naics_2022
+423410,Wholesale Trade,Photographic Equipment and Supplies Merchant Wholesalers,naics_2022
+42342,Wholesale Trade,Office Equipment Merchant Wholesalers,naics_2022
+423420,Wholesale Trade,Office Equipment Merchant Wholesalers,naics_2022
+42343,Wholesale Trade,Computer and Computer Peripheral Equipment and Software Merchant Wholesalers,naics_2022
+423430,Wholesale Trade,Computer and Computer Peripheral Equipment and Software Merchant Wholesalers,naics_2022
+42344,Wholesale Trade,Other Commercial Equipment Merchant Wholesalers,naics_2022
+423440,Wholesale Trade,Other Commercial Equipment Merchant Wholesalers,naics_2022
+42345,Wholesale Trade,"Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers",naics_2022
+423450,Wholesale Trade,"Medical, Dental, and Hospital Equipment and Supplies Merchant Wholesalers",naics_2022
+42346,Wholesale Trade,Ophthalmic Goods Merchant Wholesalers,naics_2022
+423460,Wholesale Trade,Ophthalmic Goods Merchant Wholesalers,naics_2022
+42349,Wholesale Trade,Other Professional Equipment and Supplies Merchant Wholesalers,naics_2022
+423490,Wholesale Trade,Other Professional Equipment and Supplies Merchant Wholesalers,naics_2022
+4235,Wholesale Trade,Metal and Mineral (except Petroleum) Merchant Wholesalers,naics_2022
+42351,Wholesale Trade,Metal Service Centers and Other Metal Merchant Wholesalers,naics_2022
+423510,Wholesale Trade,Metal Service Centers and Other Metal Merchant Wholesalers,naics_2022
+42352,Wholesale Trade,Coal and Other Mineral and Ore Merchant Wholesalers,naics_2022
+423520,Wholesale Trade,Coal and Other Mineral and Ore Merchant Wholesalers,naics_2022
+4236,Wholesale Trade,Household Appliances and Electrical and Electronic Goods Merchant Wholesalers,naics_2022
+42361,Wholesale Trade,"Electrical Apparatus and Equipment, Wiring Supplies, and Related Equipment Merchant Wholesalers",naics_2022
+423610,Wholesale Trade,"Electrical Apparatus and Equipment, Wiring Supplies, and Related Equipment Merchant Wholesalers",naics_2022
+42362,Wholesale Trade,"Household Appliances, Electric Housewares, and Consumer Electronics Merchant Wholesalers",naics_2022
+423620,Wholesale Trade,"Household Appliances, Electric Housewares, and Consumer Electronics Merchant Wholesalers",naics_2022
+42369,Wholesale Trade,Other Electronic Parts and Equipment Merchant Wholesalers,naics_2022
+423690,Wholesale Trade,Other Electronic Parts and Equipment Merchant Wholesalers,naics_2022
+4237,Wholesale Trade,"Hardware, and Plumbing and Heating Equipment and Supplies Merchant Wholesalers",naics_2022
+42371,Wholesale Trade,Hardware Merchant Wholesalers,naics_2022
+423710,Wholesale Trade,Hardware Merchant Wholesalers,naics_2022
+42372,Wholesale Trade,Plumbing and Heating Equipment and Supplies (Hydronics) Merchant Wholesalers,naics_2022
+423720,Wholesale Trade,Plumbing and Heating Equipment and Supplies (Hydronics) Merchant Wholesalers,naics_2022
+42373,Wholesale Trade,Warm Air Heating and Air-Conditioning Equipment and Supplies Merchant Wholesalers,naics_2022
+423730,Wholesale Trade,Warm Air Heating and Air-Conditioning Equipment and Supplies Merchant Wholesalers,naics_2022
+42374,Wholesale Trade,Refrigeration Equipment and Supplies Merchant Wholesalers,naics_2022
+423740,Wholesale Trade,Refrigeration Equipment and Supplies Merchant Wholesalers,naics_2022
+4238,Wholesale Trade,"Machinery, Equipment, and Supplies Merchant Wholesalers",naics_2022
+42381,Wholesale Trade,Construction and Mining (except Oil Well) Machinery and Equipment Merchant Wholesalers,naics_2022
+423810,Wholesale Trade,Construction and Mining (except Oil Well) Machinery and Equipment Merchant Wholesalers,naics_2022
+42382,Wholesale Trade,Farm and Garden Machinery and Equipment Merchant Wholesalers,naics_2022
+423820,Wholesale Trade,Farm and Garden Machinery and Equipment Merchant Wholesalers,naics_2022
+42383,Wholesale Trade,Industrial Machinery and Equipment Merchant Wholesalers,naics_2022
+423830,Wholesale Trade,Industrial Machinery and Equipment Merchant Wholesalers,naics_2022
+42384,Wholesale Trade,Industrial Supplies Merchant Wholesalers,naics_2022
+423840,Wholesale Trade,Industrial Supplies Merchant Wholesalers,naics_2022
+42385,Wholesale Trade,Service Establishment Equipment and Supplies Merchant Wholesalers,naics_2022
+423850,Wholesale Trade,Service Establishment Equipment and Supplies Merchant Wholesalers,naics_2022
+42386,Wholesale Trade,Transportation Equipment and Supplies (except Motor Vehicle) Merchant Wholesalers,naics_2022
+423860,Wholesale Trade,Transportation Equipment and Supplies (except Motor Vehicle) Merchant Wholesalers,naics_2022
+4239,Wholesale Trade,Miscellaneous Durable Goods Merchant Wholesalers,naics_2022
+42391,Wholesale Trade,Sporting and Recreational Goods and Supplies Merchant Wholesalers,naics_2022
+423910,Wholesale Trade,Sporting and Recreational Goods and Supplies Merchant Wholesalers,naics_2022
+42392,Wholesale Trade,Toy and Hobby Goods and Supplies Merchant Wholesalers,naics_2022
+423920,Wholesale Trade,Toy and Hobby Goods and Supplies Merchant Wholesalers,naics_2022
+42393,Wholesale Trade,Recyclable Material Merchant Wholesalers,naics_2022
+423930,Wholesale Trade,Recyclable Material Merchant Wholesalers,naics_2022
+42394,Wholesale Trade,"Jewelry, Watch, Precious Stone, and Precious Metal Merchant Wholesalers",naics_2022
+423940,Wholesale Trade,"Jewelry, Watch, Precious Stone, and Precious Metal Merchant Wholesalers",naics_2022
+42399,Wholesale Trade,Other Miscellaneous Durable Goods Merchant Wholesalers,naics_2022
+423990,Wholesale Trade,Other Miscellaneous Durable Goods Merchant Wholesalers,naics_2022
+424,Wholesale Trade,"Merchant Wholesalers, Nondurable Goods",naics_2022
+4241,Wholesale Trade,Paper and Paper Product Merchant Wholesalers,naics_2022
+42411,Wholesale Trade,Printing and Writing Paper Merchant Wholesalers,naics_2022
+424110,Wholesale Trade,Printing and Writing Paper Merchant Wholesalers,naics_2022
+42412,Wholesale Trade,Stationery and Office Supplies Merchant Wholesalers,naics_2022
+424120,Wholesale Trade,Stationery and Office Supplies Merchant Wholesalers,naics_2022
+42413,Wholesale Trade,Industrial and Personal Service Paper Merchant Wholesalers,naics_2022
+424130,Wholesale Trade,Industrial and Personal Service Paper Merchant Wholesalers,naics_2022
+4242,Wholesale Trade,Drugs and Druggists' Sundries Merchant Wholesalers,naics_2022
+42421,Wholesale Trade,Drugs and Druggists' Sundries Merchant Wholesalers,naics_2022
+424210,Wholesale Trade,Drugs and Druggists' Sundries Merchant Wholesalers,naics_2022
+4243,Wholesale Trade,"Apparel, Piece Goods, and Notions Merchant Wholesalers",naics_2022
+42431,Wholesale Trade,"Piece Goods, Notions, and Other Dry Goods Merchant Wholesalers",naics_2022
+424310,Wholesale Trade,"Piece Goods, Notions, and Other Dry Goods Merchant Wholesalers",naics_2022
+42434,Wholesale Trade,Footwear Merchant Wholesalers,naics_2022
+424340,Wholesale Trade,Footwear Merchant Wholesalers,naics_2022
+42435,Wholesale Trade,Clothing and Clothing Accessories Merchant Wholesalers,naics_2022
+424350,Wholesale Trade,Clothing and Clothing Accessories Merchant Wholesalers,naics_2022
+4244,Wholesale Trade,Grocery and Related Product Merchant Wholesalers,naics_2022
+42441,Wholesale Trade,General Line Grocery Merchant Wholesalers,naics_2022
+424410,Wholesale Trade,General Line Grocery Merchant Wholesalers,naics_2022
+42442,Wholesale Trade,Packaged Frozen Food Merchant Wholesalers,naics_2022
+424420,Wholesale Trade,Packaged Frozen Food Merchant Wholesalers,naics_2022
+42443,Wholesale Trade,Dairy Product (except Dried or Canned) Merchant Wholesalers,naics_2022
+424430,Wholesale Trade,Dairy Product (except Dried or Canned) Merchant Wholesalers,naics_2022
+42444,Wholesale Trade,Poultry and Poultry Product Merchant Wholesalers,naics_2022
+424440,Wholesale Trade,Poultry and Poultry Product Merchant Wholesalers,naics_2022
+42445,Wholesale Trade,Confectionery Merchant Wholesalers,naics_2022
+424450,Wholesale Trade,Confectionery Merchant Wholesalers,naics_2022
+42446,Wholesale Trade,Fish and Seafood Merchant Wholesalers,naics_2022
+424460,Wholesale Trade,Fish and Seafood Merchant Wholesalers,naics_2022
+42447,Wholesale Trade,Meat and Meat Product Merchant Wholesalers,naics_2022
+424470,Wholesale Trade,Meat and Meat Product Merchant Wholesalers,naics_2022
+42448,Wholesale Trade,Fresh Fruit and Vegetable Merchant Wholesalers,naics_2022
+424480,Wholesale Trade,Fresh Fruit and Vegetable Merchant Wholesalers,naics_2022
+42449,Wholesale Trade,Other Grocery and Related Products Merchant Wholesalers,naics_2022
+424490,Wholesale Trade,Other Grocery and Related Products Merchant Wholesalers,naics_2022
+4245,Wholesale Trade,Farm Product Raw Material Merchant Wholesalers,naics_2022
+42451,Wholesale Trade,Grain and Field Bean Merchant Wholesalers,naics_2022
+424510,Wholesale Trade,Grain and Field Bean Merchant Wholesalers,naics_2022
+42452,Wholesale Trade,Livestock Merchant Wholesalers,naics_2022
+424520,Wholesale Trade,Livestock Merchant Wholesalers,naics_2022
+42459,Wholesale Trade,Other Farm Product Raw Material Merchant Wholesalers,naics_2022
+424590,Wholesale Trade,Other Farm Product Raw Material Merchant Wholesalers,naics_2022
+4246,Wholesale Trade,Chemical and Allied Products Merchant Wholesalers,naics_2022
+42461,Wholesale Trade,Plastics Materials and Basic Forms and Shapes Merchant Wholesalers,naics_2022
+424610,Wholesale Trade,Plastics Materials and Basic Forms and Shapes Merchant Wholesalers,naics_2022
+42469,Wholesale Trade,Other Chemical and Allied Products Merchant Wholesalers,naics_2022
+424690,Wholesale Trade,Other Chemical and Allied Products Merchant Wholesalers,naics_2022
+4247,Wholesale Trade,Petroleum and Petroleum Products Merchant Wholesalers,naics_2022
+42471,Wholesale Trade,Petroleum Bulk Stations and Terminals,naics_2022
+424710,Wholesale Trade,Petroleum Bulk Stations and Terminals,naics_2022
+42472,Wholesale Trade,Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and Terminals),naics_2022
+424720,Wholesale Trade,Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and Terminals),naics_2022
+4248,Wholesale Trade,"Beer, Wine, and Distilled Alcoholic Beverage Merchant Wholesalers",naics_2022
+42481,Wholesale Trade,Beer and Ale Merchant Wholesalers,naics_2022
+424810,Wholesale Trade,Beer and Ale Merchant Wholesalers,naics_2022
+42482,Wholesale Trade,Wine and Distilled Alcoholic Beverage Merchant Wholesalers,naics_2022
+424820,Wholesale Trade,Wine and Distilled Alcoholic Beverage Merchant Wholesalers,naics_2022
+4249,Wholesale Trade,Miscellaneous Nondurable Goods Merchant Wholesalers,naics_2022
+42491,Wholesale Trade,Farm Supplies Merchant Wholesalers,naics_2022
+424910,Wholesale Trade,Farm Supplies Merchant Wholesalers,naics_2022
+42492,Wholesale Trade,"Book, Periodical, and Newspaper Merchant Wholesalers",naics_2022
+424920,Wholesale Trade,"Book, Periodical, and Newspaper Merchant Wholesalers",naics_2022
+42493,Wholesale Trade,"Flower, Nursery Stock, and Florists' Supplies Merchant Wholesalers",naics_2022
+424930,Wholesale Trade,"Flower, Nursery Stock, and Florists' Supplies Merchant Wholesalers",naics_2022
+42494,Wholesale Trade,Tobacco Product and Electronic Cigarette Merchant Wholesalers,naics_2022
+424940,Wholesale Trade,Tobacco Product and Electronic Cigarette Merchant Wholesalers,naics_2022
+42495,Wholesale Trade,"Paint, Varnish, and Supplies Merchant Wholesalers",naics_2022
+424950,Wholesale Trade,"Paint, Varnish, and Supplies Merchant Wholesalers",naics_2022
+42499,Wholesale Trade,Other Miscellaneous Nondurable Goods Merchant Wholesalers,naics_2022
+424990,Wholesale Trade,Other Miscellaneous Nondurable Goods Merchant Wholesalers,naics_2022
+425,Wholesale Trade,Wholesale Trade Agents and Brokers,naics_2022
+4251,Wholesale Trade,Wholesale Trade Agents and Brokers,naics_2022
+42512,Wholesale Trade,Wholesale Trade Agents and Brokers,naics_2022
+425120,Wholesale Trade,Wholesale Trade Agents and Brokers,naics_2022
+441,Motor Vehicle and Parts Dealers,Motor Vehicle and Parts Dealers,naics_2022
+4411,Automobile Dealers,Automobile Dealers,naics_2022
+44111,New Car Dealers,New Car Dealers,naics_2022
+441110,New Car Dealers,New Car Dealers,naics_2022
+44112,Used Car Dealers,Used Car Dealers,naics_2022
+441120,Used Car Dealers,Used Car Dealers,naics_2022
+4412,Other Motor Vehicle Dealers,Other Motor Vehicle Dealers,naics_2022
+44121,Recreational Vehicle Dealers,Recreational Vehicle Dealers,naics_2022
+441210,Recreational Vehicle Dealers,Recreational Vehicle Dealers,naics_2022
+44122,"Motorcycle, Boat, and Other Motor Vehicle Dealers","Motorcycle, Boat, and Other Motor Vehicle Dealers",naics_2022
+441222,Boat Dealers,Boat Dealers,naics_2022
+441227,"Motorcycle, ATV, and All Other Motor Vehicle Dealers","Motorcycle, ATV, and All Other Motor Vehicle Dealers",naics_2022
+4413,"Automotive Parts, Accessories, and Tire Retailers","Automotive Parts, Accessories, and Tire Retailers",naics_2022
+44133,Automotive Parts and Accessories Retailers,Automotive Parts and Accessories Retailers,naics_2022
+441330,Automotive Parts and Accessories Retailers,Automotive Parts and Accessories Retailers,naics_2022
+44134,Tire Dealers,Tire Dealers,naics_2022
+441340,Tire Dealers,Tire Dealers,naics_2022
+444,Building Material and Garden Equipment and Supplies Dealers,Building Material and Garden Equipment and Supplies Dealers,naics_2022
+4441,Building Material and Supplies Dealers,Building Material and Supplies Dealers,naics_2022
+44411,Home Centers,Home Centers,naics_2022
+444110,Home Centers,Home Centers,naics_2022
+44412,Paint and Wallpaper Retailers,Paint and Wallpaper Retailers,naics_2022
+444120,Paint and Wallpaper Retailers,Paint and Wallpaper Retailers,naics_2022
+44414,Hardware Retailers,Hardware Retailers,naics_2022
+444140,Hardware Retailers,Hardware Retailers,naics_2022
+44418,Other Building Material Dealers,Other Building Material Dealers,naics_2022
+444180,Other Building Material Dealers,Other Building Material Dealers,naics_2022
+4442,Lawn and Garden Equipment and Supplies Retailers,Lawn and Garden Equipment and Supplies Retailers,naics_2022
+44423,Outdoor Power Equipment Retailers,Outdoor Power Equipment Retailers,naics_2022
+444230,Outdoor Power Equipment Retailers,Outdoor Power Equipment Retailers,naics_2022
+44424,"Nursery, Garden Center, and Farm Supply Retailers","Nursery, Garden Center, and Farm Supply Retailers",naics_2022
+444240,"Nursery, Garden Center, and Farm Supply Retailers","Nursery, Garden Center, and Farm Supply Retailers",naics_2022
+445,Food and Beverage Retailers,Food and Beverage Retailers,naics_2022
+4451,Grocery and Convenience Retailers,Grocery and Convenience Retailers,naics_2022
+44511,Supermarkets and Other Grocery Retailers (except Convenience Retailers),Supermarkets and Other Grocery Retailers (except Convenience Retailers),naics_2022
+445110,Supermarkets and Other Grocery Retailers (except Convenience Retailers),Supermarkets and Other Grocery Retailers (except Convenience Retailers),naics_2022
+44513,Convenience Retailers and Vending Machine Operators,Convenience Retailers and Vending Machine Operators,naics_2022
+445131,Convenience Retailers,Convenience Retailers,naics_2022
+445132,Vending Machine Operators,Vending Machine Operators,naics_2022
+4452,Specialty Food Retailers,Specialty Food Retailers,naics_2022
+44523,Fruit and Vegetable Retailers,Fruit and Vegetable Retailers,naics_2022
+445230,Fruit and Vegetable Retailers,Fruit and Vegetable Retailers,naics_2022
+44524,Meat Retailers,Meat Retailers,naics_2022
+445240,Meat Retailers,Meat Retailers,naics_2022
+44525,Fish and Seafood Retailers,Fish and Seafood Retailers,naics_2022
+445250,Fish and Seafood Retailers,Fish and Seafood Retailers,naics_2022
+44529,Other Specialty Food Retailers,Other Specialty Food Retailers,naics_2022
+445291,Baked Goods Retailers,Baked Goods Retailers,naics_2022
+445292,Confectionery and Nut Retailers,Confectionery and Nut Retailers,naics_2022
+445298,All Other Specialty Food Retailers,All Other Specialty Food Retailers,naics_2022
+4453,"Beer, Wine, and Liquor Retailers","Beer, Wine, and Liquor Retailers",naics_2022
+44532,"Beer, Wine, and Liquor Retailers","Beer, Wine, and Liquor Retailers",naics_2022
+445320,"Beer, Wine, and Liquor Retailers","Beer, Wine, and Liquor Retailers",naics_2022
+449,"Furniture, Home Furnishings, Electronics, and Appliance Retailers","Furniture, Home Furnishings, Electronics, and Appliance Retailers",naics_2022
+4491,Furniture and Home Furnishings Retailers,Furniture and Home Furnishings Retailers,naics_2022
+44911,Furniture Retailers,Furniture Retailers,naics_2022
+449110,Furniture Retailers,Furniture Retailers,naics_2022
+44912,Home Furnishings Retailers,Home Furnishings Retailers,naics_2022
+449121,Floor Covering Retailers,Floor Covering Retailers,naics_2022
+449122,Window Treatment Retailers,Window Treatment Retailers,naics_2022
+449129,All Other Home Furnishings Retailers,All Other Home Furnishings Retailers,naics_2022
+4492,Electronics and Appliance Retailers,Electronics and Appliance Retailers,naics_2022
+44921,Electronics and Appliance Retailers,Electronics and Appliance Retailers,naics_2022
+449210,Electronics and Appliance Retailers,Electronics and Appliance Retailers,naics_2022
+455,General Merchandise Retailers,General Merchandise Retailers,naics_2022
+4551,Department Stores,Department Stores,naics_2022
+45511,Department Stores,Department Stores,naics_2022
+455110,Department Stores,Department Stores,naics_2022
+4552,"Warehouse Clubs, Supercenters, and Other General Merchandise Retailers","Warehouse Clubs, Supercenters, and Other General Merchandise Retailers",naics_2022
+45521,"Warehouse Clubs, Supercenters, and Other General Merchandise Retailers","Warehouse Clubs, Supercenters, and Other General Merchandise Retailers",naics_2022
+455211,Warehouse Clubs and Supercenters,Warehouse Clubs and Supercenters,naics_2022
+455219,All Other General Merchandise Retailers,All Other General Merchandise Retailers,naics_2022
+456,Health and Personal Care Retailers,Health and Personal Care Retailers,naics_2022
+4561,Health and Personal Care Retailers,Health and Personal Care Retailers,naics_2022
+45611,Pharmacies and Drug Retailers,Pharmacies and Drug Retailers,naics_2022
+456110,Pharmacies and Drug Retailers,Pharmacies and Drug Retailers,naics_2022
+45612,"Cosmetics, Beauty Supplies, and Perfume Retailers","Cosmetics, Beauty Supplies, and Perfume Retailers",naics_2022
+456120,"Cosmetics, Beauty Supplies, and Perfume Retailers","Cosmetics, Beauty Supplies, and Perfume Retailers",naics_2022
+45613,Optical Goods Retailers,Optical Goods Retailers,naics_2022
+456130,Optical Goods Retailers,Optical Goods Retailers,naics_2022
+45619,Other Health and Personal Care Retailers,Other Health and Personal Care Retailers,naics_2022
+456191,Food (Health) Supplement Retailers,Food (Health) Supplement Retailers,naics_2022
+456199,All Other Health and Personal Care Retailers,All Other Health and Personal Care Retailers,naics_2022
+457,Gasoline Stations and Fuel Dealers,Gasoline Stations and Fuel Dealers,naics_2022
+4571,Gasoline Stations,Gasoline Stations,naics_2022
+45711,Gasoline Stations with Convenience Stores,Gasoline Stations with Convenience Stores,naics_2022
+457110,Gasoline Stations with Convenience Stores,Gasoline Stations with Convenience Stores,naics_2022
+45712,Other Gasoline Stations,Other Gasoline Stations,naics_2022
+457120,Other Gasoline Stations,Other Gasoline Stations,naics_2022
+4572,Fuel Dealers,Fuel Dealers,naics_2022
+45721,Fuel Dealers,Fuel Dealers,naics_2022
+457210,Fuel Dealers,Fuel Dealers,naics_2022
+458,"Clothing, Clothing Accessories, Shoe, and Jewelry Retailers","Clothing, Clothing Accessories, Shoe, and Jewelry Retailers",naics_2022
+4581,Clothing and Clothing Accessories Retailers,Clothing and Clothing Accessories Retailers,naics_2022
+45811,Clothing and Clothing Accessories Retailers,Clothing and Clothing Accessories Retailers,naics_2022
+458110,Clothing and Clothing Accessories Retailers,Clothing and Clothing Accessories Retailers,naics_2022
+4582,Shoe Retailers,Shoe Retailers,naics_2022
+45821,Shoe Retailers,Shoe Retailers,naics_2022
+458210,Shoe Retailers,Shoe Retailers,naics_2022
+4583,"Jewelry, Luggage, and Leather Goods Retailers","Jewelry, Luggage, and Leather Goods Retailers",naics_2022
+45831,Jewelry Retailers,Jewelry Retailers,naics_2022
+458310,Jewelry Retailers,Jewelry Retailers,naics_2022
+45832,Luggage and Leather Goods Retailers,Luggage and Leather Goods Retailers,naics_2022
+458320,Luggage and Leather Goods Retailers,Luggage and Leather Goods Retailers,naics_2022
+459,"Sporting Goods, Hobby, Musical Instrument, Book, and Miscellaneous Retailers","Sporting Goods, Hobby, Musical Instrument, Book, and Miscellaneous Retailers",naics_2022
+4591,"Sporting Goods, Hobby, and Musical Instrument Retailers","Sporting Goods, Hobby, and Musical Instrument Retailers",naics_2022
+45911,Sporting Goods Retailers,Sporting Goods Retailers,naics_2022
+459110,Sporting Goods Retailers,Sporting Goods Retailers,naics_2022
+45912,"Hobby, Toy, and Game Retailers","Hobby, Toy, and Game Retailers",naics_2022
+459120,"Hobby, Toy, and Game Retailers","Hobby, Toy, and Game Retailers",naics_2022
+45913,"Sewing, Needlework, and Piece Goods Retailers","Sewing, Needlework, and Piece Goods Retailers",naics_2022
+459130,"Sewing, Needlework, and Piece Goods Retailers","Sewing, Needlework, and Piece Goods Retailers",naics_2022
+45914,Musical Instrument and Supplies Retailers,Musical Instrument and Supplies Retailers,naics_2022
+459140,Musical Instrument and Supplies Retailers,Musical Instrument and Supplies Retailers,naics_2022
+4592,Book Retailers and News Dealers,Book Retailers and News Dealers,naics_2022
+45921,Book Retailers and News Dealers,Book Retailers and News Dealers,naics_2022
+459210,Book Retailers and News Dealers,Book Retailers and News Dealers,naics_2022
+4593,Florists,Florists,naics_2022
+45931,Florists,Florists,naics_2022
+459310,Florists,Florists,naics_2022
+4594,"Office Supplies, Stationery, and Gift Retailers","Office Supplies, Stationery, and Gift Retailers",naics_2022
+45941,Office Supplies and Stationery Retailers,Office Supplies and Stationery Retailers,naics_2022
+459410,Office Supplies and Stationery Retailers,Office Supplies and Stationery Retailers,naics_2022
+45942,"Gift, Novelty, and Souvenir Retailers","Gift, Novelty, and Souvenir Retailers",naics_2022
+459420,"Gift, Novelty, and Souvenir Retailers","Gift, Novelty, and Souvenir Retailers",naics_2022
+4595,Used Merchandise Retailers,Used Merchandise Retailers,naics_2022
+45951,Used Merchandise Retailers,Used Merchandise Retailers,naics_2022
+459510,Used Merchandise Retailers,Used Merchandise Retailers,naics_2022
+4599,Other Miscellaneous Retailers,Other Miscellaneous Retailers,naics_2022
+45991,Pet and Pet Supplies Retailers,Pet and Pet Supplies Retailers,naics_2022
+459910,Pet and Pet Supplies Retailers,Pet and Pet Supplies Retailers,naics_2022
+45992,Art Dealers,Art Dealers,naics_2022
+459920,Art Dealers,Art Dealers,naics_2022
+45993,Manufactured (Mobile) Home Dealers,Manufactured (Mobile) Home Dealers,naics_2022
+459930,Manufactured (Mobile) Home Dealers,Manufactured (Mobile) Home Dealers,naics_2022
+45999,All Other Miscellaneous Retailers,All Other Miscellaneous Retailers,naics_2022
+459991,"Tobacco, Electronic Cigarette, and Other Smoking Supplies Retailers","Tobacco, Electronic Cigarette, and Other Smoking Supplies Retailers",naics_2022
+459999,All Other Miscellaneous Retailers,All Other Miscellaneous Retailers,naics_2022
+481,Air Transportation,Air Transportation,naics_2022
+4811,Scheduled Air Transportation,Scheduled Air Transportation,naics_2022
+48111,Scheduled Air Transportation,Scheduled Air Transportation,naics_2022
+481111,Scheduled Passenger Air Transportation,Scheduled Passenger Air Transportation,naics_2022
+481112,Scheduled Freight Air Transportation,Scheduled Freight Air Transportation,naics_2022
+4812,Nonscheduled Air Transportation,Nonscheduled Air Transportation,naics_2022
+48121,Nonscheduled Air Transportation,Nonscheduled Air Transportation,naics_2022
+481211,Nonscheduled Chartered Passenger Air Transportation,Nonscheduled Chartered Passenger Air Transportation,naics_2022
+481212,Nonscheduled Chartered Freight Air Transportation,Nonscheduled Chartered Freight Air Transportation,naics_2022
+481219,Other Nonscheduled Air Transportation,Other Nonscheduled Air Transportation,naics_2022
+482,Rail Transportation,Rail Transportation,naics_2022
+4821,Rail Transportation,Rail Transportation,naics_2022
+48211,Rail Transportation,Rail Transportation,naics_2022
+482111,Line-Haul Railroads,Line-Haul Railroads,naics_2022
+482112,Short Line Railroads,Short Line Railroads,naics_2022
+483,Water Transportation,Water Transportation,naics_2022
+4831,"Deep Sea, Coastal, and Great Lakes Water Transportation","Deep Sea, Coastal, and Great Lakes Water Transportation",naics_2022
+48311,"Deep Sea, Coastal, and Great Lakes Water Transportation","Deep Sea, Coastal, and Great Lakes Water Transportation",naics_2022
+483111,Deep Sea Freight Transportation,Deep Sea Freight Transportation,naics_2022
+483112,Deep Sea Passenger Transportation,Deep Sea Passenger Transportation,naics_2022
+483113,Coastal and Great Lakes Freight Transportation,Coastal and Great Lakes Freight Transportation,naics_2022
+483114,Coastal and Great Lakes Passenger Transportation,Coastal and Great Lakes Passenger Transportation,naics_2022
+4832,Inland Water Transportation,Inland Water Transportation,naics_2022
+48321,Inland Water Transportation,Inland Water Transportation,naics_2022
+483211,Inland Water Freight Transportation,Inland Water Freight Transportation,naics_2022
+483212,Inland Water Passenger Transportation,Inland Water Passenger Transportation,naics_2022
+484,Truck Transportation,Truck Transportation,naics_2022
+4841,General Freight Trucking,General Freight Trucking,naics_2022
+48411,"General Freight Trucking, Local","General Freight Trucking, Local",naics_2022
+484110,"General Freight Trucking, Local","General Freight Trucking, Local",naics_2022
+48412,"General Freight Trucking, Long-Distance","General Freight Trucking, Long-Distance",naics_2022
+484121,"General Freight Trucking, Long-Distance, Truckload","General Freight Trucking, Long-Distance, Truckload",naics_2022
+484122,"General Freight Trucking, Long-Distance, Less Than Truckload","General Freight Trucking, Long-Distance, Less Than Truckload",naics_2022
+4842,Specialized Freight Trucking,Specialized Freight Trucking,naics_2022
+48421,Used Household and Office Goods Moving,Used Household and Office Goods Moving,naics_2022
+484210,Used Household and Office Goods Moving,Used Household and Office Goods Moving,naics_2022
+48422,"Specialized Freight (except Used Goods) Trucking, Local","Specialized Freight (except Used Goods) Trucking, Local",naics_2022
+484220,"Specialized Freight (except Used Goods) Trucking, Local","Specialized Freight (except Used Goods) Trucking, Local",naics_2022
+48423,"Specialized Freight (except Used Goods) Trucking, Long-Distance","Specialized Freight (except Used Goods) Trucking, Long-Distance",naics_2022
+484230,"Specialized Freight (except Used Goods) Trucking, Long-Distance","Specialized Freight (except Used Goods) Trucking, Long-Distance",naics_2022
+485,Transit and Ground Passenger Transportation,Transit and Ground Passenger Transportation,naics_2022
+4851,Urban Transit Systems,Urban Transit Systems,naics_2022
+48511,Urban Transit Systems,Urban Transit Systems,naics_2022
+485111,Mixed Mode Transit Systems,Mixed Mode Transit Systems,naics_2022
+485112,Commuter Rail Systems,Commuter Rail Systems,naics_2022
+485113,Bus and Other Motor Vehicle Transit Systems,Bus and Other Motor Vehicle Transit Systems,naics_2022
+485119,Other Urban Transit Systems,Other Urban Transit Systems,naics_2022
+4852,Interurban and Rural Bus Transportation,Interurban and Rural Bus Transportation,naics_2022
+48521,Interurban and Rural Bus Transportation,Interurban and Rural Bus Transportation,naics_2022
+485210,Interurban and Rural Bus Transportation,Interurban and Rural Bus Transportation,naics_2022
+4853,Taxi and Limousine Service,Taxi and Limousine Service,naics_2022
+48531,Taxi and Ridesharing Services,Taxi and Ridesharing Services,naics_2022
+485310,Taxi and Ridesharing Services,Taxi and Ridesharing Services,naics_2022
+48532,Limousine Service,Limousine Service,naics_2022
+485320,Limousine Service,Limousine Service,naics_2022
+4854,School and Employee Bus Transportation,School and Employee Bus Transportation,naics_2022
+48541,School and Employee Bus Transportation,School and Employee Bus Transportation,naics_2022
+485410,School and Employee Bus Transportation,School and Employee Bus Transportation,naics_2022
+4855,Charter Bus Industry,Charter Bus Industry,naics_2022
+48551,Charter Bus Industry,Charter Bus Industry,naics_2022
+485510,Charter Bus Industry,Charter Bus Industry,naics_2022
+4859,Other Transit and Ground Passenger Transportation,Other Transit and Ground Passenger Transportation,naics_2022
+48599,Other Transit and Ground Passenger Transportation,Other Transit and Ground Passenger Transportation,naics_2022
+485991,Special Needs Transportation,Special Needs Transportation,naics_2022
+485999,All Other Transit and Ground Passenger Transportation,All Other Transit and Ground Passenger Transportation,naics_2022
+486,Pipeline Transportation,Pipeline Transportation,naics_2022
+4861,Pipeline Transportation of Crude Oil,Pipeline Transportation of Crude Oil,naics_2022
+48611,Pipeline Transportation of Crude Oil,Pipeline Transportation of Crude Oil,naics_2022
+486110,Pipeline Transportation of Crude Oil,Pipeline Transportation of Crude Oil,naics_2022
+4862,Pipeline Transportation of Natural Gas,Pipeline Transportation of Natural Gas,naics_2022
+48621,Pipeline Transportation of Natural Gas,Pipeline Transportation of Natural Gas,naics_2022
+486210,Pipeline Transportation of Natural Gas,Pipeline Transportation of Natural Gas,naics_2022
+4869,Other Pipeline Transportation,Other Pipeline Transportation,naics_2022
+48691,Pipeline Transportation of Refined Petroleum Products,Pipeline Transportation of Refined Petroleum Products,naics_2022
+486910,Pipeline Transportation of Refined Petroleum Products,Pipeline Transportation of Refined Petroleum Products,naics_2022
+48699,All Other Pipeline Transportation,All Other Pipeline Transportation,naics_2022
+486990,All Other Pipeline Transportation,All Other Pipeline Transportation,naics_2022
+487,Scenic and Sightseeing Transportation,Scenic and Sightseeing Transportation,naics_2022
+4871,"Scenic and Sightseeing Transportation, Land","Scenic and Sightseeing Transportation, Land",naics_2022
+48711,"Scenic and Sightseeing Transportation, Land","Scenic and Sightseeing Transportation, Land",naics_2022
+487110,"Scenic and Sightseeing Transportation, Land","Scenic and Sightseeing Transportation, Land",naics_2022
+4872,"Scenic and Sightseeing Transportation, Water","Scenic and Sightseeing Transportation, Water",naics_2022
+48721,"Scenic and Sightseeing Transportation, Water","Scenic and Sightseeing Transportation, Water",naics_2022
+487210,"Scenic and Sightseeing Transportation, Water","Scenic and Sightseeing Transportation, Water",naics_2022
+4879,"Scenic and Sightseeing Transportation, Other","Scenic and Sightseeing Transportation, Other",naics_2022
+48799,"Scenic and Sightseeing Transportation, Other","Scenic and Sightseeing Transportation, Other",naics_2022
+487990,"Scenic and Sightseeing Transportation, Other","Scenic and Sightseeing Transportation, Other",naics_2022
+488,Support Activities for Transportation,Support Activities for Transportation,naics_2022
+4881,Support Activities for Air Transportation,Support Activities for Air Transportation,naics_2022
+48811,Airport Operations,Airport Operations,naics_2022
+488111,Air Traffic Control,Air Traffic Control,naics_2022
+488119,Other Airport Operations,Other Airport Operations,naics_2022
+48819,Other Support Activities for Air Transportation,Other Support Activities for Air Transportation,naics_2022
+488190,Other Support Activities for Air Transportation,Other Support Activities for Air Transportation,naics_2022
+4882,Support Activities for Rail Transportation,Support Activities for Rail Transportation,naics_2022
+48821,Support Activities for Rail Transportation,Support Activities for Rail Transportation,naics_2022
+488210,Support Activities for Rail Transportation,Support Activities for Rail Transportation,naics_2022
+4883,Support Activities for Water Transportation,Support Activities for Water Transportation,naics_2022
+48831,Port and Harbor Operations,Port and Harbor Operations,naics_2022
+488310,Port and Harbor Operations,Port and Harbor Operations,naics_2022
+48832,Marine Cargo Handling,Marine Cargo Handling,naics_2022
+488320,Marine Cargo Handling,Marine Cargo Handling,naics_2022
+48833,Navigational Services to Shipping,Navigational Services to Shipping,naics_2022
+488330,Navigational Services to Shipping,Navigational Services to Shipping,naics_2022
+48839,Other Support Activities for Water Transportation,Other Support Activities for Water Transportation,naics_2022
+488390,Other Support Activities for Water Transportation,Other Support Activities for Water Transportation,naics_2022
+4884,Support Activities for Road Transportation,Support Activities for Road Transportation,naics_2022
+48841,Motor Vehicle Towing,Motor Vehicle Towing,naics_2022
+488410,Motor Vehicle Towing,Motor Vehicle Towing,naics_2022
+48849,Other Support Activities for Road Transportation,Other Support Activities for Road Transportation,naics_2022
+488490,Other Support Activities for Road Transportation,Other Support Activities for Road Transportation,naics_2022
+4885,Freight Transportation Arrangement,Freight Transportation Arrangement,naics_2022
+48851,Freight Transportation Arrangement,Freight Transportation Arrangement,naics_2022
+488510,Freight Transportation Arrangement,Freight Transportation Arrangement,naics_2022
+4889,Other Support Activities for Transportation,Other Support Activities for Transportation,naics_2022
+48899,Other Support Activities for Transportation,Other Support Activities for Transportation,naics_2022
+488991,Packing and Crating,Packing and Crating,naics_2022
+488999,All Other Support Activities for Transportation,All Other Support Activities for Transportation,naics_2022
+491,Postal Service,Postal Service,naics_2022
+4911,Postal Service,Postal Service,naics_2022
+49111,Postal Service,Postal Service,naics_2022
+491110,Postal Service,Postal Service,naics_2022
+492,Couriers and Messengers,Couriers and Messengers,naics_2022
+4921,Couriers and Express Delivery Services,Couriers and Express Delivery Services,naics_2022
+49211,Couriers and Express Delivery Services,Couriers and Express Delivery Services,naics_2022
+492110,Couriers and Express Delivery Services,Couriers and Express Delivery Services,naics_2022
+4922,Local Messengers and Local Delivery,Local Messengers and Local Delivery,naics_2022
+49221,Local Messengers and Local Delivery,Local Messengers and Local Delivery,naics_2022
+492210,Local Messengers and Local Delivery,Local Messengers and Local Delivery,naics_2022
+493,Warehousing and Storage,Warehousing and Storage,naics_2022
+4931,Warehousing and Storage,Warehousing and Storage,naics_2022
+49311,General Warehousing and Storage,General Warehousing and Storage,naics_2022
+493110,General Warehousing and Storage,General Warehousing and Storage,naics_2022
+49312,Refrigerated Warehousing and Storage,Refrigerated Warehousing and Storage,naics_2022
+493120,Refrigerated Warehousing and Storage,Refrigerated Warehousing and Storage,naics_2022
+49313,Farm Product Warehousing and Storage,Farm Product Warehousing and Storage,naics_2022
+493130,Farm Product Warehousing and Storage,Farm Product Warehousing and Storage,naics_2022
+49319,Other Warehousing and Storage,Other Warehousing and Storage,naics_2022
+493190,Other Warehousing and Storage,Other Warehousing and Storage,naics_2022
+51,Information,Information,naics_2022
+512,Information,Motion Picture and Sound Recording Industries,naics_2022
+5121,Information,Motion Picture and Video Industries,naics_2022
+51211,Information,Motion Picture and Video Production,naics_2022
+512110,Information,Motion Picture and Video Production,naics_2022
+51212,Information,Motion Picture and Video Distribution,naics_2022
+512120,Information,Motion Picture and Video Distribution,naics_2022
+51213,Information,Motion Picture and Video Exhibition,naics_2022
+512131,Information,Motion Picture Theaters (except Drive-Ins),naics_2022
+512132,Information,Drive-In Motion Picture Theaters,naics_2022
+51219,Information,Postproduction Services and Other Motion Picture and Video Industries,naics_2022
+512191,Information,Teleproduction and Other Postproduction Services,naics_2022
+512199,Information,Other Motion Picture and Video Industries,naics_2022
+5122,Information,Sound Recording Industries,naics_2022
+51223,Information,Music Publishers,naics_2022
+512230,Information,Music Publishers,naics_2022
+51224,Information,Sound Recording Studios,naics_2022
+512240,Information,Sound Recording Studios,naics_2022
+51225,Information,Record Production and Distribution,naics_2022
+512250,Information,Record Production and Distribution,naics_2022
+51229,Information,Other Sound Recording Industries,naics_2022
+512290,Information,Other Sound Recording Industries,naics_2022
+513,Information,Publishing Industries,naics_2022
+5131,Information,"Newspaper, Periodical, Book, and Directory Publishers",naics_2022
+51311,Information,Newspaper Publishers,naics_2022
+513110,Information,Newspaper Publishers,naics_2022
+51312,Information,Periodical Publishers,naics_2022
+513120,Information,Periodical Publishers,naics_2022
+51313,Information,Book Publishers,naics_2022
+513130,Information,Book Publishers,naics_2022
+51314,Information,Directory and Mailing List Publishers,naics_2022
+513140,Information,Directory and Mailing List Publishers,naics_2022
+51319,Information,Other Publishers,naics_2022
+513191,Information,Greeting Card Publishers,naics_2022
+513199,Information,All Other Publishers,naics_2022
+5132,Information,Software Publishers,naics_2022
+51321,Information,Software Publishers,naics_2022
+513210,Information,Software Publishers,naics_2022
+516,Information,Broadcasting and Content Providers,naics_2022
+5161,Information,Radio and Television Broadcasting Stations,naics_2022
+51611,Information,Radio Broadcasting Stations,naics_2022
+516110,Information,Radio Broadcasting Stations,naics_2022
+51612,Information,Television Broadcasting Stations,naics_2022
+516120,Information,Television Broadcasting Stations,naics_2022
+5162,Information,"Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers",naics_2022
+51621,Information,"Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers",naics_2022
+516210,Information,"Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers",naics_2022
+517,Information,Telecommunications,naics_2022
+5171,Information,Wired and Wireless Telecommunications (except Satellite),naics_2022
+51711,Information,Wired and Wireless Telecommunications Carriers (except Satellite),naics_2022
+517111,Information,Wired Telecommunications Carriers,naics_2022
+517112,Information,Wireless Telecommunications Carriers (except Satellite),naics_2022
+51712,Information,Telecommunications Resellers and Agents for Wireless Telecommunication Services,naics_2022
+517121,Information,Telecommunications Resellers,naics_2022
+517122,Information,Agents for Wireless Telecommunications Services,naics_2022
+5174,Information,Satellite Telecommunications,naics_2022
+51741,Information,Satellite Telecommunications,naics_2022
+517410,Information,Satellite Telecommunications,naics_2022
+5178,Information,All Other Telecommunications,naics_2022
+51781,Information,All Other Telecommunications,naics_2022
+517810,Information,All Other Telecommunications,naics_2022
+518,Information,"Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",naics_2022
+5182,Information,"Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",naics_2022
+51821,Information,"Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",naics_2022
+518210,Information,"Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",naics_2022
+519,Information,"Web Search Portals, Libraries, Archives, and Other Information Services",naics_2022
+5192,Information,"Web Search Portals, Libraries, Archives, and Other Information Services",naics_2022
+51921,Information,Libraries and Archives,naics_2022
+519210,Information,Libraries and Archives,naics_2022
+51929,Information,Web Search Portals and All Other Information Services,naics_2022
+519290,Information,Web Search Portals and All Other Information Services,naics_2022
+52,Finance and Insurance,Finance and Insurance,naics_2022
+521,Finance and Insurance,Monetary Authorities-Central Bank,naics_2022
+5211,Finance and Insurance,Monetary Authorities-Central Bank,naics_2022
+52111,Finance and Insurance,Monetary Authorities-Central Bank,naics_2022
+521110,Finance and Insurance,Monetary Authorities-Central Bank,naics_2022
+522,Finance and Insurance,Credit Intermediation and Related Activities,naics_2022
+5221,Finance and Insurance,Depository Credit Intermediation,naics_2022
+52211,Finance and Insurance,Commercial Banking,naics_2022
+522110,Finance and Insurance,Commercial Banking,naics_2022
+52213,Finance and Insurance,Credit Unions,naics_2022
+522130,Finance and Insurance,Credit Unions,naics_2022
+52218,Finance and Insurance,Savings Institutions and Other Depository Credit Intermediation,naics_2022
+522180,Finance and Insurance,Savings Institutions and Other Depository Credit Intermediation,naics_2022
+5222,Finance and Insurance,Nondepository Credit Intermediation,naics_2022
+52221,Finance and Insurance,Credit Card Issuing,naics_2022
+522210,Finance and Insurance,Credit Card Issuing,naics_2022
+52222,Finance and Insurance,Sales Financing,naics_2022
+522220,Finance and Insurance,Sales Financing,naics_2022
+52229,Finance and Insurance,Other Nondepository Credit Intermediation,naics_2022
+522291,Finance and Insurance,Consumer Lending,naics_2022
+522292,Finance and Insurance,Real Estate Credit,naics_2022
+522299,Finance and Insurance,"International, Secondary Market, and All Other Nondepository Credit Intermediation",naics_2022
+5223,Finance and Insurance,Activities Related to Credit Intermediation,naics_2022
+52231,Finance and Insurance,Mortgage and Nonmortgage Loan Brokers,naics_2022
+522310,Finance and Insurance,Mortgage and Nonmortgage Loan Brokers,naics_2022
+52232,Finance and Insurance,"Financial Transactions Processing, Reserve, and Clearinghouse Activities",naics_2022
+522320,Finance and Insurance,"Financial Transactions Processing, Reserve, and Clearinghouse Activities",naics_2022
+52239,Finance and Insurance,Other Activities Related to Credit Intermediation,naics_2022
+522390,Finance and Insurance,Other Activities Related to Credit Intermediation,naics_2022
+523,Finance and Insurance,"Securities, Commodity Contracts, and Other Financial Investments and Related Activities",naics_2022
+5231,Finance and Insurance,Securities and Commodity Contracts Intermediation and Brokerage,naics_2022
+52315,Finance and Insurance,Investment Banking and Securities Intermediation,naics_2022
+523150,Finance and Insurance,Investment Banking and Securities Intermediation,naics_2022
+52316,Finance and Insurance,Commodity Contracts Intermediation,naics_2022
+523160,Finance and Insurance,Commodity Contracts Intermediation,naics_2022
+5232,Finance and Insurance,Securities and Commodity Exchanges,naics_2022
+52321,Finance and Insurance,Securities and Commodity Exchanges,naics_2022
+523210,Finance and Insurance,Securities and Commodity Exchanges,naics_2022
+5239,Finance and Insurance,Other Financial Investment Activities,naics_2022
+52391,Finance and Insurance,Miscellaneous Intermediation,naics_2022
+523910,Finance and Insurance,Miscellaneous Intermediation,naics_2022
+52394,Finance and Insurance,Portfolio Management and Investment Advice,naics_2022
+523940,Finance and Insurance,Portfolio Management and Investment Advice,naics_2022
+52399,Finance and Insurance,All Other Financial Investment Activities,naics_2022
+523991,Finance and Insurance,"Trust, Fiduciary, and Custody Activities",naics_2022
+523999,Finance and Insurance,Miscellaneous Financial Investment Activities,naics_2022
+524,Finance and Insurance,Insurance Carriers and Related Activities,naics_2022
+5241,Finance and Insurance,Insurance Carriers,naics_2022
+52411,Finance and Insurance,"Direct Life, Health, and Medical Insurance Carriers",naics_2022
+524113,Finance and Insurance,Direct Life Insurance Carriers,naics_2022
+524114,Finance and Insurance,Direct Health and Medical Insurance Carriers,naics_2022
+52412,Finance and Insurance,"Direct Insurance (except Life, Health, and Medical) Carriers",naics_2022
+524126,Finance and Insurance,Direct Property and Casualty Insurance Carriers,naics_2022
+524127,Finance and Insurance,Direct Title Insurance Carriers,naics_2022
+524128,Finance and Insurance,"Other Direct Insurance (except Life, Health, and Medical) Carriers",naics_2022
+52413,Finance and Insurance,Reinsurance Carriers,naics_2022
+524130,Finance and Insurance,Reinsurance Carriers,naics_2022
+5242,Finance and Insurance,"Agencies, Brokerages, and Other Insurance Related Activities",naics_2022
+52421,Finance and Insurance,Insurance Agencies and Brokerages,naics_2022
+524210,Finance and Insurance,Insurance Agencies and Brokerages,naics_2022
+52429,Finance and Insurance,Other Insurance Related Activities,naics_2022
+524291,Finance and Insurance,Claims Adjusting,naics_2022
+524292,Finance and Insurance,Pharmacy Benefit Management and Other Third Party Administration of Insurance and Pension Funds,naics_2022
+524298,Finance and Insurance,All Other Insurance Related Activities,naics_2022
+525,Finance and Insurance,"Funds, Trusts, and Other Financial Vehicles",naics_2022
+5251,Finance and Insurance,Insurance and Employee Benefit Funds,naics_2022
+52511,Finance and Insurance,Pension Funds,naics_2022
+525110,Finance and Insurance,Pension Funds,naics_2022
+52512,Finance and Insurance,Health and Welfare Funds,naics_2022
+525120,Finance and Insurance,Health and Welfare Funds,naics_2022
+52519,Finance and Insurance,Other Insurance Funds,naics_2022
+525190,Finance and Insurance,Other Insurance Funds,naics_2022
+5259,Finance and Insurance,Other Investment Pools and Funds,naics_2022
+52591,Finance and Insurance,Open-End Investment Funds,naics_2022
+525910,Finance and Insurance,Open-End Investment Funds,naics_2022
+52592,Finance and Insurance,"Trusts, Estates, and Agency Accounts",naics_2022
+525920,Finance and Insurance,"Trusts, Estates, and Agency Accounts",naics_2022
+52599,Finance and Insurance,Other Financial Vehicles,naics_2022
+525990,Finance and Insurance,Other Financial Vehicles,naics_2022
+53,Real Estate and Rental and Leasing,Real Estate and Rental and Leasing,naics_2022
+531,Real Estate and Rental and Leasing,Real Estate,naics_2022
+5311,Real Estate and Rental and Leasing,Lessors of Real Estate,naics_2022
+53111,Real Estate and Rental and Leasing,Lessors of Residential Buildings and Dwellings,naics_2022
+531110,Real Estate and Rental and Leasing,Lessors of Residential Buildings and Dwellings,naics_2022
+53112,Real Estate and Rental and Leasing,Lessors of Nonresidential Buildings (except Miniwarehouses),naics_2022
+531120,Real Estate and Rental and Leasing,Lessors of Nonresidential Buildings (except Miniwarehouses),naics_2022
+53113,Real Estate and Rental and Leasing,Lessors of Miniwarehouses and Self-Storage Units,naics_2022
+531130,Real Estate and Rental and Leasing,Lessors of Miniwarehouses and Self-Storage Units,naics_2022
+53119,Real Estate and Rental and Leasing,Lessors of Other Real Estate Property,naics_2022
+531190,Real Estate and Rental and Leasing,Lessors of Other Real Estate Property,naics_2022
+5312,Real Estate and Rental and Leasing,Offices of Real Estate Agents and Brokers,naics_2022
+53121,Real Estate and Rental and Leasing,Offices of Real Estate Agents and Brokers,naics_2022
+531210,Real Estate and Rental and Leasing,Offices of Real Estate Agents and Brokers,naics_2022
+5313,Real Estate and Rental and Leasing,Activities Related to Real Estate,naics_2022
+53131,Real Estate and Rental and Leasing,Real Estate Property Managers,naics_2022
+531311,Real Estate and Rental and Leasing,Residential Property Managers,naics_2022
+531312,Real Estate and Rental and Leasing,Nonresidential Property Managers,naics_2022
+53132,Real Estate and Rental and Leasing,Offices of Real Estate Appraisers,naics_2022
+531320,Real Estate and Rental and Leasing,Offices of Real Estate Appraisers,naics_2022
+53139,Real Estate and Rental and Leasing,Other Activities Related to Real Estate,naics_2022
+531390,Real Estate and Rental and Leasing,Other Activities Related to Real Estate,naics_2022
+532,Real Estate and Rental and Leasing,Rental and Leasing Services,naics_2022
+5321,Real Estate and Rental and Leasing,Automotive Equipment Rental and Leasing,naics_2022
+53211,Real Estate and Rental and Leasing,Passenger Car Rental and Leasing,naics_2022
+532111,Real Estate and Rental and Leasing,Passenger Car Rental,naics_2022
+532112,Real Estate and Rental and Leasing,Passenger Car Leasing,naics_2022
+53212,Real Estate and Rental and Leasing,"Truck, Utility Trailer, and RV (Recreational Vehicle) Rental and Leasing",naics_2022
+532120,Real Estate and Rental and Leasing,"Truck, Utility Trailer, and RV (Recreational Vehicle) Rental and Leasing",naics_2022
+5322,Real Estate and Rental and Leasing,Consumer Goods Rental,naics_2022
+53221,Real Estate and Rental and Leasing,Consumer Electronics and Appliances Rental,naics_2022
+532210,Real Estate and Rental and Leasing,Consumer Electronics and Appliances Rental,naics_2022
+53228,Real Estate and Rental and Leasing,Other Consumer Goods Rental,naics_2022
+532281,Real Estate and Rental and Leasing,Formal Wear and Costume Rental,naics_2022
+532282,Real Estate and Rental and Leasing,Video Tape and Disc Rental,naics_2022
+532283,Real Estate and Rental and Leasing,Home Health Equipment Rental,naics_2022
+532284,Real Estate and Rental and Leasing,Recreational Goods Rental,naics_2022
+532289,Real Estate and Rental and Leasing,All Other Consumer Goods Rental,naics_2022
+5323,Real Estate and Rental and Leasing,General Rental Centers,naics_2022
+53231,Real Estate and Rental and Leasing,General Rental Centers,naics_2022
+532310,Real Estate and Rental and Leasing,General Rental Centers,naics_2022
+5324,Real Estate and Rental and Leasing,Commercial and Industrial Machinery and Equipment Rental and Leasing,naics_2022
+53241,Real Estate and Rental and Leasing,"Construction, Transportation, Mining, and Forestry Machinery and Equipment Rental and Leasing",naics_2022
+532411,Real Estate and Rental and Leasing,"Commercial Air, Rail, and Water Transportation Equipment Rental and Leasing",naics_2022
+532412,Real Estate and Rental and Leasing,"Construction, Mining, and Forestry Machinery and Equipment Rental and Leasing",naics_2022
+53242,Real Estate and Rental and Leasing,Office Machinery and Equipment Rental and Leasing,naics_2022
+532420,Real Estate and Rental and Leasing,Office Machinery and Equipment Rental and Leasing,naics_2022
+53249,Real Estate and Rental and Leasing,Other Commercial and Industrial Machinery and Equipment Rental and Leasing,naics_2022
+532490,Real Estate and Rental and Leasing,Other Commercial and Industrial Machinery and Equipment Rental and Leasing,naics_2022
+533,Real Estate and Rental and Leasing,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),naics_2022
+5331,Real Estate and Rental and Leasing,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),naics_2022
+53311,Real Estate and Rental and Leasing,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),naics_2022
+533110,Real Estate and Rental and Leasing,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),naics_2022
+54,"Professional, Scientific, and Technical Services","Professional, Scientific, and Technical Services",naics_2022
+541,"Professional, Scientific, and Technical Services","Professional, Scientific, and Technical Services",naics_2022
+5411,"Professional, Scientific, and Technical Services",Legal Services,naics_2022
+54111,"Professional, Scientific, and Technical Services",Offices of Lawyers,naics_2022
+541110,"Professional, Scientific, and Technical Services",Offices of Lawyers,naics_2022
+54112,"Professional, Scientific, and Technical Services",Offices of Notaries,naics_2022
+541120,"Professional, Scientific, and Technical Services",Offices of Notaries,naics_2022
+54119,"Professional, Scientific, and Technical Services",Other Legal Services,naics_2022
+541191,"Professional, Scientific, and Technical Services",Title Abstract and Settlement Offices,naics_2022
+541199,"Professional, Scientific, and Technical Services",All Other Legal Services,naics_2022
+5412,"Professional, Scientific, and Technical Services","Accounting, Tax Preparation, Bookkeeping, and Payroll Services",naics_2022
+54121,"Professional, Scientific, and Technical Services","Accounting, Tax Preparation, Bookkeeping, and Payroll Services",naics_2022
+541211,"Professional, Scientific, and Technical Services",Offices of Certified Public Accountants,naics_2022
+541213,"Professional, Scientific, and Technical Services",Tax Preparation Services,naics_2022
+541214,"Professional, Scientific, and Technical Services",Payroll Services,naics_2022
+541219,"Professional, Scientific, and Technical Services",Other Accounting Services,naics_2022
+5413,"Professional, Scientific, and Technical Services","Architectural, Engineering, and Related Services",naics_2022
+54131,"Professional, Scientific, and Technical Services",Architectural Services,naics_2022
+541310,"Professional, Scientific, and Technical Services",Architectural Services,naics_2022
+54132,"Professional, Scientific, and Technical Services",Landscape Architectural Services,naics_2022
+541320,"Professional, Scientific, and Technical Services",Landscape Architectural Services,naics_2022
+54133,"Professional, Scientific, and Technical Services",Engineering Services,naics_2022
+541330,"Professional, Scientific, and Technical Services",Engineering Services,naics_2022
+54134,"Professional, Scientific, and Technical Services",Drafting Services,naics_2022
+541340,"Professional, Scientific, and Technical Services",Drafting Services,naics_2022
+54135,"Professional, Scientific, and Technical Services",Building Inspection Services,naics_2022
+541350,"Professional, Scientific, and Technical Services",Building Inspection Services,naics_2022
+54136,"Professional, Scientific, and Technical Services",Geophysical Surveying and Mapping Services,naics_2022
+541360,"Professional, Scientific, and Technical Services",Geophysical Surveying and Mapping Services,naics_2022
+54137,"Professional, Scientific, and Technical Services",Surveying and Mapping (except Geophysical) Services,naics_2022
+541370,"Professional, Scientific, and Technical Services",Surveying and Mapping (except Geophysical) Services,naics_2022
+54138,"Professional, Scientific, and Technical Services",Testing Laboratories and Services,naics_2022
+541380,"Professional, Scientific, and Technical Services",Testing Laboratories and Services,naics_2022
+5414,"Professional, Scientific, and Technical Services",Specialized Design Services,naics_2022
+54141,"Professional, Scientific, and Technical Services",Interior Design Services,naics_2022
+541410,"Professional, Scientific, and Technical Services",Interior Design Services,naics_2022
+54142,"Professional, Scientific, and Technical Services",Industrial Design Services,naics_2022
+541420,"Professional, Scientific, and Technical Services",Industrial Design Services,naics_2022
+54143,"Professional, Scientific, and Technical Services",Graphic Design Services,naics_2022
+541430,"Professional, Scientific, and Technical Services",Graphic Design Services,naics_2022
+54149,"Professional, Scientific, and Technical Services",Other Specialized Design Services,naics_2022
+541490,"Professional, Scientific, and Technical Services",Other Specialized Design Services,naics_2022
+5415,"Professional, Scientific, and Technical Services",Computer Systems Design and Related Services,naics_2022
+54151,"Professional, Scientific, and Technical Services",Computer Systems Design and Related Services,naics_2022
+541511,"Professional, Scientific, and Technical Services",Custom Computer Programming Services,naics_2022
+541512,"Professional, Scientific, and Technical Services",Computer Systems Design Services,naics_2022
+541513,"Professional, Scientific, and Technical Services",Computer Facilities Management Services,naics_2022
+541519,"Professional, Scientific, and Technical Services",Other Computer Related Services,naics_2022
+5416,"Professional, Scientific, and Technical Services","Management, Scientific, and Technical Consulting Services",naics_2022
+54161,"Professional, Scientific, and Technical Services",Management Consulting Services,naics_2022
+541611,"Professional, Scientific, and Technical Services",Administrative Management and General Management Consulting Services,naics_2022
+541612,"Professional, Scientific, and Technical Services",Human Resources Consulting Services,naics_2022
+541613,"Professional, Scientific, and Technical Services",Marketing Consulting Services,naics_2022
+541614,"Professional, Scientific, and Technical Services","Process, Physical Distribution, and Logistics Consulting Services",naics_2022
+541618,"Professional, Scientific, and Technical Services",Other Management Consulting Services,naics_2022
+54162,"Professional, Scientific, and Technical Services",Environmental Consulting Services,naics_2022
+541620,"Professional, Scientific, and Technical Services",Environmental Consulting Services,naics_2022
+54169,"Professional, Scientific, and Technical Services",Other Scientific and Technical Consulting Services,naics_2022
+541690,"Professional, Scientific, and Technical Services",Other Scientific and Technical Consulting Services,naics_2022
+5417,"Professional, Scientific, and Technical Services",Scientific Research and Development Services,naics_2022
+54171,"Professional, Scientific, and Technical Services","Research and Development in the Physical, Engineering, and Life Sciences",naics_2022
+541713,"Professional, Scientific, and Technical Services",Research and Development in Nanotechnology,naics_2022
+541714,"Professional, Scientific, and Technical Services",Research and Development in Biotechnology (except Nanobiotechnology),naics_2022
+541715,"Professional, Scientific, and Technical Services","Research and Development in the Physical, Engineering, and Life Sciences (except Nanotechnology and Biotechnology)",naics_2022
+54172,"Professional, Scientific, and Technical Services",Research and Development in the Social Sciences and Humanities,naics_2022
+541720,"Professional, Scientific, and Technical Services",Research and Development in the Social Sciences and Humanities,naics_2022
+5418,"Professional, Scientific, and Technical Services","Advertising, Public Relations, and Related Services",naics_2022
+54181,"Professional, Scientific, and Technical Services",Advertising Agencies,naics_2022
+541810,"Professional, Scientific, and Technical Services",Advertising Agencies,naics_2022
+54182,"Professional, Scientific, and Technical Services",Public Relations Agencies,naics_2022
+541820,"Professional, Scientific, and Technical Services",Public Relations Agencies,naics_2022
+54183,"Professional, Scientific, and Technical Services",Media Buying Agencies,naics_2022
+541830,"Professional, Scientific, and Technical Services",Media Buying Agencies,naics_2022
+54184,"Professional, Scientific, and Technical Services",Media Representatives,naics_2022
+541840,"Professional, Scientific, and Technical Services",Media Representatives,naics_2022
+54185,"Professional, Scientific, and Technical Services",Indoor and Outdoor Display Advertising,naics_2022
+541850,"Professional, Scientific, and Technical Services",Indoor and Outdoor Display Advertising,naics_2022
+54186,"Professional, Scientific, and Technical Services",Direct Mail Advertising,naics_2022
+541860,"Professional, Scientific, and Technical Services",Direct Mail Advertising,naics_2022
+54187,"Professional, Scientific, and Technical Services",Advertising Material Distribution Services,naics_2022
+541870,"Professional, Scientific, and Technical Services",Advertising Material Distribution Services,naics_2022
+54189,"Professional, Scientific, and Technical Services",Other Services Related to Advertising,naics_2022
+541890,"Professional, Scientific, and Technical Services",Other Services Related to Advertising,naics_2022
+5419,"Professional, Scientific, and Technical Services","Other Professional, Scientific, and Technical Services",naics_2022
+54191,"Professional, Scientific, and Technical Services",Marketing Research and Public Opinion Polling,naics_2022
+541910,"Professional, Scientific, and Technical Services",Marketing Research and Public Opinion Polling,naics_2022
+54192,"Professional, Scientific, and Technical Services",Photographic Services,naics_2022
+541921,"Professional, Scientific, and Technical Services","Photography Studios, Portrait",naics_2022
+541922,"Professional, Scientific, and Technical Services",Commercial Photography,naics_2022
+54193,"Professional, Scientific, and Technical Services",Translation and Interpretation Services,naics_2022
+541930,"Professional, Scientific, and Technical Services",Translation and Interpretation Services,naics_2022
+54194,"Professional, Scientific, and Technical Services",Veterinary Services,naics_2022
+541940,"Professional, Scientific, and Technical Services",Veterinary Services,naics_2022
+54199,"Professional, Scientific, and Technical Services","All Other Professional, Scientific, and Technical Services",naics_2022
+541990,"Professional, Scientific, and Technical Services","All Other Professional, Scientific, and Technical Services",naics_2022
+55,Management of Companies and Enterprises,Management of Companies and Enterprises,naics_2022
+551,Management of Companies and Enterprises,Management of Companies and Enterprises,naics_2022
+5511,Management of Companies and Enterprises,Management of Companies and Enterprises,naics_2022
+55111,Management of Companies and Enterprises,Management of Companies and Enterprises,naics_2022
+551111,Management of Companies and Enterprises,Offices of Bank Holding Companies,naics_2022
+551112,Management of Companies and Enterprises,Offices of Other Holding Companies,naics_2022
+551114,Management of Companies and Enterprises,"Corporate, Subsidiary, and Regional Managing Offices",naics_2022
+56,Administrative and Support and Waste Management and Remediation Services,Administrative and Support and Waste Management and Remediation Services,naics_2022
+561,Administrative and Support and Waste Management and Remediation Services,Administrative and Support Services,naics_2022
+5611,Administrative and Support and Waste Management and Remediation Services,Office Administrative Services,naics_2022
+56111,Administrative and Support and Waste Management and Remediation Services,Office Administrative Services,naics_2022
+561110,Administrative and Support and Waste Management and Remediation Services,Office Administrative Services,naics_2022
+5612,Administrative and Support and Waste Management and Remediation Services,Facilities Support Services,naics_2022
+56121,Administrative and Support and Waste Management and Remediation Services,Facilities Support Services,naics_2022
+561210,Administrative and Support and Waste Management and Remediation Services,Facilities Support Services,naics_2022
+5613,Administrative and Support and Waste Management and Remediation Services,Employment Services,naics_2022
+56131,Administrative and Support and Waste Management and Remediation Services,Employment Placement Agencies and Executive Search Services,naics_2022
+561311,Administrative and Support and Waste Management and Remediation Services,Employment Placement Agencies,naics_2022
+561312,Administrative and Support and Waste Management and Remediation Services,Executive Search Services,naics_2022
+56132,Administrative and Support and Waste Management and Remediation Services,Temporary Help Services,naics_2022
+561320,Administrative and Support and Waste Management and Remediation Services,Temporary Help Services,naics_2022
+56133,Administrative and Support and Waste Management and Remediation Services,Professional Employer Organizations,naics_2022
+561330,Administrative and Support and Waste Management and Remediation Services,Professional Employer Organizations,naics_2022
+5614,Administrative and Support and Waste Management and Remediation Services,Business Support Services,naics_2022
+56141,Administrative and Support and Waste Management and Remediation Services,Document Preparation Services,naics_2022
+561410,Administrative and Support and Waste Management and Remediation Services,Document Preparation Services,naics_2022
+56142,Administrative and Support and Waste Management and Remediation Services,Telephone Call Centers,naics_2022
+561421,Administrative and Support and Waste Management and Remediation Services,Telephone Answering Services,naics_2022
+561422,Administrative and Support and Waste Management and Remediation Services,Telemarketing Bureaus and Other Contact Centers,naics_2022
+56143,Administrative and Support and Waste Management and Remediation Services,Business Service Centers,naics_2022
+561431,Administrative and Support and Waste Management and Remediation Services,Private Mail Centers,naics_2022
+561439,Administrative and Support and Waste Management and Remediation Services,Other Business Service Centers (including Copy Shops),naics_2022
+56144,Administrative and Support and Waste Management and Remediation Services,Collection Agencies,naics_2022
+561440,Administrative and Support and Waste Management and Remediation Services,Collection Agencies,naics_2022
+56145,Administrative and Support and Waste Management and Remediation Services,Credit Bureaus,naics_2022
+561450,Administrative and Support and Waste Management and Remediation Services,Credit Bureaus,naics_2022
+56149,Administrative and Support and Waste Management and Remediation Services,Other Business Support Services,naics_2022
+561491,Administrative and Support and Waste Management and Remediation Services,Repossession Services,naics_2022
+561492,Administrative and Support and Waste Management and Remediation Services,Court Reporting and Stenotype Services,naics_2022
+561499,Administrative and Support and Waste Management and Remediation Services,All Other Business Support Services,naics_2022
+5615,Administrative and Support and Waste Management and Remediation Services,Travel Arrangement and Reservation Services,naics_2022
+56151,Administrative and Support and Waste Management and Remediation Services,Travel Agencies,naics_2022
+561510,Administrative and Support and Waste Management and Remediation Services,Travel Agencies,naics_2022
+56152,Administrative and Support and Waste Management and Remediation Services,Tour Operators,naics_2022
+561520,Administrative and Support and Waste Management and Remediation Services,Tour Operators,naics_2022
+56159,Administrative and Support and Waste Management and Remediation Services,Other Travel Arrangement and Reservation Services,naics_2022
+561591,Administrative and Support and Waste Management and Remediation Services,Convention and Visitors Bureaus,naics_2022
+561599,Administrative and Support and Waste Management and Remediation Services,All Other Travel Arrangement and Reservation Services,naics_2022
+5616,Administrative and Support and Waste Management and Remediation Services,Investigation and Security Services,naics_2022
+56161,Administrative and Support and Waste Management and Remediation Services,"Investigation, Guard, and Armored Car Services",naics_2022
+561611,Administrative and Support and Waste Management and Remediation Services,Investigation and Personal Background Check Services,naics_2022
+561612,Administrative and Support and Waste Management and Remediation Services,Security Guards and Patrol Services,naics_2022
+561613,Administrative and Support and Waste Management and Remediation Services,Armored Car Services,naics_2022
+56162,Administrative and Support and Waste Management and Remediation Services,Security Systems Services,naics_2022
+561621,Administrative and Support and Waste Management and Remediation Services,Security Systems Services (except Locksmiths),naics_2022
+561622,Administrative and Support and Waste Management and Remediation Services,Locksmiths,naics_2022
+5617,Administrative and Support and Waste Management and Remediation Services,Services to Buildings and Dwellings,naics_2022
+56171,Administrative and Support and Waste Management and Remediation Services,Exterminating and Pest Control Services,naics_2022
+561710,Administrative and Support and Waste Management and Remediation Services,Exterminating and Pest Control Services,naics_2022
+56172,Administrative and Support and Waste Management and Remediation Services,Janitorial Services,naics_2022
+561720,Administrative and Support and Waste Management and Remediation Services,Janitorial Services,naics_2022
+56173,Administrative and Support and Waste Management and Remediation Services,Landscaping Services,naics_2022
+561730,Administrative and Support and Waste Management and Remediation Services,Landscaping Services,naics_2022
+56174,Administrative and Support and Waste Management and Remediation Services,Carpet and Upholstery Cleaning Services,naics_2022
+561740,Administrative and Support and Waste Management and Remediation Services,Carpet and Upholstery Cleaning Services,naics_2022
+56179,Administrative and Support and Waste Management and Remediation Services,Other Services to Buildings and Dwellings,naics_2022
+561790,Administrative and Support and Waste Management and Remediation Services,Other Services to Buildings and Dwellings,naics_2022
+5619,Administrative and Support and Waste Management and Remediation Services,Other Support Services,naics_2022
+56191,Administrative and Support and Waste Management and Remediation Services,Packaging and Labeling Services,naics_2022
+561910,Administrative and Support and Waste Management and Remediation Services,Packaging and Labeling Services,naics_2022
+56192,Administrative and Support and Waste Management and Remediation Services,Convention and Trade Show Organizers,naics_2022
+561920,Administrative and Support and Waste Management and Remediation Services,Convention and Trade Show Organizers,naics_2022
+56199,Administrative and Support and Waste Management and Remediation Services,All Other Support Services,naics_2022
+561990,Administrative and Support and Waste Management and Remediation Services,All Other Support Services,naics_2022
+562,Administrative and Support and Waste Management and Remediation Services,Waste Management and Remediation Services,naics_2022
+5621,Administrative and Support and Waste Management and Remediation Services,Waste Collection,naics_2022
+56211,Administrative and Support and Waste Management and Remediation Services,Waste Collection,naics_2022
+562111,Administrative and Support and Waste Management and Remediation Services,Solid Waste Collection,naics_2022
+562112,Administrative and Support and Waste Management and Remediation Services,Hazardous Waste Collection,naics_2022
+562119,Administrative and Support and Waste Management and Remediation Services,Other Waste Collection,naics_2022
+5622,Administrative and Support and Waste Management and Remediation Services,Waste Treatment and Disposal,naics_2022
+56221,Administrative and Support and Waste Management and Remediation Services,Waste Treatment and Disposal,naics_2022
+562211,Administrative and Support and Waste Management and Remediation Services,Hazardous Waste Treatment and Disposal,naics_2022
+562212,Administrative and Support and Waste Management and Remediation Services,Solid Waste Landfill,naics_2022
+562213,Administrative and Support and Waste Management and Remediation Services,Solid Waste Combustors and Incinerators,naics_2022
+562219,Administrative and Support and Waste Management and Remediation Services,Other Nonhazardous Waste Treatment and Disposal,naics_2022
+5629,Administrative and Support and Waste Management and Remediation Services,Remediation and Other Waste Management Services,naics_2022
+56291,Administrative and Support and Waste Management and Remediation Services,Remediation Services,naics_2022
+562910,Administrative and Support and Waste Management and Remediation Services,Remediation Services,naics_2022
+56292,Administrative and Support and Waste Management and Remediation Services,Materials Recovery Facilities,naics_2022
+562920,Administrative and Support and Waste Management and Remediation Services,Materials Recovery Facilities,naics_2022
+56299,Administrative and Support and Waste Management and Remediation Services,All Other Waste Management Services,naics_2022
+562991,Administrative and Support and Waste Management and Remediation Services,Septic Tank and Related Services,naics_2022
+562998,Administrative and Support and Waste Management and Remediation Services,All Other Miscellaneous Waste Management Services,naics_2022
+61,Educational Services,Educational Services,naics_2022
+611,Educational Services,Educational Services,naics_2022
+6111,Educational Services,Elementary and Secondary Schools,naics_2022
+61111,Educational Services,Elementary and Secondary Schools,naics_2022
+611110,Educational Services,Elementary and Secondary Schools,naics_2022
+6112,Educational Services,Junior Colleges,naics_2022
+61121,Educational Services,Junior Colleges,naics_2022
+611210,Educational Services,Junior Colleges,naics_2022
+6113,Educational Services,"Colleges, Universities, and Professional Schools",naics_2022
+61131,Educational Services,"Colleges, Universities, and Professional Schools",naics_2022
+611310,Educational Services,"Colleges, Universities, and Professional Schools",naics_2022
+6114,Educational Services,Business Schools and Computer and Management Training,naics_2022
+61141,Educational Services,Business and Secretarial Schools,naics_2022
+611410,Educational Services,Business and Secretarial Schools,naics_2022
+61142,Educational Services,Computer Training,naics_2022
+611420,Educational Services,Computer Training,naics_2022
+61143,Educational Services,Professional and Management Development Training,naics_2022
+611430,Educational Services,Professional and Management Development Training,naics_2022
+6115,Educational Services,Technical and Trade Schools,naics_2022
+61151,Educational Services,Technical and Trade Schools,naics_2022
+611511,Educational Services,Cosmetology and Barber Schools,naics_2022
+611512,Educational Services,Flight Training,naics_2022
+611513,Educational Services,Apprenticeship Training,naics_2022
+611519,Educational Services,Other Technical and Trade Schools,naics_2022
+6116,Educational Services,Other Schools and Instruction,naics_2022
+61161,Educational Services,Fine Arts Schools,naics_2022
+611610,Educational Services,Fine Arts Schools,naics_2022
+61162,Educational Services,Sports and Recreation Instruction,naics_2022
+611620,Educational Services,Sports and Recreation Instruction,naics_2022
+61163,Educational Services,Language Schools,naics_2022
+611630,Educational Services,Language Schools,naics_2022
+61169,Educational Services,All Other Schools and Instruction,naics_2022
+611691,Educational Services,Exam Preparation and Tutoring,naics_2022
+611692,Educational Services,Automobile Driving Schools,naics_2022
+611699,Educational Services,All Other Miscellaneous Schools and Instruction,naics_2022
+6117,Educational Services,Educational Support Services,naics_2022
+61171,Educational Services,Educational Support Services,naics_2022
+611710,Educational Services,Educational Support Services,naics_2022
+62,Health Care and Social Assistance,Health Care and Social Assistance,naics_2022
+621,Health Care and Social Assistance,Ambulatory Health Care Services,naics_2022
+6211,Health Care and Social Assistance,Offices of Physicians,naics_2022
+62111,Health Care and Social Assistance,Offices of Physicians,naics_2022
+621111,Health Care and Social Assistance,Offices of Physicians (except Mental Health Specialists),naics_2022
+621112,Health Care and Social Assistance,"Offices of Physicians, Mental Health Specialists",naics_2022
+6212,Health Care and Social Assistance,Offices of Dentists,naics_2022
+62121,Health Care and Social Assistance,Offices of Dentists,naics_2022
+621210,Health Care and Social Assistance,Offices of Dentists,naics_2022
+6213,Health Care and Social Assistance,Offices of Other Health Practitioners,naics_2022
+62131,Health Care and Social Assistance,Offices of Chiropractors,naics_2022
+621310,Health Care and Social Assistance,Offices of Chiropractors,naics_2022
+62132,Health Care and Social Assistance,Offices of Optometrists,naics_2022
+621320,Health Care and Social Assistance,Offices of Optometrists,naics_2022
+62133,Health Care and Social Assistance,Offices of Mental Health Practitioners (except Physicians),naics_2022
+621330,Health Care and Social Assistance,Offices of Mental Health Practitioners (except Physicians),naics_2022
+62134,Health Care and Social Assistance,"Offices of Physical, Occupational and Speech Therapists, and Audiologists",naics_2022
+621340,Health Care and Social Assistance,"Offices of Physical, Occupational and Speech Therapists, and Audiologists",naics_2022
+62139,Health Care and Social Assistance,Offices of All Other Health Practitioners,naics_2022
+621391,Health Care and Social Assistance,Offices of Podiatrists,naics_2022
+621399,Health Care and Social Assistance,Offices of All Other Miscellaneous Health Practitioners,naics_2022
+6214,Health Care and Social Assistance,Outpatient Care Centers,naics_2022
+62141,Health Care and Social Assistance,Family Planning Centers,naics_2022
+621410,Health Care and Social Assistance,Family Planning Centers,naics_2022
+62142,Health Care and Social Assistance,Outpatient Mental Health and Substance Abuse Centers,naics_2022
+621420,Health Care and Social Assistance,Outpatient Mental Health and Substance Abuse Centers,naics_2022
+62149,Health Care and Social Assistance,Other Outpatient Care Centers,naics_2022
+621491,Health Care and Social Assistance,HMO Medical Centers,naics_2022
+621492,Health Care and Social Assistance,Kidney Dialysis Centers,naics_2022
+621493,Health Care and Social Assistance,Freestanding Ambulatory Surgical and Emergency Centers,naics_2022
+621498,Health Care and Social Assistance,All Other Outpatient Care Centers,naics_2022
+6215,Health Care and Social Assistance,Medical and Diagnostic Laboratories,naics_2022
+62151,Health Care and Social Assistance,Medical and Diagnostic Laboratories,naics_2022
+621511,Health Care and Social Assistance,Medical Laboratories,naics_2022
+621512,Health Care and Social Assistance,Diagnostic Imaging Centers,naics_2022
+6216,Health Care and Social Assistance,Home Health Care Services,naics_2022
+62161,Health Care and Social Assistance,Home Health Care Services,naics_2022
+621610,Health Care and Social Assistance,Home Health Care Services,naics_2022
+6219,Health Care and Social Assistance,Other Ambulatory Health Care Services,naics_2022
+62191,Health Care and Social Assistance,Ambulance Services,naics_2022
+621910,Health Care and Social Assistance,Ambulance Services,naics_2022
+62199,Health Care and Social Assistance,All Other Ambulatory Health Care Services,naics_2022
+621991,Health Care and Social Assistance,Blood and Organ Banks,naics_2022
+621999,Health Care and Social Assistance,All Other Miscellaneous Ambulatory Health Care Services,naics_2022
+622,Health Care and Social Assistance,Hospitals,naics_2022
+6221,Health Care and Social Assistance,General Medical and Surgical Hospitals,naics_2022
+62211,Health Care and Social Assistance,General Medical and Surgical Hospitals,naics_2022
+622110,Health Care and Social Assistance,General Medical and Surgical Hospitals,naics_2022
+6222,Health Care and Social Assistance,Psychiatric and Substance Abuse Hospitals,naics_2022
+62221,Health Care and Social Assistance,Psychiatric and Substance Abuse Hospitals,naics_2022
+622210,Health Care and Social Assistance,Psychiatric and Substance Abuse Hospitals,naics_2022
+6223,Health Care and Social Assistance,Specialty (except Psychiatric and Substance Abuse) Hospitals,naics_2022
+62231,Health Care and Social Assistance,Specialty (except Psychiatric and Substance Abuse) Hospitals,naics_2022
+622310,Health Care and Social Assistance,Specialty (except Psychiatric and Substance Abuse) Hospitals,naics_2022
+623,Health Care and Social Assistance,Nursing and Residential Care Facilities,naics_2022
+6231,Health Care and Social Assistance,Nursing Care Facilities (Skilled Nursing Facilities),naics_2022
+62311,Health Care and Social Assistance,Nursing Care Facilities (Skilled Nursing Facilities),naics_2022
+623110,Health Care and Social Assistance,Nursing Care Facilities (Skilled Nursing Facilities),naics_2022
+6232,Health Care and Social Assistance,"Residential Intellectual and Developmental Disability, Mental Health, and Substance Abuse Facilities",naics_2022
+62321,Health Care and Social Assistance,Residential Intellectual and Developmental Disability Facilities,naics_2022
+623210,Health Care and Social Assistance,Residential Intellectual and Developmental Disability Facilities,naics_2022
+62322,Health Care and Social Assistance,Residential Mental Health and Substance Abuse Facilities,naics_2022
+623220,Health Care and Social Assistance,Residential Mental Health and Substance Abuse Facilities,naics_2022
+6233,Health Care and Social Assistance,Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly,naics_2022
+62331,Health Care and Social Assistance,Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly,naics_2022
+623311,Health Care and Social Assistance,Continuing Care Retirement Communities,naics_2022
+623312,Health Care and Social Assistance,Assisted Living Facilities for the Elderly,naics_2022
+6239,Health Care and Social Assistance,Other Residential Care Facilities,naics_2022
+62399,Health Care and Social Assistance,Other Residential Care Facilities,naics_2022
+623990,Health Care and Social Assistance,Other Residential Care Facilities,naics_2022
+624,Health Care and Social Assistance,Social Assistance,naics_2022
+6241,Health Care and Social Assistance,Individual and Family Services,naics_2022
+62411,Health Care and Social Assistance,Child and Youth Services,naics_2022
+624110,Health Care and Social Assistance,Child and Youth Services,naics_2022
+62412,Health Care and Social Assistance,Services for the Elderly and Persons with Disabilities,naics_2022
+624120,Health Care and Social Assistance,Services for the Elderly and Persons with Disabilities,naics_2022
+62419,Health Care and Social Assistance,Other Individual and Family Services,naics_2022
+624190,Health Care and Social Assistance,Other Individual and Family Services,naics_2022
+6242,Health Care and Social Assistance,"Community Food and Housing, and Emergency and Other Relief Services",naics_2022
+62421,Health Care and Social Assistance,Community Food Services,naics_2022
+624210,Health Care and Social Assistance,Community Food Services,naics_2022
+62422,Health Care and Social Assistance,Community Housing Services,naics_2022
+624221,Health Care and Social Assistance,Temporary Shelters,naics_2022
+624229,Health Care and Social Assistance,Other Community Housing Services,naics_2022
+62423,Health Care and Social Assistance,Emergency and Other Relief Services,naics_2022
+624230,Health Care and Social Assistance,Emergency and Other Relief Services,naics_2022
+6243,Health Care and Social Assistance,Vocational Rehabilitation Services,naics_2022
+62431,Health Care and Social Assistance,Vocational Rehabilitation Services,naics_2022
+624310,Health Care and Social Assistance,Vocational Rehabilitation Services,naics_2022
+6244,Health Care and Social Assistance,Child Care Services,naics_2022
+62441,Health Care and Social Assistance,Child Care Services,naics_2022
+624410,Health Care and Social Assistance,Child Care Services,naics_2022
+71,"Arts, Entertainment, and Recreation","Arts, Entertainment, and Recreation",naics_2022
+711,"Arts, Entertainment, and Recreation","Performing Arts, Spectator Sports, and Related Industries",naics_2022
+7111,"Arts, Entertainment, and Recreation",Performing Arts Companies,naics_2022
+71111,"Arts, Entertainment, and Recreation",Theater Companies and Dinner Theaters,naics_2022
+711110,"Arts, Entertainment, and Recreation",Theater Companies and Dinner Theaters,naics_2022
+71112,"Arts, Entertainment, and Recreation",Dance Companies,naics_2022
+711120,"Arts, Entertainment, and Recreation",Dance Companies,naics_2022
+71113,"Arts, Entertainment, and Recreation",Musical Groups and Artists,naics_2022
+711130,"Arts, Entertainment, and Recreation",Musical Groups and Artists,naics_2022
+71119,"Arts, Entertainment, and Recreation",Other Performing Arts Companies,naics_2022
+711190,"Arts, Entertainment, and Recreation",Other Performing Arts Companies,naics_2022
+7112,"Arts, Entertainment, and Recreation",Spectator Sports,naics_2022
+71121,"Arts, Entertainment, and Recreation",Spectator Sports,naics_2022
+711211,"Arts, Entertainment, and Recreation",Sports Teams and Clubs,naics_2022
+711212,"Arts, Entertainment, and Recreation",Racetracks,naics_2022
+711219,"Arts, Entertainment, and Recreation",Other Spectator Sports,naics_2022
+7113,"Arts, Entertainment, and Recreation","Promoters of Performing Arts, Sports, and Similar Events",naics_2022
+71131,"Arts, Entertainment, and Recreation","Promoters of Performing Arts, Sports, and Similar Events with Facilities",naics_2022
+711310,"Arts, Entertainment, and Recreation","Promoters of Performing Arts, Sports, and Similar Events with Facilities",naics_2022
+71132,"Arts, Entertainment, and Recreation","Promoters of Performing Arts, Sports, and Similar Events without Facilities",naics_2022
+711320,"Arts, Entertainment, and Recreation","Promoters of Performing Arts, Sports, and Similar Events without Facilities",naics_2022
+7114,"Arts, Entertainment, and Recreation","Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",naics_2022
+71141,"Arts, Entertainment, and Recreation","Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",naics_2022
+711410,"Arts, Entertainment, and Recreation","Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",naics_2022
+7115,"Arts, Entertainment, and Recreation","Independent Artists, Writers, and Performers",naics_2022
+71151,"Arts, Entertainment, and Recreation","Independent Artists, Writers, and Performers",naics_2022
+711510,"Arts, Entertainment, and Recreation","Independent Artists, Writers, and Performers",naics_2022
+712,"Arts, Entertainment, and Recreation","Museums, Historical Sites, and Similar Institutions",naics_2022
+7121,"Arts, Entertainment, and Recreation","Museums, Historical Sites, and Similar Institutions",naics_2022
+71211,"Arts, Entertainment, and Recreation",Museums,naics_2022
+712110,"Arts, Entertainment, and Recreation",Museums,naics_2022
+71212,"Arts, Entertainment, and Recreation",Historical Sites,naics_2022
+712120,"Arts, Entertainment, and Recreation",Historical Sites,naics_2022
+71213,"Arts, Entertainment, and Recreation",Zoos and Botanical Gardens,naics_2022
+712130,"Arts, Entertainment, and Recreation",Zoos and Botanical Gardens,naics_2022
+71219,"Arts, Entertainment, and Recreation",Nature Parks and Other Similar Institutions,naics_2022
+712190,"Arts, Entertainment, and Recreation",Nature Parks and Other Similar Institutions,naics_2022
+713,"Arts, Entertainment, and Recreation","Amusement, Gambling, and Recreation Industries",naics_2022
+7131,"Arts, Entertainment, and Recreation",Amusement Parks and Arcades,naics_2022
+71311,"Arts, Entertainment, and Recreation",Amusement and Theme Parks,naics_2022
+713110,"Arts, Entertainment, and Recreation",Amusement and Theme Parks,naics_2022
+71312,"Arts, Entertainment, and Recreation",Amusement Arcades,naics_2022
+713120,"Arts, Entertainment, and Recreation",Amusement Arcades,naics_2022
+7132,"Arts, Entertainment, and Recreation",Gambling Industries,naics_2022
+71321,"Arts, Entertainment, and Recreation",Casinos (except Casino Hotels),naics_2022
+713210,"Arts, Entertainment, and Recreation",Casinos (except Casino Hotels),naics_2022
+71329,"Arts, Entertainment, and Recreation",Other Gambling Industries,naics_2022
+713290,"Arts, Entertainment, and Recreation",Other Gambling Industries,naics_2022
+7139,"Arts, Entertainment, and Recreation",Other Amusement and Recreation Industries,naics_2022
+71391,"Arts, Entertainment, and Recreation",Golf Courses and Country Clubs,naics_2022
+713910,"Arts, Entertainment, and Recreation",Golf Courses and Country Clubs,naics_2022
+71392,"Arts, Entertainment, and Recreation",Skiing Facilities,naics_2022
+713920,"Arts, Entertainment, and Recreation",Skiing Facilities,naics_2022
+71393,"Arts, Entertainment, and Recreation",Marinas,naics_2022
+713930,"Arts, Entertainment, and Recreation",Marinas,naics_2022
+71394,"Arts, Entertainment, and Recreation",Fitness and Recreational Sports Centers,naics_2022
+713940,"Arts, Entertainment, and Recreation",Fitness and Recreational Sports Centers,naics_2022
+71395,"Arts, Entertainment, and Recreation",Bowling Centers,naics_2022
+713950,"Arts, Entertainment, and Recreation",Bowling Centers,naics_2022
+71399,"Arts, Entertainment, and Recreation",All Other Amusement and Recreation Industries,naics_2022
+713990,"Arts, Entertainment, and Recreation",All Other Amusement and Recreation Industries,naics_2022
+72,Accommodation and Food Services,Accommodation and Food Services,naics_2022
+721,Accommodation and Food Services,Accommodation,naics_2022
+7211,Accommodation and Food Services,Traveler Accommodation,naics_2022
+72111,Accommodation and Food Services,Hotels (except Casino Hotels) and Motels,naics_2022
+721110,Accommodation and Food Services,Hotels (except Casino Hotels) and Motels,naics_2022
+72112,Accommodation and Food Services,Casino Hotels,naics_2022
+721120,Accommodation and Food Services,Casino Hotels,naics_2022
+72119,Accommodation and Food Services,Other Traveler Accommodation,naics_2022
+721191,Accommodation and Food Services,Bed-and-Breakfast Inns,naics_2022
+721199,Accommodation and Food Services,All Other Traveler Accommodation,naics_2022
+7212,Accommodation and Food Services,RV (Recreational Vehicle) Parks and Recreational Camps,naics_2022
+72121,Accommodation and Food Services,RV (Recreational Vehicle) Parks and Recreational Camps,naics_2022
+721211,Accommodation and Food Services,RV (Recreational Vehicle) Parks and Campgrounds,naics_2022
+721214,Accommodation and Food Services,Recreational and Vacation Camps (except Campgrounds),naics_2022
+7213,Accommodation and Food Services,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",naics_2022
+72131,Accommodation and Food Services,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",naics_2022
+721310,Accommodation and Food Services,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",naics_2022
+722,Accommodation and Food Services,Food Services and Drinking Places,naics_2022
+7223,Accommodation and Food Services,Special Food Services,naics_2022
+72231,Accommodation and Food Services,Food Service Contractors,naics_2022
+722310,Accommodation and Food Services,Food Service Contractors,naics_2022
+72232,Accommodation and Food Services,Caterers,naics_2022
+722320,Accommodation and Food Services,Caterers,naics_2022
+72233,Accommodation and Food Services,Mobile Food Services,naics_2022
+722330,Accommodation and Food Services,Mobile Food Services,naics_2022
+7224,Accommodation and Food Services,Drinking Places (Alcoholic Beverages),naics_2022
+72241,Accommodation and Food Services,Drinking Places (Alcoholic Beverages),naics_2022
+722410,Accommodation and Food Services,Drinking Places (Alcoholic Beverages),naics_2022
+7225,Accommodation and Food Services,Restaurants and Other Eating Places,naics_2022
+72251,Accommodation and Food Services,Restaurants and Other Eating Places,naics_2022
+722511,Accommodation and Food Services,Full-Service Restaurants,naics_2022
+722513,Accommodation and Food Services,Limited-Service Restaurants,naics_2022
+722514,Accommodation and Food Services,"Cafeterias, Grill Buffets, and Buffets",naics_2022
+722515,Accommodation and Food Services,Snack and Nonalcoholic Beverage Bars,naics_2022
+81,Other Services (except Public Administration),Other Services (except Public Administration),naics_2022
+811,Other Services (except Public Administration),Repair and Maintenance,naics_2022
+8111,Other Services (except Public Administration),Automotive Repair and Maintenance,naics_2022
+81111,Other Services (except Public Administration),Automotive Mechanical and Electrical Repair and Maintenance,naics_2022
+811111,Other Services (except Public Administration),General Automotive Repair,naics_2022
+811114,Other Services (except Public Administration),Specialized Automotive Repair,naics_2022
+81112,Other Services (except Public Administration),"Automotive Body, Paint, Interior, and Glass Repair",naics_2022
+811121,Other Services (except Public Administration),"Automotive Body, Paint, and Interior Repair and Maintenance",naics_2022
+811122,Other Services (except Public Administration),Automotive Glass Replacement Shops,naics_2022
+81119,Other Services (except Public Administration),Other Automotive Repair and Maintenance,naics_2022
+811191,Other Services (except Public Administration),Automotive Oil Change and Lubrication Shops,naics_2022
+811192,Other Services (except Public Administration),Car Washes,naics_2022
+811198,Other Services (except Public Administration),All Other Automotive Repair and Maintenance,naics_2022
+8112,Other Services (except Public Administration),Electronic and Precision Equipment Repair and Maintenance,naics_2022
+81121,Other Services (except Public Administration),Electronic and Precision Equipment Repair and Maintenance,naics_2022
+811210,Other Services (except Public Administration),Electronic and Precision Equipment Repair and Maintenance,naics_2022
+8113,Other Services (except Public Administration),Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,naics_2022
+81131,Other Services (except Public Administration),Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,naics_2022
+811310,Other Services (except Public Administration),Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,naics_2022
+8114,Other Services (except Public Administration),Personal and Household Goods Repair and Maintenance,naics_2022
+81141,Other Services (except Public Administration),Home and Garden Equipment and Appliance Repair and Maintenance,naics_2022
+811411,Other Services (except Public Administration),Home and Garden Equipment Repair and Maintenance,naics_2022
+811412,Other Services (except Public Administration),Appliance Repair and Maintenance,naics_2022
+81142,Other Services (except Public Administration),Reupholstery and Furniture Repair,naics_2022
+811420,Other Services (except Public Administration),Reupholstery and Furniture Repair,naics_2022
+81143,Other Services (except Public Administration),Footwear and Leather Goods Repair,naics_2022
+811430,Other Services (except Public Administration),Footwear and Leather Goods Repair,naics_2022
+81149,Other Services (except Public Administration),Other Personal and Household Goods Repair and Maintenance,naics_2022
+811490,Other Services (except Public Administration),Other Personal and Household Goods Repair and Maintenance,naics_2022
+812,Other Services (except Public Administration),Personal and Laundry Services,naics_2022
+8121,Other Services (except Public Administration),Personal Care Services,naics_2022
+81211,Other Services (except Public Administration),"Hair, Nail, and Skin Care Services",naics_2022
+812111,Other Services (except Public Administration),Barber Shops,naics_2022
+812112,Other Services (except Public Administration),Beauty Salons,naics_2022
+812113,Other Services (except Public Administration),Nail Salons,naics_2022
+81219,Other Services (except Public Administration),Other Personal Care Services,naics_2022
+812191,Other Services (except Public Administration),Diet and Weight Reducing Centers,naics_2022
+812199,Other Services (except Public Administration),Other Personal Care Services,naics_2022
+8122,Other Services (except Public Administration),Death Care Services,naics_2022
+81221,Other Services (except Public Administration),Funeral Homes and Funeral Services,naics_2022
+812210,Other Services (except Public Administration),Funeral Homes and Funeral Services,naics_2022
+81222,Other Services (except Public Administration),Cemeteries and Crematories,naics_2022
+812220,Other Services (except Public Administration),Cemeteries and Crematories,naics_2022
+8123,Other Services (except Public Administration),Drycleaning and Laundry Services,naics_2022
+81231,Other Services (except Public Administration),Coin-Operated Laundries and Drycleaners,naics_2022
+812310,Other Services (except Public Administration),Coin-Operated Laundries and Drycleaners,naics_2022
+81232,Other Services (except Public Administration),Drycleaning and Laundry Services (except Coin-Operated),naics_2022
+812320,Other Services (except Public Administration),Drycleaning and Laundry Services (except Coin-Operated),naics_2022
+81233,Other Services (except Public Administration),Linen and Uniform Supply,naics_2022
+812331,Other Services (except Public Administration),Linen Supply,naics_2022
+812332,Other Services (except Public Administration),Industrial Launderers,naics_2022
+8129,Other Services (except Public Administration),Other Personal Services,naics_2022
+81291,Other Services (except Public Administration),Pet Care (except Veterinary) Services,naics_2022
+812910,Other Services (except Public Administration),Pet Care (except Veterinary) Services,naics_2022
+81292,Other Services (except Public Administration),Photofinishing,naics_2022
+812921,Other Services (except Public Administration),Photofinishing Laboratories (except One-Hour),naics_2022
+812922,Other Services (except Public Administration),One-Hour Photofinishing,naics_2022
+81293,Other Services (except Public Administration),Parking Lots and Garages,naics_2022
+812930,Other Services (except Public Administration),Parking Lots and Garages,naics_2022
+81299,Other Services (except Public Administration),All Other Personal Services,naics_2022
+812990,Other Services (except Public Administration),All Other Personal Services,naics_2022
+813,Other Services (except Public Administration),"Religious, Grantmaking, Civic, Professional, and Similar Organizations",naics_2022
+8131,Other Services (except Public Administration),Religious Organizations,naics_2022
+81311,Other Services (except Public Administration),Religious Organizations,naics_2022
+813110,Other Services (except Public Administration),Religious Organizations,naics_2022
+8132,Other Services (except Public Administration),Grantmaking and Giving Services,naics_2022
+81321,Other Services (except Public Administration),Grantmaking and Giving Services,naics_2022
+813211,Other Services (except Public Administration),Grantmaking Foundations,naics_2022
+813212,Other Services (except Public Administration),Voluntary Health Organizations,naics_2022
+813219,Other Services (except Public Administration),Other Grantmaking and Giving Services,naics_2022
+8133,Other Services (except Public Administration),Social Advocacy Organizations,naics_2022
+81331,Other Services (except Public Administration),Social Advocacy Organizations,naics_2022
+813311,Other Services (except Public Administration),Human Rights Organizations,naics_2022
+813312,Other Services (except Public Administration),"Environment, Conservation and Wildlife Organizations",naics_2022
+813319,Other Services (except Public Administration),Other Social Advocacy Organizations,naics_2022
+8134,Other Services (except Public Administration),Civic and Social Organizations,naics_2022
+81341,Other Services (except Public Administration),Civic and Social Organizations,naics_2022
+813410,Other Services (except Public Administration),Civic and Social Organizations,naics_2022
+8139,Other Services (except Public Administration),"Business, Professional, Labor, Political, and Similar Organizations",naics_2022
+81391,Other Services (except Public Administration),Business Associations,naics_2022
+813910,Other Services (except Public Administration),Business Associations,naics_2022
+81392,Other Services (except Public Administration),Professional Organizations,naics_2022
+813920,Other Services (except Public Administration),Professional Organizations,naics_2022
+81393,Other Services (except Public Administration),Labor Unions and Similar Labor Organizations,naics_2022
+813930,Other Services (except Public Administration),Labor Unions and Similar Labor Organizations,naics_2022
+81394,Other Services (except Public Administration),Political Organizations,naics_2022
+813940,Other Services (except Public Administration),Political Organizations,naics_2022
+81399,Other Services (except Public Administration),"Other Similar Organizations (except Business, Professional, Labor, and Political Organizations)",naics_2022
+813990,Other Services (except Public Administration),"Other Similar Organizations (except Business, Professional, Labor, and Political Organizations)",naics_2022
+814,Other Services (except Public Administration),Private Households,naics_2022
+8141,Other Services (except Public Administration),Private Households,naics_2022
+81411,Other Services (except Public Administration),Private Households,naics_2022
+814110,Other Services (except Public Administration),Private Households,naics_2022
+92,Public Administration,Public Administration,naics_2022
+921,Public Administration,"Executive, Legislative, and Other General Government Support",naics_2022
+9211,Public Administration,"Executive, Legislative, and Other General Government Support",naics_2022
+92111,Public Administration,Executive Offices,naics_2022
+921110,Public Administration,Executive Offices,naics_2022
+92112,Public Administration,Legislative Bodies,naics_2022
+921120,Public Administration,Legislative Bodies,naics_2022
+92113,Public Administration,Public Finance Activities,naics_2022
+921130,Public Administration,Public Finance Activities,naics_2022
+92114,Public Administration,"Executive and Legislative Offices, Combined",naics_2022
+921140,Public Administration,"Executive and Legislative Offices, Combined",naics_2022
+92115,Public Administration,American Indian and Alaska Native Tribal Governments,naics_2022
+921150,Public Administration,American Indian and Alaska Native Tribal Governments,naics_2022
+92119,Public Administration,Other General Government Support,naics_2022
+921190,Public Administration,Other General Government Support,naics_2022
+922,Public Administration,"Justice, Public Order, and Safety Activities",naics_2022
+9221,Public Administration,"Justice, Public Order, and Safety Activities",naics_2022
+92211,Public Administration,Courts,naics_2022
+922110,Public Administration,Courts,naics_2022
+92212,Public Administration,Police Protection,naics_2022
+922120,Public Administration,Police Protection,naics_2022
+92213,Public Administration,Legal Counsel and Prosecution,naics_2022
+922130,Public Administration,Legal Counsel and Prosecution,naics_2022
+92214,Public Administration,Correctional Institutions,naics_2022
+922140,Public Administration,Correctional Institutions,naics_2022
+92215,Public Administration,Parole Offices and Probation Offices,naics_2022
+922150,Public Administration,Parole Offices and Probation Offices,naics_2022
+92216,Public Administration,Fire Protection,naics_2022
+922160,Public Administration,Fire Protection,naics_2022
+92219,Public Administration,"Other Justice, Public Order, and Safety Activities",naics_2022
+922190,Public Administration,"Other Justice, Public Order, and Safety Activities",naics_2022
+923,Public Administration,Administration of Human Resource Programs,naics_2022
+9231,Public Administration,Administration of Human Resource Programs,naics_2022
+92311,Public Administration,Administration of Education Programs,naics_2022
+923110,Public Administration,Administration of Education Programs,naics_2022
+92312,Public Administration,Administration of Public Health Programs,naics_2022
+923120,Public Administration,Administration of Public Health Programs,naics_2022
+92313,Public Administration,"Administration of Human Resource Programs (except Education, Public Health, and Veterans' Affairs Programs)",naics_2022
+923130,Public Administration,"Administration of Human Resource Programs (except Education, Public Health, and Veterans' Affairs Programs)",naics_2022
+92314,Public Administration,Administration of Veterans' Affairs,naics_2022
+923140,Public Administration,Administration of Veterans' Affairs,naics_2022
+924,Public Administration,Administration of Environmental Quality Programs,naics_2022
+9241,Public Administration,Administration of Environmental Quality Programs,naics_2022
+92411,Public Administration,Administration of Air and Water Resource and Solid Waste Management Programs,naics_2022
+924110,Public Administration,Administration of Air and Water Resource and Solid Waste Management Programs,naics_2022
+92412,Public Administration,Administration of Conservation Programs,naics_2022
+924120,Public Administration,Administration of Conservation Programs,naics_2022
+925,Public Administration,"Administration of Housing Programs, Urban Planning, and Community Development",naics_2022
+9251,Public Administration,"Administration of Housing Programs, Urban Planning, and Community Development",naics_2022
+92511,Public Administration,Administration of Housing Programs,naics_2022
+925110,Public Administration,Administration of Housing Programs,naics_2022
+92512,Public Administration,Administration of Urban Planning and Community and Rural Development,naics_2022
+925120,Public Administration,Administration of Urban Planning and Community and Rural Development,naics_2022
+926,Public Administration,Administration of Economic Programs,naics_2022
+9261,Public Administration,Administration of Economic Programs,naics_2022
+92611,Public Administration,Administration of General Economic Programs,naics_2022
+926110,Public Administration,Administration of General Economic Programs,naics_2022
+92612,Public Administration,Regulation and Administration of Transportation Programs,naics_2022
+926120,Public Administration,Regulation and Administration of Transportation Programs,naics_2022
+92613,Public Administration,"Regulation and Administration of Communications, Electric, Gas, and Other Utilities",naics_2022
+926130,Public Administration,"Regulation and Administration of Communications, Electric, Gas, and Other Utilities",naics_2022
+92614,Public Administration,Regulation of Agricultural Marketing and Commodities,naics_2022
+926140,Public Administration,Regulation of Agricultural Marketing and Commodities,naics_2022
+92615,Public Administration,"Regulation, Licensing, and Inspection of Miscellaneous Commercial Sectors",naics_2022
+926150,Public Administration,"Regulation, Licensing, and Inspection of Miscellaneous Commercial Sectors",naics_2022
+927,Public Administration,Space Research and Technology,naics_2022
+9271,Public Administration,Space Research and Technology,naics_2022
+92711,Public Administration,Space Research and Technology,naics_2022
+927110,Public Administration,Space Research and Technology,naics_2022
+928,Public Administration,National Security and International Affairs,naics_2022
+9281,Public Administration,National Security and International Affairs,naics_2022
+92811,Public Administration,National Security,naics_2022
+928110,Public Administration,National Security,naics_2022
+92812,Public Administration,International Affairs,naics_2022
+928120,Public Administration,International Affairs,naics_2022

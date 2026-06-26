@@ -1,0 +1,5 @@
+-- dimensions/geography.tql — facility geography. Backing: relations/facility.tql (`f`).
+-- The facility/region cut for multi-site systems.
+
+let facility = sql"f.facility_id"
+let region   = sql"f.region"

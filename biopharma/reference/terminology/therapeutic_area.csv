@@ -1,0 +1,13 @@
+molecule,therapeutic_area,atc_class
+atorvastatin,cardiometabolic,C10
+empagliflozin,cardiometabolic,A10
+semaglutide,cardiometabolic,A10
+adalimumab,immunology,L04
+ustekinumab,immunology,L04
+pembrolizumab,oncology,L01
+osimertinib,oncology,L01
+apixaban,cardiometabolic,B01
+sertraline,neuroscience,N06
+escitalopram,neuroscience,N06
+albuterol,respiratory,R03
+fluticasone,respiratory,R03

@@ -1,0 +1,23 @@
+-- relations/variant.tql — the Variant call. Backing: schema.tql `variant`.
+-- One row per variant call (post-filter). Source for variant yield, pathogenic rate, findings.
+--
+-- ⚠️ Variant calls are sensitive genetic data + inherently identifying. Aggregate only; never
+--    output subject-linked raw calls without authorization (notes/governance-genomic-pii.md).
+-- ⚠️ Clinical significance (ClinVar) is versioned + can be reclassified over time
+--    (notes/coding-tuple.md). Filter to PASS calls before counting.
+
+let source = sql"${variant}"
+
+-- Expected columns (alias `v`):
+--   variant_id         join key (PK)
+--   sample_id          FK -> sample
+--   gene_symbol        HGNC symbol (joins gene / hgnc_ref)
+--   hgvs_c             HGVS coding nomenclature (the normalized variant id)
+--   variant_type       'SNV' | 'indel' | 'CNV' | 'SV' (Sequence Ontology; joins vartype_ref)
+--   zygosity           'het' | 'hom' | 'hemi'
+--   vaf                variant allele fraction (0-1; somatic relevance)
+--   clinical_significance  ClinVar 5-tier (joins clinsig_ref)
+--   filter             'PASS' or a filter reason — analyze PASS only
+
+let is_pass        = sql"v.filter = 'PASS'"
+let is_pathogenic  = sql"v.clinical_significance IN ('pathogenic','likely_pathogenic')"

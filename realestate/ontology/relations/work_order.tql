@@ -1,0 +1,15 @@
+-- relations/work_order.tql — maintenance work order. Backing: schema.tql `work_order`.
+-- One row per work order. Source for maintenance resolution time + cost.
+
+let source = sql"${work_order}"
+
+-- Expected columns (alias `w`):
+--   work_order_id      join key (PK)
+--   property_id, unit_id   FKs (unit_id may be null for property-level work)
+--   category           'plumbing' | 'hvac' | 'electrical' | 'turnover' | 'common_area' (verify)
+--   opened_date, closed_date   (closed_date null = open)
+--   status             'open' | 'in_progress' | 'closed' (verify)
+--   cost               labor + materials
+
+let is_open = sql"w.closed_date IS NULL"
+let resolution_days = sql"DATEDIFF(w.closed_date, w.opened_date)"

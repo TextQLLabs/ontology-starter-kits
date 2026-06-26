@@ -1,0 +1,13 @@
+-- gross_net_exposure.tql — long / short / gross / net exposure as of the reporting date (governed).
+-- See notes/gross-net-exposure.md. The book-shape metric: directional bias (net) vs. balance-sheet
+-- usage (gross). market_value is SIGNED (+ long / − short). Backings: ${position}.
+
+in sql''
+  SELECT
+    SUM(CASE WHEN pos.market_value > 0 THEN pos.market_value ELSE 0 END) AS long_mv,
+    SUM(CASE WHEN pos.market_value < 0 THEN pos.market_value ELSE 0 END) AS short_mv,
+    SUM(ABS(pos.market_value))                                          AS gross_mv,
+    SUM(pos.market_value)                                               AS net_mv
+  FROM ${position} pos
+  WHERE pos.as_of_date = ${analysis_end_date}
+''

@@ -1,0 +1,7 @@
+phase,phase_ordinal,label
+I,1,Phase 1 (safety / dose-finding)
+I/II,2,Phase 1/2
+II,3,Phase 2 (efficacy / safety)
+II/III,4,Phase 2/3
+III,5,Phase 3 (confirmatory)
+IV,6,Phase 4 (post-marketing)

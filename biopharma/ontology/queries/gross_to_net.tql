@@ -1,0 +1,26 @@
+-- gross_to_net.tql — gross-to-net erosion (governed). See notes/gross-to-net.md.
+-- The gap between list-price (gross/WAC) and realized (net) revenue — rebates, chargebacks,
+-- discounts, 340B. THE pharma revenue-quality metric; GTN erosion often exceeds 50% in some classes.
+-- Backings: ${sales}, ${product}.
+
+params {
+  period_start: String = "2024-01-01"
+  period_end:   String = "2024-12-31"
+  therapeutic_area: String?
+}
+
+let
+  ta_filter = if therapeutic_area == null then sql"" else sql"AND pr.therapeutic_area = ${therapeutic_area}"
+
+in sql''
+  SELECT
+    SUM(s.gross_sales)                                              AS gross_sales,
+    SUM(s.net_sales)                                                AS net_sales,
+    SUM(s.net_sales) * 1.0 / NULLIF(SUM(s.gross_sales), 0)          AS net_to_gross,
+    1 - (SUM(s.net_sales) * 1.0 / NULLIF(SUM(s.gross_sales), 0))    AS gtn_erosion
+  FROM ${sales} s
+  JOIN ${product} pr ON pr.product_id = s.product_id
+  WHERE s.period_month BETWEEN DATE ${period_start} AND DATE ${period_end}
+    AND pr.is_own = TRUE
+    ${ta_filter}
+''

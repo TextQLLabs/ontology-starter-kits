@@ -1,0 +1,7 @@
+status,status_group,is_terminal
+screened,pre-enrollment,false
+screen_failed,pre-enrollment,true
+enrolled,on-study,false
+completed,off-study,true
+discontinued,off-study,true
+withdrawn,off-study,true

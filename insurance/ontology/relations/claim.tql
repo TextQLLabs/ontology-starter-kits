@@ -1,0 +1,22 @@
+-- relations/claim.tql — the Claim fact (the loss side). Backing: schema.tql `claim`.
+-- One row per claim. Source for loss ratio, frequency, severity, reserves.
+--
+-- ⚠️ INCURRED = paid_loss + case_reserve. "Losses" almost always means INCURRED, not paid —
+--    paid-only understates immature accident years (notes/reserve-definition.md). IBNR (incurred
+--    but not reported) is an actuarial estimate NOT in raw claims — note its absence when reporting.
+
+let source = sql"${claim}"
+
+-- Expected columns (alias `clm`):
+--   claim_id           join key (PK)
+--   policy_id          FK -> policy
+--   line_of_business   denormalized for filtering
+--   loss_date          date of loss (accident date — the basis for accident-year loss ratio)
+--   report_date        date reported (report lag = report_date - loss_date)
+--   status             'open' | 'closed' | 'reopened' (verify)
+--   cause_of_loss      peril / cause (joins peril_ref)
+--   paid_loss          cumulative paid
+--   case_reserve       adjuster's estimate of remaining liability
+
+let incurred = sql"(clm.paid_loss + clm.case_reserve)"
+let is_open  = sql"clm.status = 'open'"

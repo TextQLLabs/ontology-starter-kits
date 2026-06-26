@@ -1,0 +1,6 @@
+clinical_significance,ordinal,is_reportable
+benign,1,false
+likely_benign,2,false
+uncertain_significance,3,false
+likely_pathogenic,4,true
+pathogenic,5,true

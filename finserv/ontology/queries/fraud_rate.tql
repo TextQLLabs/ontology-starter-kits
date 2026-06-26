@@ -1,0 +1,31 @@
+-- fraud_rate.tql — confirmed-fraud rate (governed), by count (the governed default) and by dollars.
+-- Dialect: DUCKDB (validated warehouse). ✅ validated 2026-06-12 via fde-workbench:
+--   fraud_flag is BOOLEAN (predicate, not = 1); NO status column (posted/reversed filter removed —
+--   every row counts); governed default basis = "count" (dollar basis exposed as the variant);
+--   period defaults = the warehouse's full transaction window.
+
+params {
+  basis: Set<"dollar" | "count"> = ["count"]
+  period_start: String = "2025-06-01"
+  period_end:   String = "2026-05-31"
+}
+
+let
+  numer = matchSet basis {
+    "dollar" -> sql"SUM(CASE WHEN t.fraud_flag THEN ABS(t.amount) ELSE 0 END)"
+    "count"  -> sql"SUM(CASE WHEN t.fraud_flag THEN 1 ELSE 0 END)"
+  }
+  denom = matchSet basis {
+    "dollar" -> sql"SUM(ABS(t.amount))"
+    "count"  -> sql"COUNT(*)"
+  }
+
+in sql''
+  SELECT
+    ${numer}                                       AS fraud,
+    ${denom}                                       AS total,
+    ${numer} * 1.0 / NULLIF(${denom}, 0)        AS fraud_rate,
+    ${numer} * 1.0 / NULLIF(${denom}, 0) * 10000 AS fraud_bps
+  FROM core.transaction t
+  WHERE t.txn_date BETWEEN DATE ${period_start} AND DATE ${period_end}
+''

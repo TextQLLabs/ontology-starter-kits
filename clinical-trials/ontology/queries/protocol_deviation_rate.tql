@@ -1,0 +1,23 @@
+-- protocol_deviation_rate.tql — protocol-deviation rate (governed). See notes/safety.md.
+-- Deviations per enrolled subject + major-deviation share. A GCP quality/inspection-readiness signal.
+-- Backings: ${deviation}, ${subject}.
+
+params {
+  study_id: String?
+}
+
+let
+  su_filter = if study_id == null then sql"" else sql"AND su.study_id = ${study_id}"
+  dev_join_filter = if study_id == null then sql"" else sql"AND su.study_id = ${study_id}"
+  enrolled = sql"(SELECT COUNT(*) FROM ${subject} su WHERE su.enrollment_date IS NOT NULL ${su_filter})"
+  total_dev = sql"(SELECT COUNT(*) FROM ${deviation} d JOIN ${subject} su ON su.subject_id = d.subject_id WHERE 1=1 ${dev_join_filter})"
+  major_dev = sql"(SELECT COUNT(*) FROM ${deviation} d JOIN ${subject} su ON su.subject_id = d.subject_id WHERE d.severity = 'major' ${dev_join_filter})"
+
+in sql''
+  SELECT
+    ${enrolled}                                   AS enrolled_subjects,
+    ${total_dev}                                  AS total_deviations,
+    ${major_dev}                                  AS major_deviations,
+    ${total_dev} * 1.0 / NULLIF(${enrolled}, 0)   AS deviations_per_subject,
+    ${major_dev} * 1.0 / NULLIF(${total_dev}, 0)  AS major_share
+''

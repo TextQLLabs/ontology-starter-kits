@@ -1,0 +1,25 @@
+-- discharge_volume.tql — discharge / encounter volume (governed). See notes/los-definition.md.
+-- Count of discharged encounters of a type (default inpatient) over the window, by service line.
+-- The raw throughput counter that pairs with ALOS and CMI. Backings: ${encounter}, ${department}.
+
+params {
+  encounter_type: String = "inpatient"
+  service_line:   String?
+  window_start:   String = "2024-01-01"
+  window_end:     String = "2024-12-31"
+}
+
+let
+  sl_filter = if service_line == null then sql"" else sql"AND d.service_line = ${service_line}"
+
+in sql''
+  SELECT
+    COUNT(*)                          AS discharges,
+    COUNT(DISTINCT e.patient_id)      AS distinct_patients
+  FROM ${encounter} e
+  JOIN ${department} d ON d.department_id = e.department_id
+  WHERE e.encounter_type = ${encounter_type}
+    AND e.discharge_ts IS NOT NULL
+    AND CAST(e.discharge_ts AS DATE) BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${sl_filter}
+''

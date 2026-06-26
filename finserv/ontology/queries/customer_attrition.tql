@@ -1,0 +1,32 @@
+-- customer_attrition.tql — customer churn / attrition (governed). See notes/churn-definition.md.
+-- DECISION: "closed" = relationship closed in the period (hard attrition, the governed default);
+--   "inactive" = no posted transactions in the trailing window (soft/behavioral attrition).
+-- Dialect: DUCKDB (validated warehouse). ✅ validated 2026-06-12 via fde-workbench:
+--   close_date → churned_date, open_date → onboarded_date; no status column (active ⇔ churned_date
+--   IS NULL). Base FIXED to "active at period start" — onboarded before the period AND not already
+--   churned — per the governed convention (the old base kept previously-churned customers in it).
+--   Period defaults = the validated trailing-12-month window. "inactive" basis is UNBACKED here
+--   (no last_activity_date column) — derive from MAX(txn_date) on a customer warehouse.
+
+params {
+  basis: Set<"closed" | "inactive"> = ["closed"]
+  period_start: String = "2025-06-01"
+  period_end:   String = "2026-05-31"
+  inactivity_days: Int = 90
+}
+
+let
+  numer = matchSet basis {
+    "closed"   -> sql"SUM(CASE WHEN c.churned_date BETWEEN DATE ${period_start} AND DATE ${period_end} THEN 1 ELSE 0 END)"
+    "inactive" -> sql"SUM(CASE WHEN c.last_activity_date < DATEADD('day', -${inactivity_days}, DATE ${period_end}) THEN 1 ELSE 0 END)"   -- ⚠️ unbacked in validated warehouse
+  }
+
+in sql''
+  SELECT
+    ${numer}                                  AS attrited_customers,
+    COUNT(*)                                  AS base_customers,
+    ${numer} * 1.0 / NULLIF(COUNT(*), 0)   AS attrition_rate
+  FROM core.customer c
+  WHERE c.onboarded_date <= DATE ${period_start}                                      -- onboarded by period start
+    AND (c.churned_date IS NULL OR c.churned_date >= DATE ${period_start})            -- still active at period start
+''

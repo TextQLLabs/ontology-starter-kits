@@ -1,0 +1,982 @@
+mcc,description,category,source_version
+0742,Veterinary Services,Other,mcc_iso18245_public
+0763,Agricultural Co-Operatives,Other,mcc_iso18245_public
+0780,"Horticultural Services, Landscaping Services",Other,mcc_iso18245_public
+1520,General Contractors-Residential And Commercial,Other,mcc_iso18245_public
+1711,"Air Conditioning Contractors – Sales And Installation, Heating Contractors – Sales, Service, Installation",Other,mcc_iso18245_public
+1731,Electrical Contractors,Other,mcc_iso18245_public
+1740,"Insulation – Contractors, Masonry, Stonework Contractors, Plastering Contractors, Stonework And Masonry Contractors, Tile Settings Contractors",Other,mcc_iso18245_public
+1750,Carpentry Contractors,Other,mcc_iso18245_public
+1761,"Roofing – Contractors, Sheet Metal Work – Contractors, Siding – Contractors",Other,mcc_iso18245_public
+1771,Contractors – Concrete Work,Other,mcc_iso18245_public
+1799,"Contractors – Special Trade, Not Elsewhere Classified",Other,mcc_iso18245_public
+2741,Miscellaneous Publishing And Printing,Other,mcc_iso18245_public
+2791,"Typesetting, Plate Making, & Related Services",Other,mcc_iso18245_public
+2842,"Specialty Cleaning, Polishing, And Sanitation Preparations",Other,mcc_iso18245_public
+3000,United Airlines,Travel,mcc_iso18245_public
+3001,American Airlines,Travel,mcc_iso18245_public
+3002,Pan American,Travel,mcc_iso18245_public
+3003,Airlines,Travel,mcc_iso18245_public
+3004,Trans World Airlines,Travel,mcc_iso18245_public
+3005,British Airways,Travel,mcc_iso18245_public
+3006,Japan Airlines,Travel,mcc_iso18245_public
+3007,Air France,Travel,mcc_iso18245_public
+3008,Lufthansa,Travel,mcc_iso18245_public
+3009,Air Canada,Travel,mcc_iso18245_public
+3010,Klm (Royal Dutch Airlines),Travel,mcc_iso18245_public
+3011,Aeorflot,Travel,mcc_iso18245_public
+3012,Qantas,Travel,mcc_iso18245_public
+3013,Alitalia,Travel,mcc_iso18245_public
+3014,Saudia Arabian Airlines,Travel,mcc_iso18245_public
+3015,Swissair,Travel,mcc_iso18245_public
+3016,Sas,Travel,mcc_iso18245_public
+3017,South African Airways,Travel,mcc_iso18245_public
+3018,Varig (Brazil),Travel,mcc_iso18245_public
+3019,Airlines,Travel,mcc_iso18245_public
+3020,Air-India,Travel,mcc_iso18245_public
+3021,Air Algerie,Travel,mcc_iso18245_public
+3022,Philippine Airlines,Travel,mcc_iso18245_public
+3023,Mexicana,Travel,mcc_iso18245_public
+3024,Pakistan International,Travel,mcc_iso18245_public
+3025,Air New Zealand,Travel,mcc_iso18245_public
+3026,Airlines,Travel,mcc_iso18245_public
+3027,Uta/Interair,Travel,mcc_iso18245_public
+3028,Air Malta,Travel,mcc_iso18245_public
+3029,Sabena,Travel,mcc_iso18245_public
+3030,Aerolineas Argentinas,Travel,mcc_iso18245_public
+3031,Olympic Airways,Travel,mcc_iso18245_public
+3032,El Al,Travel,mcc_iso18245_public
+3033,Ansett Airlines,Travel,mcc_iso18245_public
+3034,Austrainlian Airlines,Travel,mcc_iso18245_public
+3035,Tap (Portugal),Travel,mcc_iso18245_public
+3036,Vasp (Brazil),Travel,mcc_iso18245_public
+3037,Egyptair,Travel,mcc_iso18245_public
+3038,Kuwait Airlines,Travel,mcc_iso18245_public
+3039,Avianca,Travel,mcc_iso18245_public
+3040,Gulf Air (Bahrain),Travel,mcc_iso18245_public
+3041,Balkan-Bulgarian Airlines,Travel,mcc_iso18245_public
+3042,Finnair,Travel,mcc_iso18245_public
+3043,Aer Lingus,Travel,mcc_iso18245_public
+3044,Air Lanka,Travel,mcc_iso18245_public
+3045,Nigeria Airways,Travel,mcc_iso18245_public
+3046,Cruzeiro Do Sul (Brazij),Travel,mcc_iso18245_public
+3047,Thy (Turkey),Travel,mcc_iso18245_public
+3048,Royal Air Maroc,Travel,mcc_iso18245_public
+3049,Tunis Air,Travel,mcc_iso18245_public
+3050,Icelandair,Travel,mcc_iso18245_public
+3051,Austrian Airlines,Travel,mcc_iso18245_public
+3052,Lanchile,Travel,mcc_iso18245_public
+3053,Aviaco (Spain),Travel,mcc_iso18245_public
+3054,Ladeco (Chile),Travel,mcc_iso18245_public
+3055,Lab (Bolivia),Travel,mcc_iso18245_public
+3056,Quebecaire,Travel,mcc_iso18245_public
+3057,Eastwest Airlines (Australia),Travel,mcc_iso18245_public
+3058,Delta,Travel,mcc_iso18245_public
+3059,Airlines,Travel,mcc_iso18245_public
+3060,Northwest,Travel,mcc_iso18245_public
+3061,Continental,Travel,mcc_iso18245_public
+3062,Western,Travel,mcc_iso18245_public
+3063,Us Air,Travel,mcc_iso18245_public
+3064,Airlines,Travel,mcc_iso18245_public
+3065,Airinter,Travel,mcc_iso18245_public
+3066,Southwest,Travel,mcc_iso18245_public
+3067,Airlines,Travel,mcc_iso18245_public
+3068,Airlines,Travel,mcc_iso18245_public
+3069,Sun Country Airlines,Travel,mcc_iso18245_public
+3070,Airlines,Travel,mcc_iso18245_public
+3071,Air British Colubia,Travel,mcc_iso18245_public
+3072,Airlines,Travel,mcc_iso18245_public
+3073,Airlines,Travel,mcc_iso18245_public
+3074,Airlines,Travel,mcc_iso18245_public
+3075,Singapore Airlines,Travel,mcc_iso18245_public
+3076,Aeromexico,Travel,mcc_iso18245_public
+3077,Thai Airways,Travel,mcc_iso18245_public
+3078,China Airlines,Travel,mcc_iso18245_public
+3079,Airlines,Travel,mcc_iso18245_public
+3080,Airlines,Travel,mcc_iso18245_public
+3081,Nordair,Travel,mcc_iso18245_public
+3082,Korean Airlines,Travel,mcc_iso18245_public
+3083,Air Afrigue,Travel,mcc_iso18245_public
+3084,Eva Airlines,Travel,mcc_iso18245_public
+3085,"Midwest Express Airlines, Inc.",Travel,mcc_iso18245_public
+3086,Airlines,Travel,mcc_iso18245_public
+3087,Metro Airlines,Travel,mcc_iso18245_public
+3088,Croatia Airlines,Travel,mcc_iso18245_public
+3089,Transaero,Travel,mcc_iso18245_public
+3090,Airlines,Travel,mcc_iso18245_public
+3091,Airlines,Travel,mcc_iso18245_public
+3092,Airlines,Travel,mcc_iso18245_public
+3093,Airlines,Travel,mcc_iso18245_public
+3094,Zambia Airways,Travel,mcc_iso18245_public
+3095,Airlines,Travel,mcc_iso18245_public
+3096,Air Zimbabwe,Travel,mcc_iso18245_public
+3097,Airlines,Travel,mcc_iso18245_public
+3098,Airlines,Travel,mcc_iso18245_public
+3099,Cathay Pacific,Travel,mcc_iso18245_public
+3100,Malaysian Airline System,Travel,mcc_iso18245_public
+3101,Airlines,Travel,mcc_iso18245_public
+3102,Iberia,Travel,mcc_iso18245_public
+3103,Garuda (Indonesia),Travel,mcc_iso18245_public
+3104,Airlines,Travel,mcc_iso18245_public
+3105,Airlines,Travel,mcc_iso18245_public
+3106,Braathens S.A.F.E. (Norway),Travel,mcc_iso18245_public
+3107,Airlines,Travel,mcc_iso18245_public
+3108,Airlines,Travel,mcc_iso18245_public
+3109,Airlines,Travel,mcc_iso18245_public
+3110,Wings Airways,Travel,mcc_iso18245_public
+3111,British Midland,Travel,mcc_iso18245_public
+3112,Windward Island,Travel,mcc_iso18245_public
+3113,Airlines,Travel,mcc_iso18245_public
+3114,Airlines,Travel,mcc_iso18245_public
+3115,Airlines,Travel,mcc_iso18245_public
+3116,Airlines,Travel,mcc_iso18245_public
+3117,Viasa,Travel,mcc_iso18245_public
+3118,Valley Airlines,Travel,mcc_iso18245_public
+3119,Airlines,Travel,mcc_iso18245_public
+3120,Airlines,Travel,mcc_iso18245_public
+3121,Airlines,Travel,mcc_iso18245_public
+3122,Airlines,Travel,mcc_iso18245_public
+3123,Airlines,Travel,mcc_iso18245_public
+3124,Airlines,Travel,mcc_iso18245_public
+3125,Tan,Travel,mcc_iso18245_public
+3126,Talair,Travel,mcc_iso18245_public
+3127,Taca International,Travel,mcc_iso18245_public
+3128,Airlines,Travel,mcc_iso18245_public
+3129,Surinam Airways,Travel,mcc_iso18245_public
+3130,Sun World International,Travel,mcc_iso18245_public
+3131,Airlines,Travel,mcc_iso18245_public
+3132,Airlines,Travel,mcc_iso18245_public
+3133,Sunbelt Airlines,Travel,mcc_iso18245_public
+3134,Airlines,Travel,mcc_iso18245_public
+3135,Sudan Airways,Travel,mcc_iso18245_public
+3136,Airlines,Travel,mcc_iso18245_public
+3137,Singleton,Travel,mcc_iso18245_public
+3138,Simmons Airlines,Travel,mcc_iso18245_public
+3139,Airlines,Travel,mcc_iso18245_public
+3140,Airlines,Travel,mcc_iso18245_public
+3141,Airlines,Travel,mcc_iso18245_public
+3142,Airlines,Travel,mcc_iso18245_public
+3143,Scenic Airlines,Travel,mcc_iso18245_public
+3144,Virgin Atlantic,Travel,mcc_iso18245_public
+3145,San Juan Airlines,Travel,mcc_iso18245_public
+3146,Luxair,Travel,mcc_iso18245_public
+3147,Airlines,Travel,mcc_iso18245_public
+3148,Airlines,Travel,mcc_iso18245_public
+3149,Airlines,Travel,mcc_iso18245_public
+3150,Airlines,Travel,mcc_iso18245_public
+3151,Air Zaire,Travel,mcc_iso18245_public
+3152,Airlines,Travel,mcc_iso18245_public
+3153,Airlines,Travel,mcc_iso18245_public
+3154,Princeville,Travel,mcc_iso18245_public
+3155,Airlines,Travel,mcc_iso18245_public
+3156,Airlines,Travel,mcc_iso18245_public
+3157,Airlines,Travel,mcc_iso18245_public
+3158,Airlines,Travel,mcc_iso18245_public
+3159,Pba,Travel,mcc_iso18245_public
+3160,Airlines,Travel,mcc_iso18245_public
+3161,All Nippon Airways,Travel,mcc_iso18245_public
+3162,Airlines,Travel,mcc_iso18245_public
+3163,Airlines,Travel,mcc_iso18245_public
+3164,Norontair,Travel,mcc_iso18245_public
+3165,New York Helicopter,Travel,mcc_iso18245_public
+3166,Airlines,Travel,mcc_iso18245_public
+3167,Airlines,Travel,mcc_iso18245_public
+3168,Airlines,Travel,mcc_iso18245_public
+3169,Airlines,Travel,mcc_iso18245_public
+3170,Nount Cook,Travel,mcc_iso18245_public
+3171,Canadian Airlines International,Travel,mcc_iso18245_public
+3172,Nationair,Travel,mcc_iso18245_public
+3173,Airlines,Travel,mcc_iso18245_public
+3174,Airlines,Travel,mcc_iso18245_public
+3175,Airlines,Travel,mcc_iso18245_public
+3176,Metroflight Airlines,Travel,mcc_iso18245_public
+3177,Airlines,Travel,mcc_iso18245_public
+3178,Mesa Air,Travel,mcc_iso18245_public
+3179,Airlines,Travel,mcc_iso18245_public
+3180,Airlines,Travel,mcc_iso18245_public
+3181,Malev,Travel,mcc_iso18245_public
+3182,Lot (Poland),Travel,mcc_iso18245_public
+3183,Airlines,Travel,mcc_iso18245_public
+3184,Liat,Travel,mcc_iso18245_public
+3185,Lav (Venezuela),Travel,mcc_iso18245_public
+3186,Lap (Paraguay),Travel,mcc_iso18245_public
+3187,Lacsa (Costa Rica),Travel,mcc_iso18245_public
+3188,Airlines,Travel,mcc_iso18245_public
+3189,Airlines,Travel,mcc_iso18245_public
+3190,Jugoslav Air,Travel,mcc_iso18245_public
+3191,Island Airlines,Travel,mcc_iso18245_public
+3192,Iran Air,Travel,mcc_iso18245_public
+3193,Indian Airlines,Travel,mcc_iso18245_public
+3194,Airlines,Travel,mcc_iso18245_public
+3195,Airlines,Travel,mcc_iso18245_public
+3196,Hawaiian Air,Travel,mcc_iso18245_public
+3197,Havasu Airlines,Travel,mcc_iso18245_public
+3198,Airlines,Travel,mcc_iso18245_public
+3199,Airlines,Travel,mcc_iso18245_public
+3200,Fuyana Airways,Travel,mcc_iso18245_public
+3201,Airlines,Travel,mcc_iso18245_public
+3202,Airlines,Travel,mcc_iso18245_public
+3203,Golden Pacific Air,Travel,mcc_iso18245_public
+3204,Freedom Air,Travel,mcc_iso18245_public
+3205,Airlines,Travel,mcc_iso18245_public
+3206,Airlines,Travel,mcc_iso18245_public
+3207,Airlines,Travel,mcc_iso18245_public
+3208,Airlines,Travel,mcc_iso18245_public
+3209,Airlines,Travel,mcc_iso18245_public
+3210,Airlines,Travel,mcc_iso18245_public
+3211,Airlines,Travel,mcc_iso18245_public
+3212,Dominicana,Travel,mcc_iso18245_public
+3213,Airlines,Travel,mcc_iso18245_public
+3214,Airlines,Travel,mcc_iso18245_public
+3215,Dan Air Services,Travel,mcc_iso18245_public
+3216,Cumberland Airlines,Travel,mcc_iso18245_public
+3217,Csa,Travel,mcc_iso18245_public
+3218,Crown Air,Travel,mcc_iso18245_public
+3219,Copa,Travel,mcc_iso18245_public
+3220,Compania Faucett,Travel,mcc_iso18245_public
+3221,Transportes Aeros Militares Eccuatoranos,Travel,mcc_iso18245_public
+3222,Command Airways,Travel,mcc_iso18245_public
+3223,Comair,Travel,mcc_iso18245_public
+3224,Airlines,Travel,mcc_iso18245_public
+3225,Airlines,Travel,mcc_iso18245_public
+3226,Airlines,Travel,mcc_iso18245_public
+3227,Airlines,Travel,mcc_iso18245_public
+3228,Cayman Airways,Travel,mcc_iso18245_public
+3229,Saeta Sociaedad Ecuatorianos De Transportes Aereos,Travel,mcc_iso18245_public
+3230,Airlines,Travel,mcc_iso18245_public
+3231,Sasha Servicio Aero De Honduras,Travel,mcc_iso18245_public
+3232,Airlines,Travel,mcc_iso18245_public
+3233,Capitol Air,Travel,mcc_iso18245_public
+3234,Bwia,Travel,mcc_iso18245_public
+3235,Brokway Air,Travel,mcc_iso18245_public
+3236,Airlines,Travel,mcc_iso18245_public
+3237,Airlines,Travel,mcc_iso18245_public
+3238,Bemidji Airlines,Travel,mcc_iso18245_public
+3239,Bar Harbor Airlines,Travel,mcc_iso18245_public
+3240,Bahamasair,Travel,mcc_iso18245_public
+3241,Aviateca (Guatemala),Travel,mcc_iso18245_public
+3242,Avensa,Travel,mcc_iso18245_public
+3243,Austrian Air Service,Travel,mcc_iso18245_public
+3244,Airlines,Travel,mcc_iso18245_public
+3245,Airlines,Travel,mcc_iso18245_public
+3246,Airlines,Travel,mcc_iso18245_public
+3247,Airlines,Travel,mcc_iso18245_public
+3248,Airlines,Travel,mcc_iso18245_public
+3249,Airlines,Travel,mcc_iso18245_public
+3250,Airlines,Travel,mcc_iso18245_public
+3251,Aloha Airlines,Travel,mcc_iso18245_public
+3252,Alm,Travel,mcc_iso18245_public
+3253,America West,Travel,mcc_iso18245_public
+3254,Trump Airline,Travel,mcc_iso18245_public
+3255,Airlines,Travel,mcc_iso18245_public
+3256,Alaska Airlines,Travel,mcc_iso18245_public
+3257,Airlines,Travel,mcc_iso18245_public
+3258,Airlines,Travel,mcc_iso18245_public
+3259,American Trans Air,Travel,mcc_iso18245_public
+3260,Airlines,Travel,mcc_iso18245_public
+3261,Air China,Travel,mcc_iso18245_public
+3262,"Reno Air, Inc.",Travel,mcc_iso18245_public
+3263,Airlines,Travel,mcc_iso18245_public
+3264,Airlines,Travel,mcc_iso18245_public
+3265,Airlines,Travel,mcc_iso18245_public
+3266,Air Seychelles,Travel,mcc_iso18245_public
+3267,Air Panama,Travel,mcc_iso18245_public
+3268,Airlines,Travel,mcc_iso18245_public
+3269,Airlines,Travel,mcc_iso18245_public
+3270,Airlines,Travel,mcc_iso18245_public
+3271,Airlines,Travel,mcc_iso18245_public
+3272,Airlines,Travel,mcc_iso18245_public
+3273,Airlines,Travel,mcc_iso18245_public
+3274,Airlines,Travel,mcc_iso18245_public
+3275,Airlines,Travel,mcc_iso18245_public
+3276,Airlines,Travel,mcc_iso18245_public
+3277,Airlines,Travel,mcc_iso18245_public
+3278,Airlines,Travel,mcc_iso18245_public
+3279,Airlines,Travel,mcc_iso18245_public
+3280,Air Jamaica,Travel,mcc_iso18245_public
+3281,Airlines,Travel,mcc_iso18245_public
+3282,Air Djibouti,Travel,mcc_iso18245_public
+3283,Airlines,Travel,mcc_iso18245_public
+3284,Aero Virgin Islands,Travel,mcc_iso18245_public
+3285,Aero Peru,Travel,mcc_iso18245_public
+3286,Aerolineas Nicaraguensis,Travel,mcc_iso18245_public
+3287,Aero Coach Avaiation,Travel,mcc_iso18245_public
+3288,Airlines,Travel,mcc_iso18245_public
+3289,Airlines,Travel,mcc_iso18245_public
+3290,Airlines,Travel,mcc_iso18245_public
+3291,Ariana Afghan,Travel,mcc_iso18245_public
+3292,Cyprus Airways,Travel,mcc_iso18245_public
+3293,Ecuatoriana,Travel,mcc_iso18245_public
+3294,Ethiopian Airlines,Travel,mcc_iso18245_public
+3295,Kenya Airlines,Travel,mcc_iso18245_public
+3296,Airlines,Travel,mcc_iso18245_public
+3297,Airlines,Travel,mcc_iso18245_public
+3298,Air Mauritius,Travel,mcc_iso18245_public
+3299,Widero’S Flyveselskap,Travel,mcc_iso18245_public
+3351,Affiliated Auto Rental,Travel,mcc_iso18245_public
+3352,American Intl Rent-A-Car,Travel,mcc_iso18245_public
+3353,Brooks Rent-A-Car,Travel,mcc_iso18245_public
+3354,Action Auto Rental,Travel,mcc_iso18245_public
+3355,Car Rental,Travel,mcc_iso18245_public
+3356,Car Rental,Travel,mcc_iso18245_public
+3357,Hertz Rent-A-Car,Travel,mcc_iso18245_public
+3358,Car Rental,Travel,mcc_iso18245_public
+3359,Payless Car Rental,Travel,mcc_iso18245_public
+3360,Snappy Car Rental,Travel,mcc_iso18245_public
+3361,Airways Rent-A-Car,Travel,mcc_iso18245_public
+3362,Altra Auto Rental,Travel,mcc_iso18245_public
+3363,Car Rental,Travel,mcc_iso18245_public
+3364,Agency Rent-A-Car,Travel,mcc_iso18245_public
+3365,Car Rental,Travel,mcc_iso18245_public
+3366,Budget Rent-A-Car,Travel,mcc_iso18245_public
+3367,Car Rental,Travel,mcc_iso18245_public
+3368,Holiday Rent-A-Wreck,Travel,mcc_iso18245_public
+3369,Car Rental,Travel,mcc_iso18245_public
+3370,Rent-A-Wreck,Travel,mcc_iso18245_public
+3371,Car Rental,Travel,mcc_iso18245_public
+3372,Car Rental,Travel,mcc_iso18245_public
+3373,Car Rental,Travel,mcc_iso18245_public
+3374,Car Rental,Travel,mcc_iso18245_public
+3375,Car Rental,Travel,mcc_iso18245_public
+3376,Ajax Rent-A-Car,Travel,mcc_iso18245_public
+3377,Car Rental,Travel,mcc_iso18245_public
+3378,Car Rental,Travel,mcc_iso18245_public
+3379,Car Rental,Travel,mcc_iso18245_public
+3380,Car Rental,Travel,mcc_iso18245_public
+3381,Europ Car,Travel,mcc_iso18245_public
+3382,Car Rental,Travel,mcc_iso18245_public
+3383,Car Rental,Travel,mcc_iso18245_public
+3384,Car Rental,Travel,mcc_iso18245_public
+3385,Tropical Rent-A-Car,Travel,mcc_iso18245_public
+3386,Showcase Rental Cars,Travel,mcc_iso18245_public
+3387,Alamo Rent-A-Car,Travel,mcc_iso18245_public
+3388,Car Rental,Travel,mcc_iso18245_public
+3389,Avis Rent-A-Car,Travel,mcc_iso18245_public
+3390,Dollar Rent-A-Car,Travel,mcc_iso18245_public
+3391,Europe By Car,Travel,mcc_iso18245_public
+3392,Car Rental,Travel,mcc_iso18245_public
+3393,National Car Rental,Travel,mcc_iso18245_public
+3394,Kemwell Group Rent-A-Car,Travel,mcc_iso18245_public
+3395,Thrifty Rent-A-Car,Travel,mcc_iso18245_public
+3396,Tilden Tent-A-Car,Travel,mcc_iso18245_public
+3397,Car Rental,Travel,mcc_iso18245_public
+3398,Econo-Car Rent-A-Car,Travel,mcc_iso18245_public
+3399,Car Rental,Travel,mcc_iso18245_public
+3400,Auto Host Cost Car Rentals,Travel,mcc_iso18245_public
+3401,Car Rental,Travel,mcc_iso18245_public
+3402,Car Rental,Travel,mcc_iso18245_public
+3403,Car Rental,Travel,mcc_iso18245_public
+3404,Car Rental,Travel,mcc_iso18245_public
+3405,Enterprise Rent-A-Car,Travel,mcc_iso18245_public
+3406,Car Rental,Travel,mcc_iso18245_public
+3407,Car Rental,Travel,mcc_iso18245_public
+3408,Car Rental,Travel,mcc_iso18245_public
+3409,General Rent-A-Car,Travel,mcc_iso18245_public
+3410,Car Rental,Travel,mcc_iso18245_public
+3411,Car Rental,Travel,mcc_iso18245_public
+3412,A-1 Rent-A-Car,Travel,mcc_iso18245_public
+3413,Car Rental,Travel,mcc_iso18245_public
+3414,Godfrey Natl Rent-A-Car,Travel,mcc_iso18245_public
+3415,Car Rental,Travel,mcc_iso18245_public
+3416,Car Rental,Travel,mcc_iso18245_public
+3417,Car Rental,Travel,mcc_iso18245_public
+3418,Car Rental,Travel,mcc_iso18245_public
+3419,Alpha Rent-A-Car,Travel,mcc_iso18245_public
+3420,Ansa Intl Rent-A-Car,Travel,mcc_iso18245_public
+3421,Allstae Rent-A-Car,Travel,mcc_iso18245_public
+3422,Car Rental,Travel,mcc_iso18245_public
+3423,Avcar Rent-A-Car,Travel,mcc_iso18245_public
+3424,Car Rental,Travel,mcc_iso18245_public
+3425,Automate Rent-A-Car,Travel,mcc_iso18245_public
+3426,Car Rental,Travel,mcc_iso18245_public
+3427,Avon Rent-A-Car,Travel,mcc_iso18245_public
+3428,Carey Rent-A-Car,Travel,mcc_iso18245_public
+3429,Insurance Rent-A-Car,Travel,mcc_iso18245_public
+3430,Major Rent-A-Car,Travel,mcc_iso18245_public
+3431,Replacement Rent-A-Car,Travel,mcc_iso18245_public
+3432,Reserve Rent-A-Car,Travel,mcc_iso18245_public
+3433,Ugly Duckling Rent-A-Car,Travel,mcc_iso18245_public
+3434,Usa Rent-A-Car,Travel,mcc_iso18245_public
+3435,Value Rent-A-Car,Travel,mcc_iso18245_public
+3436,Autohansa Rent-A-Car,Travel,mcc_iso18245_public
+3437,Cite Rent-A-Car,Travel,mcc_iso18245_public
+3438,Interent Rent-A-Car,Travel,mcc_iso18245_public
+3439,Milleville Rent-A-Car,Travel,mcc_iso18245_public
+3440,Via Route Rent-A-Car,Travel,mcc_iso18245_public
+3441,Car Rental,Travel,mcc_iso18245_public
+3501,"Holiday Inns, Holiday Inn Express",Lodging,mcc_iso18245_public
+3502,Best Western Hotels,Lodging,mcc_iso18245_public
+3503,Sheraton Hotels,Lodging,mcc_iso18245_public
+3504,Hilton Hotels,Lodging,mcc_iso18245_public
+3505,Forte Hotels,Lodging,mcc_iso18245_public
+3506,Golden Tulip Hotels,Lodging,mcc_iso18245_public
+3507,Friendship Inns,Lodging,mcc_iso18245_public
+3508,"Quality Inns, Quality Suites",Lodging,mcc_iso18245_public
+3509,Marriott Hotels,Lodging,mcc_iso18245_public
+3510,"Days Inn, Daystop",Lodging,mcc_iso18245_public
+3511,Arabella Hotels,Lodging,mcc_iso18245_public
+3512,Inter-Continental Hotels,Lodging,mcc_iso18245_public
+3513,Westin Hotels,Lodging,mcc_iso18245_public
+3514,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3515,Rodeway Inns,Lodging,mcc_iso18245_public
+3516,La Quinta Motor Inns,Lodging,mcc_iso18245_public
+3517,Americana Hotels,Lodging,mcc_iso18245_public
+3518,Sol Hotels,Lodging,mcc_iso18245_public
+3519,Pullman International Hotels,Lodging,mcc_iso18245_public
+3520,Meridien Hotels,Lodging,mcc_iso18245_public
+3521,Crest Hotels (See Forte Hotels),Lodging,mcc_iso18245_public
+3522,Tokyo Hotel,Lodging,mcc_iso18245_public
+3523,Pennsula Hotel,Lodging,mcc_iso18245_public
+3524,Welcomgroup Hotels,Lodging,mcc_iso18245_public
+3525,Dunfey Hotels,Lodging,mcc_iso18245_public
+3526,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3527,Downtowner-Passport Hotel,Lodging,mcc_iso18245_public
+3528,"Red Lion Hotels, Red Lion Inns",Lodging,mcc_iso18245_public
+3529,Cp Hotels,Lodging,mcc_iso18245_public
+3530,"Renaissance Hotels, Stouffer Hotels",Lodging,mcc_iso18245_public
+3531,Astir Hotels,Lodging,mcc_iso18245_public
+3532,Sun Route Hotels,Lodging,mcc_iso18245_public
+3533,Hotel Ibis,Lodging,mcc_iso18245_public
+3534,Southern Pacific Hotels,Lodging,mcc_iso18245_public
+3535,Hilton International,Lodging,mcc_iso18245_public
+3536,Amfac Hotels,Lodging,mcc_iso18245_public
+3537,Ana Hotel,Lodging,mcc_iso18245_public
+3538,Concorde Hotels,Lodging,mcc_iso18245_public
+3539,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3540,Iberotel Hotels,Lodging,mcc_iso18245_public
+3541,Hotel Okura,Lodging,mcc_iso18245_public
+3542,Royal Hotels,Lodging,mcc_iso18245_public
+3543,Four Seasons Hotels,Lodging,mcc_iso18245_public
+3544,Ciga Hotels,Lodging,mcc_iso18245_public
+3545,Shangri-La International,Lodging,mcc_iso18245_public
+3546,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3547,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3548,Hoteles Melia,Lodging,mcc_iso18245_public
+3549,Auberge Des Governeurs,Lodging,mcc_iso18245_public
+3550,Regal 8 Inns,Lodging,mcc_iso18245_public
+3551,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3552,Coast Hotels,Lodging,mcc_iso18245_public
+3553,Park Inns International,Lodging,mcc_iso18245_public
+3554,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3555,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3556,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3557,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3558,Jolly Hotels,Lodging,mcc_iso18245_public
+3559,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3560,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3561,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3562,Comfort Inns,Lodging,mcc_iso18245_public
+3563,Journey’S End Motls,Lodging,mcc_iso18245_public
+3564,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3565,Relax Inns,Lodging,mcc_iso18245_public
+3566,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3567,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3568,Ladbroke Hotels,Lodging,mcc_iso18245_public
+3569,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3570,Forum Hotels,Lodging,mcc_iso18245_public
+3571,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3572,Miyako Hotels,Lodging,mcc_iso18245_public
+3573,Sandman Hotels,Lodging,mcc_iso18245_public
+3574,Venture Inns,Lodging,mcc_iso18245_public
+3575,Vagabond Hotels,Lodging,mcc_iso18245_public
+3576,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3577,Mandarin Oriental Hotel,Lodging,mcc_iso18245_public
+3578,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3579,Hotel Mercure,Lodging,mcc_iso18245_public
+3580,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3581,Delta Hotel,Lodging,mcc_iso18245_public
+3582,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3583,Sas Hotels,Lodging,mcc_iso18245_public
+3584,Princess Hotels International,Lodging,mcc_iso18245_public
+3585,Hungar Hotels,Lodging,mcc_iso18245_public
+3586,Sokos Hotels,Lodging,mcc_iso18245_public
+3587,Doral Hotels,Lodging,mcc_iso18245_public
+3588,Helmsley Hotels,Lodging,mcc_iso18245_public
+3589,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3590,Fairmont Hotels,Lodging,mcc_iso18245_public
+3591,Sonesta Hotels,Lodging,mcc_iso18245_public
+3592,Omni Hotels,Lodging,mcc_iso18245_public
+3593,Cunard Hotels,Lodging,mcc_iso18245_public
+3594,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3595,Hospitality International,Lodging,mcc_iso18245_public
+3596,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3597,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3598,Regent International Hotels,Lodging,mcc_iso18245_public
+3599,Pannonia Hotels,Lodging,mcc_iso18245_public
+3600,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3601,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3602,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3603,Noah’S Hotels,Lodging,mcc_iso18245_public
+3604,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3605,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3606,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3607,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3608,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3609,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3610,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3611,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3612,Movenpick Hotels,Lodging,mcc_iso18245_public
+3613,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3614,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3615,Travelodge,Lodging,mcc_iso18245_public
+3616,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3617,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3618,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3619,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3620,Telford International,Lodging,mcc_iso18245_public
+3621,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3622,Merlin Hotels,Lodging,mcc_iso18245_public
+3623,Dorint Hotels,Lodging,mcc_iso18245_public
+3624,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3625,Hotle Universale,Lodging,mcc_iso18245_public
+3626,Prince Hotels,Lodging,mcc_iso18245_public
+3627,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3628,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3629,Dan Hotels,Lodging,mcc_iso18245_public
+3630,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3631,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3632,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3633,Rank Hotels,Lodging,mcc_iso18245_public
+3634,Swissotel,Lodging,mcc_iso18245_public
+3635,Reso Hotels,Lodging,mcc_iso18245_public
+3636,Sarova Hotels,Lodging,mcc_iso18245_public
+3637,"Ramada Inns, Ramada Limited",Lodging,mcc_iso18245_public
+3638,"Ho Jo Inn, Howard Johnson",Lodging,mcc_iso18245_public
+3639,Mount Charlotte Thistle,Lodging,mcc_iso18245_public
+3640,Hyatt Hotel,Lodging,mcc_iso18245_public
+3641,Sofitel Hotels,Lodging,mcc_iso18245_public
+3642,Novotel Hotels,Lodging,mcc_iso18245_public
+3643,Steigenberger Hotels,Lodging,mcc_iso18245_public
+3644,Econo Lodges,Lodging,mcc_iso18245_public
+3645,Queens Moat Houses,Lodging,mcc_iso18245_public
+3646,Swallow Hotels,Lodging,mcc_iso18245_public
+3647,Husa Hotels,Lodging,mcc_iso18245_public
+3648,De Vere Hotels,Lodging,mcc_iso18245_public
+3649,Radisson Hotels,Lodging,mcc_iso18245_public
+3650,Red Rook Inns,Lodging,mcc_iso18245_public
+3651,Imperial London Hotel,Lodging,mcc_iso18245_public
+3652,Embassy Hotels,Lodging,mcc_iso18245_public
+3653,Penta Hotels,Lodging,mcc_iso18245_public
+3654,Loews Hotels,Lodging,mcc_iso18245_public
+3655,Scandic Hotels,Lodging,mcc_iso18245_public
+3656,Sara Hotels,Lodging,mcc_iso18245_public
+3657,Oberoi Hotels,Lodging,mcc_iso18245_public
+3658,Otani Hotels,Lodging,mcc_iso18245_public
+3659,Taj Hotels International,Lodging,mcc_iso18245_public
+3660,Knights Inns,Lodging,mcc_iso18245_public
+3661,Metropole Hotels,Lodging,mcc_iso18245_public
+3662,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3663,Hoteles El Presidents,Lodging,mcc_iso18245_public
+3664,Flag Inn,Lodging,mcc_iso18245_public
+3665,Hampton Inns,Lodging,mcc_iso18245_public
+3666,Stakis Hotels,Lodging,mcc_iso18245_public
+3667,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3668,Maritim Hotels,Lodging,mcc_iso18245_public
+3669,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3670,Arcard Hotels,Lodging,mcc_iso18245_public
+3671,Arctia Hotels,Lodging,mcc_iso18245_public
+3672,Campaniel Hotels,Lodging,mcc_iso18245_public
+3673,Ibusz Hotels,Lodging,mcc_iso18245_public
+3674,Rantasipi Hotels,Lodging,mcc_iso18245_public
+3675,Interhotel Cedok,Lodging,mcc_iso18245_public
+3676,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3677,Climat De France Hotels,Lodging,mcc_iso18245_public
+3678,Cumulus Hotels,Lodging,mcc_iso18245_public
+3679,Danubius Hotel,Lodging,mcc_iso18245_public
+3680,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3681,Adams Mark Hotels,Lodging,mcc_iso18245_public
+3682,Allstar Inns,Lodging,mcc_iso18245_public
+3683,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3684,Budget Host Inns,Lodging,mcc_iso18245_public
+3685,Budgetel Hotels,Lodging,mcc_iso18245_public
+3686,Suisse Chalets,Lodging,mcc_iso18245_public
+3687,Clarion Hotels,Lodging,mcc_iso18245_public
+3688,Compri Hotels,Lodging,mcc_iso18245_public
+3689,Consort Hotels,Lodging,mcc_iso18245_public
+3690,Courtyard By Marriott,Lodging,mcc_iso18245_public
+3691,Dillion Inns,Lodging,mcc_iso18245_public
+3692,Doubletree Hotels,Lodging,mcc_iso18245_public
+3693,Drury Inns,Lodging,mcc_iso18245_public
+3694,Economy Inns Of America,Lodging,mcc_iso18245_public
+3695,Embassy Suites,Lodging,mcc_iso18245_public
+3696,Exel Inns,Lodging,mcc_iso18245_public
+3697,Farfield Hotels,Lodging,mcc_iso18245_public
+3698,Harley Hotels,Lodging,mcc_iso18245_public
+3699,Midway Motor Lodge,Lodging,mcc_iso18245_public
+3700,Motel 6,Lodging,mcc_iso18245_public
+3701,Guest Quarters (Formally Pickett Suite Hotels),Lodging,mcc_iso18245_public
+3702,The Registry Hotels,Lodging,mcc_iso18245_public
+3703,Residence Inns,Lodging,mcc_iso18245_public
+3704,Royce Hotels,Lodging,mcc_iso18245_public
+3705,Sandman Inns,Lodging,mcc_iso18245_public
+3706,Shilo Inns,Lodging,mcc_iso18245_public
+3707,Shoney’S Inns,Lodging,mcc_iso18245_public
+3708,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3709,Super8 Motels,Lodging,mcc_iso18245_public
+3710,The Ritz Carlton Hotels,Lodging,mcc_iso18245_public
+3711,Flag Inns (Ausralia),Lodging,mcc_iso18245_public
+3712,Golden Chain Hotel,Lodging,mcc_iso18245_public
+3713,Quality Pacific Hotel,Lodging,mcc_iso18245_public
+3714,Four Seasons Hotel (Australia),Lodging,mcc_iso18245_public
+3715,Farifield Inn,Lodging,mcc_iso18245_public
+3716,Carlton Hotels,Lodging,mcc_iso18245_public
+3717,City Lodge Hotels,Lodging,mcc_iso18245_public
+3718,Karos Hotels,Lodging,mcc_iso18245_public
+3719,Protea Hotels,Lodging,mcc_iso18245_public
+3720,Southern Sun Hotels,Lodging,mcc_iso18245_public
+3721,Hilton Conrad,Lodging,mcc_iso18245_public
+3722,Wyndham Hotel And Resorts,Lodging,mcc_iso18245_public
+3723,Rica Hotels,Lodging,mcc_iso18245_public
+3724,Iner Nor Hotels,Lodging,mcc_iso18245_public
+3725,Seaines Planation,Lodging,mcc_iso18245_public
+3726,Rio Suites,Lodging,mcc_iso18245_public
+3727,Broadmoor Hotel,Lodging,mcc_iso18245_public
+3728,Bally’S Hotel And Casino,Lodging,mcc_iso18245_public
+3729,John Ascuaga’S Nugget,Lodging,mcc_iso18245_public
+3730,Mgm Grand Hotel,Lodging,mcc_iso18245_public
+3731,Harrah’S Hotels And Casinos,Lodging,mcc_iso18245_public
+3732,Opryland Hotel,Lodging,mcc_iso18245_public
+3733,Boca Raton Resort,Lodging,mcc_iso18245_public
+3734,Harvey/Bristol Hotels,Lodging,mcc_iso18245_public
+3735,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3736,Colorado Belle/Edgewater Resort,Lodging,mcc_iso18245_public
+3737,Riviera Hotel And Casino,Lodging,mcc_iso18245_public
+3738,Tropicana Resort And Casino,Lodging,mcc_iso18245_public
+3739,Woodside Hotels And Resorts,Lodging,mcc_iso18245_public
+3740,Townplace Suites,Lodging,mcc_iso18245_public
+3741,Millenium Broadway Hotel,Lodging,mcc_iso18245_public
+3742,Club Med,Lodging,mcc_iso18245_public
+3743,Biltmore Hotel And Suites,Lodging,mcc_iso18245_public
+3744,Carefree Resorts,Lodging,mcc_iso18245_public
+3745,St. Regis Hotel,Lodging,mcc_iso18245_public
+3746,The Eliot Hotel,Lodging,mcc_iso18245_public
+3747,Clubcorp/Club Resorts,Lodging,mcc_iso18245_public
+3748,Welesley Inns,Lodging,mcc_iso18245_public
+3749,The Beverly Hills Hotel,Lodging,mcc_iso18245_public
+3750,Crowne Plaza Hotels,Lodging,mcc_iso18245_public
+3751,Homewood Suites,Lodging,mcc_iso18245_public
+3752,Peabody Hotels,Lodging,mcc_iso18245_public
+3753,Greenbriah Resorts,Lodging,mcc_iso18245_public
+3754,Amelia Island Planation,Lodging,mcc_iso18245_public
+3755,The Homestead,Lodging,mcc_iso18245_public
+3756,South Seas Resorts,Lodging,mcc_iso18245_public
+3757,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3758,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3759,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3760,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3761,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3762,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3763,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3764,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3765,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3766,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3767,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3768,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3769,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3770,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3771,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3772,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3773,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3774,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3775,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3776,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3777,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3778,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3779,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3780,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3781,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3782,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3783,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3784,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3785,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3786,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3787,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3788,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3789,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3790,Hotels/Motels/Inns/Resorts,Lodging,mcc_iso18245_public
+3816,Nan,Lodging,mcc_iso18245_public
+3835,* Masters Economy Inns,Lodging,mcc_iso18245_public
+4011,Railroads,Other,mcc_iso18245_public
+4111,"Local/Suburban Commuter Passenger Transportation – Railroads, Feries, Local Water Transportation.",Travel,mcc_iso18245_public
+4112,Passenger Railways,Travel,mcc_iso18245_public
+4119,Ambulance Services,Travel,mcc_iso18245_public
+4121,Taxicabs And Limousines,Travel,mcc_iso18245_public
+4131,"Bus Lines, Including Charters, Tour Buses",Travel,mcc_iso18245_public
+4214,"Motor Freight Carriers, Moving And Storage Companies, Trucking – Local/Long Distance, Delivery Services – Local",Other,mcc_iso18245_public
+4215,"Courier Services – Air Or Ground, Freight Forwarders",Other,mcc_iso18245_public
+4225,"Public Warehousing, Storage",Other,mcc_iso18245_public
+4411,Cruise And Steamship Lines,Travel,mcc_iso18245_public
+4457,Boat Rentals And Leases,Travel,mcc_iso18245_public
+4468,"Marinas, Marine Service, And Supplies",Travel,mcc_iso18245_public
+4511,"Airlines, Air Carriers ( Not Listed Elsewhere)",Travel,mcc_iso18245_public
+4582,"Airports, Airport Terminals, Flying Fields",Other,mcc_iso18245_public
+4722,Travel Agencies And Tour Operations,Other,mcc_iso18245_public
+4723,Package Tour Operators (For Use In Germany Only),Other,mcc_iso18245_public
+4784,Toll And Bridge Fees,Other,mcc_iso18245_public
+4789,"Transportation Services, Not Elsewhere Classified)",Other,mcc_iso18245_public
+4812,Telecommunications Equipment Including Telephone Sales,Bills,mcc_iso18245_public
+4814,"Fax Services, Telecommunication Services",Bills,mcc_iso18245_public
+4815,Visaphone,Bills,mcc_iso18245_public
+4816,Computer Network Services,Bills,mcc_iso18245_public
+4821,Telegraph Services,Bills,mcc_iso18245_public
+4829,Money Orders – Wire Transfer,Bills,mcc_iso18245_public
+4899,Cable And Other Pay Television (Previously Cable Services),Bills,mcc_iso18245_public
+4900,"Electric, Gas, Sanitary And Water Utilities",Bills,mcc_iso18245_public
+5013,Motor Vehicle Supplies And New Parts,Other,mcc_iso18245_public
+5021,Office And Commercial Furniture,Other,mcc_iso18245_public
+5039,"Construction Materials, Not Elsewhere Classified",Other,mcc_iso18245_public
+5044,"Office, Photographic, Photocopy, And Microfilm Equipment",Other,mcc_iso18245_public
+5045,"Computers, Computer Peripheral Equipment, Software",Other,mcc_iso18245_public
+5046,"Commercial Equipment, Not Elsewhere Classified",Other,mcc_iso18245_public
+5047,"Medical, Dental Ophthalmic, Hospital Equipment And Supplies",Other,mcc_iso18245_public
+5051,Metal Service Centers And Offices,Other,mcc_iso18245_public
+5065,Electrical Parts And Equipment,Other,mcc_iso18245_public
+5072,Hardware Equipment And Supplies,Other,mcc_iso18245_public
+5074,Plumbing And Heating Equipment And Supplies,Other,mcc_iso18245_public
+5085,"Industrial Supplies, Not Elsewhere Classified",Other,mcc_iso18245_public
+5094,"Precious Stones And Metals, Watches And Jewelry",Other,mcc_iso18245_public
+5099,"Durable Goods, Not Elsewhere Classified",Other,mcc_iso18245_public
+5111,"Stationery, Office Supplies, Printing, And Writing Paper",Other,mcc_iso18245_public
+5122,"Drugs, Drug Proprietors, And Druggist’S Sundries",Other,mcc_iso18245_public
+5131,"Piece Goods, Notions, And Other Dry Goods",Other,mcc_iso18245_public
+5137,Men’S Women’S And Children’S Uniforms And Commercial Clothing,Other,mcc_iso18245_public
+5139,Commercial Footwear,Other,mcc_iso18245_public
+5169,"Chemicals And Allied Products, Not Elsewhere Classified",Other,mcc_iso18245_public
+5172,Petroleum And Petroleum Products,Other,mcc_iso18245_public
+5192,"Books, Periodicals, And Newspapers",Other,mcc_iso18245_public
+5193,"Florists’ Supplies, Nursery Stock And Flowers",Other,mcc_iso18245_public
+5198,"Paints, Varnishes, And Supplies",Other,mcc_iso18245_public
+5199,"Non-Durable Goods, Not Elsewhere Classified",Other,mcc_iso18245_public
+5200,Home Supply Warehouse Stores,Other,mcc_iso18245_public
+5211,Lumber And Building Materials Stores,Other,mcc_iso18245_public
+5231,"Glass, Paint, And Wallpaper Stores",Other,mcc_iso18245_public
+5251,Hardware Stores,Other,mcc_iso18245_public
+5261,Nurseries – Lawn And Garden Supply Store,Other,mcc_iso18245_public
+5271,Mobile Home Dealers,Other,mcc_iso18245_public
+5300,Wholesale Clubs,Wholesale,mcc_iso18245_public
+5309,Duty Free Store,Wholesale,mcc_iso18245_public
+5310,Discount Stores,Wholesale,mcc_iso18245_public
+5311,Department Stores,Wholesale,mcc_iso18245_public
+5331,Variety Stores,Wholesale,mcc_iso18245_public
+5399,Misc. General Merchandise,Wholesale,mcc_iso18245_public
+5411,"Grocery Stores, Supermarkets",Groceries,mcc_iso18245_public
+5422,Meat Provisioners – Freezer And Locker,Groceries,mcc_iso18245_public
+5441,"Candy, Nut, And Confectionery Stores",Groceries,mcc_iso18245_public
+5451,Dairy Products Stores,Groceries,mcc_iso18245_public
+5462,Bakeries,Groceries,mcc_iso18245_public
+5499,Misc. Food Stores – Convenience Stores And Specialty Markets,Groceries,mcc_iso18245_public
+5511,"Car And Truck Dealers (New And Used) Sales, Service, Repairs, Parts, And Leasing",Fuel,mcc_iso18245_public
+5521,Automobile And Truck Dealers (Used Only),Fuel,mcc_iso18245_public
+5531,Automobile Supply Stores,Fuel,mcc_iso18245_public
+5532,Automotive Tire Stores,Fuel,mcc_iso18245_public
+5533,"Automotive Parts, Accessories Stores",Fuel,mcc_iso18245_public
+5541,Service Stations ( With Or Without Ancillary Services),Fuel,mcc_iso18245_public
+5542,Automated Fuel Dispensers,Fuel,mcc_iso18245_public
+5551,Boat Dealers,Fuel,mcc_iso18245_public
+5561,"Recreational And Utility Trailers, Camp Dealers",Fuel,mcc_iso18245_public
+5571,Motorcycle Dealers,Fuel,mcc_iso18245_public
+5592,Motor Home Dealers,Fuel,mcc_iso18245_public
+5598,Snowmobile Dealers,Fuel,mcc_iso18245_public
+5599,Miscellaneous Auto Dealers,Fuel,mcc_iso18245_public
+5611,Men’S And Boy’S Clothing And Accessories Stores,Apparel,mcc_iso18245_public
+5621,Women’S Ready-To-Wear Stores,Apparel,mcc_iso18245_public
+5631,Women’S Accessory And Specialty Shops,Apparel,mcc_iso18245_public
+5641,Children’S And Infant’S Wear Stores,Apparel,mcc_iso18245_public
+5651,Family Clothing Stores,Apparel,mcc_iso18245_public
+5655,"Sports Apparel, Riding Apparel Stores",Apparel,mcc_iso18245_public
+5661,Shoe Stores,Apparel,mcc_iso18245_public
+5681,Furriers And Fur Shops,Apparel,mcc_iso18245_public
+5691,Men’S And Women’S Clothing Stores,Apparel,mcc_iso18245_public
+5697,"Tailors, Seamstress, Mending, And Alterations",Apparel,mcc_iso18245_public
+5698,Wig And Toupee Stores,Apparel,mcc_iso18245_public
+5699,Miscellaneous Apparel And Accessory Shops,Apparel,mcc_iso18245_public
+5712,"Furniture, Home Furnishings, And Equipment Stores, Exceptappliances",Retail,mcc_iso18245_public
+5713,Floor Covering Stores,Retail,mcc_iso18245_public
+5714,"Drapery, Window Covering And Upholstery Stores",Retail,mcc_iso18245_public
+5718,"Fireplace, Fireplace Screens, And Accessories Stores",Retail,mcc_iso18245_public
+5719,Miscellaneous Home Furnishing Specialty Stores,Retail,mcc_iso18245_public
+5722,Household Appliance Stores,Retail,mcc_iso18245_public
+5732,Electronic Sales,Retail,mcc_iso18245_public
+5733,"Music Stores, Musical Instruments, Piano Sheet Music",Retail,mcc_iso18245_public
+5734,Computer Software Stores,Retail,mcc_iso18245_public
+5735,Record Shops,Retail,mcc_iso18245_public
+5811,Caterers,Dining,mcc_iso18245_public
+5812,Eating Places And Restaurants,Dining,mcc_iso18245_public
+5813,"Drinking Places (Alcoholic Beverages), Bars, Taverns, Cocktail Lounges, Nightclubs And Discotheques",Dining,mcc_iso18245_public
+5814,Fast Food Restaurants,Dining,mcc_iso18245_public
+5815,Nan,Dining,mcc_iso18245_public
+5816,Nan,Dining,mcc_iso18245_public
+5817,Nan,Dining,mcc_iso18245_public
+5818,Nan,Dining,mcc_iso18245_public
+5832,"Antique Shops – Sales, Repairs, And Restoration Services",Dining,mcc_iso18245_public
+5912,Drug Stores And Pharmacies,Retail,mcc_iso18245_public
+5921,"Package Stores – Beer, Wine, And Liquor",Retail,mcc_iso18245_public
+5931,Used Merchandise And Secondhand Stores,Retail,mcc_iso18245_public
+5932,Antique Shops,Retail,mcc_iso18245_public
+5933,Pawn Shops And Salvage Yards,Retail,mcc_iso18245_public
+5935,Wrecking And Salvage Yards,Retail,mcc_iso18245_public
+5937,Antique Reproductions,Retail,mcc_iso18245_public
+5940,Bicycle Shops – Sales And Service,Retail,mcc_iso18245_public
+5941,Sporting Goods Stores,Retail,mcc_iso18245_public
+5942,Book Stores,Retail,mcc_iso18245_public
+5943,"Stationery Stores, Office And School Supply Stores",Retail,mcc_iso18245_public
+5944,"Watch, Clock, Jewelry, And Silverware Stores",Retail,mcc_iso18245_public
+5945,"Hobby, Toy, And Game Shops",Retail,mcc_iso18245_public
+5946,Camera And Photographic Supply Stores,Retail,mcc_iso18245_public
+5947,"Card Shops, Gift, Novelty, And Souvenir Shops",Retail,mcc_iso18245_public
+5948,Leather Goods Stores,Retail,mcc_iso18245_public
+5949,"Sewing, Needle, Fabric, And Price Goods Stores",Retail,mcc_iso18245_public
+5950,Glassware/Crystal Stores,Retail,mcc_iso18245_public
+5960,Direct Marketing- Insurance Service,Retail,mcc_iso18245_public
+5961,"Mail Order Houses Including Catalog Order Stores, Book/Record Clubs (No Longer Permitted For U.S. Original Presentments)",Retail,mcc_iso18245_public
+5962,Direct Marketing – Travel Related Arrangements Services,Retail,mcc_iso18245_public
+5963,Door-To-Door Sales,Retail,mcc_iso18245_public
+5964,Direct Marketing – Catalog Merchant,Retail,mcc_iso18245_public
+5965,Direct Marketing – Catalog And Catalog And Retail Merchant,Retail,mcc_iso18245_public
+5966,Direct Marketing- Outbound Telemarketing Merchant,Retail,mcc_iso18245_public
+5967,Direct Marketing – Inbound Teleservices Merchant,Retail,mcc_iso18245_public
+5968,Direct Marketing – Continuity/Subscription Merchant,Retail,mcc_iso18245_public
+5969,Direct Marketing – Not Elsewhere Classified,Retail,mcc_iso18245_public
+5970,Artist’S Supply And Craft Shops,Retail,mcc_iso18245_public
+5971,Art Dealers And Galleries,Retail,mcc_iso18245_public
+5972,Stamp And Coin Stores – Philatelic And Numismatic Supplies,Retail,mcc_iso18245_public
+5973,Religious Goods Stores,Retail,mcc_iso18245_public
+5975,"Hearing Aids – Sales, Service, And Supply Stores",Retail,mcc_iso18245_public
+5976,Orthopedic Goods Prosthetic Devices,Retail,mcc_iso18245_public
+5977,Cosmetic Stores,Retail,mcc_iso18245_public
+5978,"Typewriter Stores – Sales, Rental, Service",Retail,mcc_iso18245_public
+5983,"Fuel – Fuel Oil, Wood, Coal, Liquefied Petroleum",Retail,mcc_iso18245_public
+5992,Florists,Retail,mcc_iso18245_public
+5993,Cigar Stores And Stands,Retail,mcc_iso18245_public
+5994,News Dealers And Newsstands,Retail,mcc_iso18245_public
+5995,"Pet Shops, Pet Foods, And Supplies Stores",Retail,mcc_iso18245_public
+5996,"Swimming Pools – Sales, Service, And Supplies",Retail,mcc_iso18245_public
+5997,Electric Razor Stores – Sales And Service,Retail,mcc_iso18245_public
+5998,Tent And Awning Shops,Retail,mcc_iso18245_public
+5999,Miscellaneous And Specialty Retail Stores,Retail,mcc_iso18245_public
+6010,Financial Institutions – Manual Cash Disbursements,Cash Advance,mcc_iso18245_public
+6011,Financial Institutions – Manual Cash Disbursements,Cash Advance,mcc_iso18245_public
+6012,Financial Institutions – Merchandise And Services,Cash Advance,mcc_iso18245_public
+6051,"Non-Financial Institutions – Foreign Currency, Money Orders (Not Wire Transfer) And Travelers Cheques",Cash Advance,mcc_iso18245_public
+6211,Security Brokers/Dealers,Other,mcc_iso18245_public
+6300,"Insurance Sales, Underwriting, And Premiums",Bills,mcc_iso18245_public
+6381,"Insurance Premiums, (No Longer Valid For First Presentment Work)",Bills,mcc_iso18245_public
+6399,"Insurance, Not Elsewhere Classified ( No Longer Valid Forfirst Presentment Work)",Bills,mcc_iso18245_public
+6513,Real Estate Agents And Managers - Rentals,Other,mcc_iso18245_public
+7011,"Lodging – Hotels, Motels, Resorts, Central Reservation Services (Not Elsewhere Classified)",Services,mcc_iso18245_public
+7012,Timeshares,Services,mcc_iso18245_public
+7032,Sporting And Recreational Camps,Services,mcc_iso18245_public
+7033,Trailer Parks And Camp Grounds,Services,mcc_iso18245_public
+7210,"Laundry, Cleaning, And Garment Services",Services,mcc_iso18245_public
+7211,Laundry – Family And Commercial,Services,mcc_iso18245_public
+7216,Dry Cleaners,Services,mcc_iso18245_public
+7217,Carpet And Upholstery Cleaning,Services,mcc_iso18245_public
+7221,Photographic Studios,Services,mcc_iso18245_public
+7230,Barber And Beauty Shops,Services,mcc_iso18245_public
+7251,"Shop Repair Shops And Shoe Shine Parlors, And Hat Cleaning Shops",Services,mcc_iso18245_public
+7261,Funeral Service And Crematories,Services,mcc_iso18245_public
+7273,Dating And Escort Services,Services,mcc_iso18245_public
+7276,Tax Preparation Service,Services,mcc_iso18245_public
+7277,"Counseling Service – Debt, Marriage, Personal",Services,mcc_iso18245_public
+7278,"Buying/Shopping Services, Clubs",Services,mcc_iso18245_public
+7296,"Clothing Rental – Costumes, Formal Wear, Uniforms",Services,mcc_iso18245_public
+7297,Massage Parlors,Services,mcc_iso18245_public
+7298,Health And Beauty Shops,Services,mcc_iso18245_public
+7299,Miscellaneous Personal Services ( Not Elsewhere Classifies),Services,mcc_iso18245_public
+7311,Advertising Services,Services,mcc_iso18245_public
+7321,Consumer Credit Reporting Agencies,Services,mcc_iso18245_public
+7332,Blueprinting And Photocopying Services,Services,mcc_iso18245_public
+7333,"Commercial Photography, Art And Graphics",Services,mcc_iso18245_public
+7338,"Quick Copy, Reproduction And Blueprinting Services",Services,mcc_iso18245_public
+7339,Stenographic And Secretarial Support Services,Services,mcc_iso18245_public
+7342,Exterminating And Disinfecting Services,Services,mcc_iso18245_public
+7349,"Cleaning And Maintenance, Janitorial Services",Services,mcc_iso18245_public
+7361,"Employment Agencies, Temporary Help Services",Services,mcc_iso18245_public
+7372,"Computer Programming, Integrated Systems Design And Data Processing Services",Services,mcc_iso18245_public
+7375,Information Retrieval Services,Services,mcc_iso18245_public
+7379,"Computer Maintenance And Repair Services, Not Elsewhere Classified",Services,mcc_iso18245_public
+7392,"Management, Consulting, And Public Relations Services",Services,mcc_iso18245_public
+7393,Protective And Security Services – Including Armored Carsand Guard Dogs,Services,mcc_iso18245_public
+7394,"Equipment Rental And Leasing Services, Tool Rental, Furniture Rental, And Appliance Rental",Services,mcc_iso18245_public
+7395,"Photofinishing Laboratories, Photo Developing",Services,mcc_iso18245_public
+7399,"Business Services, Not Elsewhere Classified",Services,mcc_iso18245_public
+7511,Truck Stop,Other,mcc_iso18245_public
+7512,Car Rental Companies ( Not Listed Below),Other,mcc_iso18245_public
+7513,Truck And Utility Trailer Rentals,Other,mcc_iso18245_public
+7519,Motor Home And Recreational Vehicle Rentals,Other,mcc_iso18245_public
+7523,Automobile Parking Lots And Garages,Other,mcc_iso18245_public
+7531,Automotive Body Repair Shops,Other,mcc_iso18245_public
+7534,Tire Re-Treading And Repair Shops,Other,mcc_iso18245_public
+7535,Paint Shops – Automotive,Other,mcc_iso18245_public
+7538,Automotive Service Shops,Other,mcc_iso18245_public
+7542,Car Washes,Other,mcc_iso18245_public
+7549,Towing Services,Other,mcc_iso18245_public
+7622,Radio Repair Shops,Other,mcc_iso18245_public
+7623,Air Conditioning And Refrigeration Repair Shops,Other,mcc_iso18245_public
+7629,Electrical And Small Appliance Repair Shops,Other,mcc_iso18245_public
+7631,"Watch, Clock, And Jewelry Repair",Other,mcc_iso18245_public
+7641,"Furniture, Furniture Repair, And Furniture Refinishing",Other,mcc_iso18245_public
+7692,Welding Repair,Other,mcc_iso18245_public
+7699,Repair Shops And Related Services –Miscellaneous,Other,mcc_iso18245_public
+7800,Nan,Recreation,mcc_iso18245_public
+7801,Nan,Recreation,mcc_iso18245_public
+7802,Nan,Recreation,mcc_iso18245_public
+7829,Motion Pictures And Video Tape Production And Distribution,Recreation,mcc_iso18245_public
+7832,Motion Picture Theaters,Recreation,mcc_iso18245_public
+7841,Video Tape Rental Stores,Recreation,mcc_iso18245_public
+7911,"Dance Halls, Studios And Schools",Recreation,mcc_iso18245_public
+7922,"Theatrical Producers (Except Motion Pictures), Ticket Agencies",Recreation,mcc_iso18245_public
+7929,"Bands, Orchestras, And Miscellaneous Entertainers (Not Elsewhere Classified)",Recreation,mcc_iso18245_public
+7932,Billiard And Pool Establishments,Recreation,mcc_iso18245_public
+7933,Bowling Alleys,Recreation,mcc_iso18245_public
+7941,"Commercial Sports, Athletic Fields, Professional Sport Clubs, And Sport Promoters",Recreation,mcc_iso18245_public
+7991,Tourist Attractions And Exhibits,Recreation,mcc_iso18245_public
+7992,Golf Courses – Public,Recreation,mcc_iso18245_public
+7993,Video Amusement Game Supplies,Recreation,mcc_iso18245_public
+7994,Video Game Arcades/Establishments,Recreation,mcc_iso18245_public
+7995,"Betting (Including Lottery Tickets, Casino Gaming Chips, Off-Track Betting And Wagers At Race Tracks)",Recreation,mcc_iso18245_public
+7996,"Amusement Parks, Carnivals, Circuses, Fortune Tellers",Recreation,mcc_iso18245_public
+7997,"Membership Clubs (Sports, Recreation, Athletic), Country Clubs, And Private Golf Courses",Recreation,mcc_iso18245_public
+7998,"Aquariums, Sea-Aquariums, Dolphinariums",Recreation,mcc_iso18245_public
+7999,Recreation Services (Not Elsewhere Classified),Recreation,mcc_iso18245_public
+8011,Doctors And Physicians (Not Elsewhere Classified),Health,mcc_iso18245_public
+8021,Dentists And Orthodontists,Health,mcc_iso18245_public
+8031,Osteopaths,Health,mcc_iso18245_public
+8041,Chiropractors,Health,mcc_iso18245_public
+8042,Optometrists And Ophthalmologists,Health,mcc_iso18245_public
+8043,"Opticians, Opticians Goods And Eyeglasses",Health,mcc_iso18245_public
+8044,"Opticians, Optical Goods, And Eyeglasses (No Longer Validfor First Presentments)",Health,mcc_iso18245_public
+8049,Podiatrists And Chiropodists,Health,mcc_iso18245_public
+8050,Nursing And Personal Care Facilities,Health,mcc_iso18245_public
+8062,Hospitals,Health,mcc_iso18245_public
+8071,Medical And Dental Laboratories,Health,mcc_iso18245_public
+8099,Medical Services And Health Practitioners (Not Elsewhere Classified),Health,mcc_iso18245_public
+8111,Legal Services And Attorneys,Other,mcc_iso18245_public
+8211,Elementary And Secondary Schools,Education,mcc_iso18245_public
+8220,"Colleges, Junior Colleges, Universities, And Professionalschools",Education,mcc_iso18245_public
+8241,Correspondence Schools,Education,mcc_iso18245_public
+8244,Business And Secretarial Schools,Education,mcc_iso18245_public
+8249,Vocational Schools And Trade Schools,Education,mcc_iso18245_public
+8299,Schools And Educational Services ( Not Elsewhere Classified),Education,mcc_iso18245_public
+8351,Child Care Services,Other,mcc_iso18245_public
+8398,Charitable And Social Service Organizations,Other,mcc_iso18245_public
+8641,"Civic, Fraternal, And Social Associations",Other,mcc_iso18245_public
+8651,Political Organizations,Other,mcc_iso18245_public
+8661,Religious Organizations,Other,mcc_iso18245_public
+8675,Automobile Associations,Other,mcc_iso18245_public
+8699,Membership Organizations ( Not Elsewhere Classified),Other,mcc_iso18245_public
+8734,Testing Laboratories ( Non-Medical),Other,mcc_iso18245_public
+8911,Architectural – Engineering And Surveying Services,Other,mcc_iso18245_public
+8931,"Accounting, Auditing, And Bookkeeping Services",Other,mcc_iso18245_public
+8999,Professional Services ( Not Elsewhere Defined),Other,mcc_iso18245_public
+9211,"Court Costs, Including Alimony And Child Support",Government,mcc_iso18245_public
+9222,Fines,Government,mcc_iso18245_public
+9223,Bail And Bond Payments,Government,mcc_iso18245_public
+9311,Tax Payments,Government,mcc_iso18245_public
+9399,Government Services ( Not Elsewhere Classified),Government,mcc_iso18245_public
+9402,Postal Services – Government Only,Government,mcc_iso18245_public
+9405,Intra – Government Transactions,Government,mcc_iso18245_public
+9700,Automated Referral Service ( For Visa Only),Government,mcc_iso18245_public
+9701,Visa Credential Service ( For Visa Only),Government,mcc_iso18245_public
+9702,Gcas Emergency Services ( For Visa Only),Government,mcc_iso18245_public
+9950,Intra – Company Purchases ( For Visa Only),Government,mcc_iso18245_public

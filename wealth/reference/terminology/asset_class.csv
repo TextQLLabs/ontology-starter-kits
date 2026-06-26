@@ -1,0 +1,6 @@
+asset_class,super_class,description
+equity,growth,Public equities / common & preferred stock
+fixed_income,defensive,Bonds and other debt instruments
+cash,defensive,Cash and cash equivalents / money market
+alternatives,diversifier,Hedge funds / private equity / private credit
+real_assets,diversifier,Real estate / infrastructure / commodities

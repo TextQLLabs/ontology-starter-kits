@@ -1,0 +1,26 @@
+-- claim_severity.tql — average claim severity (governed). See notes/frequency-severity.md.
+-- = total incurred / claim count. The dollar size of the average claim. Backings: ${claim}.
+
+params {
+  basis: Set<"incurred" | "paid"> = ["incurred"]
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  line_of_business: String?
+}
+
+let
+  loss_expr = matchSet basis {
+    "incurred" -> sql"(clm.paid_loss + clm.case_reserve)"
+    "paid"     -> sql"clm.paid_loss"
+  }
+  clm_lob = if line_of_business == null then sql"" else sql"AND clm.line_of_business = ${line_of_business}"
+
+in sql''
+  SELECT
+    COUNT(*)                                              AS claims,
+    SUM(${loss_expr})                                     AS total_losses,
+    (SUM(${loss_expr})) * 1.0 / NULLIF(COUNT(*), 0) AS avg_severity
+  FROM ${claim} clm
+  WHERE clm.loss_date BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${clm_lob}
+''

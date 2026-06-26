@@ -1,0 +1,29 @@
+-- loss_ratio.tql — loss ratio (governed). THE core P&C metric. See notes/loss-ratio-definition.md.
+-- = losses / earned premium. GOVERNED basis = INCURRED (paid + case reserve); paid-only exposed
+--   separately (understates immature years). Losses by loss_date (accident-period); premium earned
+--   in the same window. Backings: ${claim}, ${premium}.
+-- ⚠️ IBNR is not in raw claims — incurred here is case-incurred, not ultimate (notes/reserve-definition.md).
+
+params {
+  basis: Set<"incurred" | "paid"> = ["incurred"]
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  line_of_business: String?
+}
+
+let
+  loss_expr = matchSet basis {
+    "incurred" -> sql"(clm.paid_loss + clm.case_reserve)"
+    "paid"     -> sql"clm.paid_loss"
+  }
+  clm_lob = if line_of_business == null then sql"" else sql"AND clm.line_of_business = ${line_of_business}"
+  pr_lob  = if line_of_business == null then sql"" else sql"AND pr.line_of_business = ${line_of_business}"
+  losses  = sql"(SELECT SUM(${loss_expr}) FROM ${claim} clm WHERE clm.loss_date BETWEEN DATE ${window_start} AND DATE ${window_end} ${clm_lob})"
+  earned  = sql"(SELECT SUM(pr.earned_premium) FROM ${premium} pr WHERE pr.as_of_month BETWEEN DATE ${window_start} AND DATE ${window_end} ${pr_lob})"
+
+in sql''
+  SELECT
+    ${losses}                                    AS losses,
+    ${earned}                                    AS earned_premium,
+    (${losses}) * 1.0 / NULLIF(${earned}, 0) AS loss_ratio
+''

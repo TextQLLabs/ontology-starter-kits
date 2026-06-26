@@ -1,0 +1,47 @@
+-- schema.tql — THE PHYSICAL MAPPING LAYER. Edit this one file to re-point the ontology at a
+-- different commercial-analytics warehouse. Every relation, dimension, and query references these
+-- logical names via `${name}`; nothing outside this file (and `databases/`) may name a physical
+-- table. See MIGRATION.md + run validation/validate_tql.py.
+--
+-- ── Resolution rule ───────────────────────────────────────────────────────────
+-- A `${name}` resolves first against local `let` bindings, then params/lambda args, then the
+-- backings declared here. validate_tql.py renders every surface with these backings and checks
+-- each referenced column against the live information_schema. Run after ANY edit here.
+--
+-- ── Current backing: the reference model ───────────────────────────────────────
+-- Authored against a generic BIOPHARMA COMMERCIAL analytics model (Rx + sales + field activity +
+-- access), ANSI/Spark-portable SQL. Join keys: product_id, hcp_id (prescriber), territory_id.
+-- ✅ Validated 2026-06-23 on a synthetic commercial warehouse (Databricks) — 9/9 surfaces pinned;
+-- see validation/golden-queries.md + validation/schema-mapping.md. Generic default; repoint per
+-- MIGRATION.md. RWE (patient outcomes) reuses the healthcare-claims spine — see notes/glossary.md.
+
+-- ── Products ────────────────────────────────────────────────────────────────────
+let product       = sql"commercial.product"      -- 1 row / marketed product. PK product_id; brand, molecule, therapeutic_area, ndc, market_id
+let market        = sql"commercial.market"       -- competitive market basket (a molecule/TA set for share). PK market_id; name
+
+-- ── Customers (the demand side) ───────────────────────────────────────────────────
+let hcp           = sql"commercial.hcp"          -- 1 row / prescriber. PK hcp_id; npi, specialty, decile, target_tier, hco_id, territory_id
+let hco           = sql"commercial.hco"          -- 1 row / org/account (hospital/clinic/IDN). PK hco_id; account_type
+let payer_plan    = sql"commercial.payer_plan"   -- 1 row / plan. PK plan_id; channel (commercial/medicare/medicaid), lives
+
+-- ── Field force ─────────────────────────────────────────────────────────────────
+let territory     = sql"commercial.territory"    -- 1 row / sales territory. PK territory_id; rep_id, region, geography
+let rep           = sql"commercial.rep"          -- 1 row / sales rep. PK rep_id; team, manager
+
+-- ── Demand & sales facts ──────────────────────────────────────────────────────────
+-- ⚠️ Rx data (TRx/NRx) is typically LICENSED (IQVIA/Symphony) — structural here; source from the
+--    customer's licensed feed (LICENSING.md). Grain = prescriber × product × period.
+let rx            = sql"commercial.rx_fact"      -- hcp_id, product_id, period_month, trx, nrx, nbrx, units
+let sales         = sql"commercial.sales_fact"   -- product_id, territory_id, period_month, units, gross_sales, net_sales
+let call_activity = sql"commercial.call_activity" -- rep_id, hcp_id, product_id, call_date, details, samples_dropped
+let formulary     = sql"commercial.formulary"    -- product_id, plan_id, as_of_month, tier, access_status (preferred/covered/not_covered)
+
+-- ── Analysis horizon ────────────────────────────────────────────────────────────────
+let analysis_end_date = sql"DATE '2024-12-31'"   -- last period in data; not the wall clock (dry-run finds it)
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- Default join pattern is FEDERATED (zero warehouse writes — notes/terminology-join-pattern.md).
+let atc_ref       = sql"terminology.atc"             -- molecule/drug -> ATC class (WHO; structure public)
+let ta_ref        = sql"terminology.therapeutic_area" -- product/molecule -> therapeutic area (seed)
+let specialty_ref = sql"terminology.nucc_specialty"   -- HCP specialty -> grouping (NUCC; public)
+let ndc_ref       = sql"terminology.ndc"              -- NDC -> product (FDA; public)

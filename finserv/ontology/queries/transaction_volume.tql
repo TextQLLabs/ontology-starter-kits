@@ -1,0 +1,33 @@
+-- transaction_volume.tql — payment / card transaction volume (governed).
+-- Count + dollar volume of posted transactions, optionally by spend category (MCC).
+-- Dialect: DUCKDB (validated warehouse). Spend categories via filters/transaction.tql (seed-free MCC sets).
+-- ✅ validated 2026-06-12 via fde-workbench: NO status column (every row is posted — filter removed);
+--   mcc is VARCHAR (ranges cast via TRY_CAST, IN-lists quoted); period defaults = the warehouse's
+--   full transaction window (2025-06-01 → 2026-05-31).
+
+params {
+  -- optional spend category; null = all spend
+  category: Set<"all" | "dining" | "groceries" | "fuel" | "travel" | "lodging"> = ["all"]
+  period_start: String = "2025-06-01"
+  period_end:   String = "2026-05-31"
+}
+
+let
+  cat_filter = matchSet category {
+    "all"       -> sql""
+    "dining"    -> sql"AND TRY_CAST(t.mcc AS INTEGER) BETWEEN 5810 AND 5819"
+    "groceries" -> sql"AND t.mcc IN ('5411', '5422', '5451', '5462')"
+    "fuel"      -> sql"AND t.mcc IN ('5541', '5542', '5983')"
+    "travel"    -> sql"AND (TRY_CAST(t.mcc AS INTEGER) BETWEEN 3000 AND 3299 OR TRY_CAST(t.mcc AS INTEGER) BETWEEN 4500 AND 4599)"
+    "lodging"   -> sql"AND TRY_CAST(t.mcc AS INTEGER) BETWEEN 3500 AND 3999"
+  }
+
+in sql''
+  SELECT
+    COUNT(*)              AS txn_count,
+    SUM(ABS(t.amount))    AS txn_dollar_volume,
+    AVG(ABS(t.amount))    AS avg_ticket
+  FROM core.transaction t
+  WHERE t.txn_date BETWEEN DATE ${period_start} AND DATE ${period_end}
+    ${cat_filter}
+''

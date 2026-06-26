@@ -1,0 +1,20 @@
+-- variant_yield.tql — variant yield per sample (governed). See notes/variant-analysis.md.
+-- PASS variants per sequenced sample. A pipeline/assay sensitivity signal (yield drifts flag
+-- pipeline or sample-quality issues). Backings: ${variant}, ${sample}.
+-- ⚠️ PASS-only — filtered/no-call variants distort yield (notes/variant-analysis.md).
+
+params {
+  variant_type: String?    -- optional: SNV / indel / CNV / SV
+}
+
+let
+  type_filter = if variant_type == null then sql"" else sql"AND v.variant_type = ${variant_type}"
+  pass_variants = sql"(SELECT COUNT(*) FROM ${variant} v WHERE v.filter = 'PASS' ${type_filter})"
+  sequenced     = sql"(SELECT COUNT(*) FROM ${sample} sa WHERE sa.status IN ('sequenced','reported'))"
+
+in sql''
+  SELECT
+    ${pass_variants}                                  AS pass_variants,
+    ${sequenced}                                      AS sequenced_samples,
+    ${pass_variants} * 1.0 / NULLIF(${sequenced}, 0)  AS variants_per_sample
+''

@@ -1,0 +1,21 @@
+-- relations/subject.tql — the trial Subject (participant). Backing: schema.tql `subject`.
+-- One row per participant. The grain for enrollment, screen-fail, AE, discontinuation.
+--
+-- ⚠️ PII + BLINDING. subject_id is a study id; DOB/initials are PII. `arm` (treatment assignment)
+--    is BLINDED during the trial — arm-level analysis can unblind the study
+--    (notes/governance-blinding-pii.md §2). Default surfaces are arm-agnostic.
+
+let source = sql"${subject}"
+
+-- Expected columns (alias `su`):
+--   subject_id         join key (PK)
+--   study_id, site_id  FKs
+--   arm                treatment group — BLINDED; gated
+--   status             'screened' | 'screen_failed' | 'enrolled' | 'completed' | 'discontinued' (verify)
+--   screen_date        screening visit date
+--   enrollment_date    randomization / first-dose date (null if screen-failed)
+--   discontinuation_date, discontinuation_reason
+
+let is_enrolled  = sql"su.enrollment_date IS NOT NULL"
+let is_screen_fail = sql"su.status = 'screen_failed'"
+let is_discontinued = sql"su.status = 'discontinued'"

@@ -1,0 +1,43 @@
+-- schema.tql — THE PHYSICAL MAPPING LAYER. Edit this one file to re-point the ontology at a
+-- different genomics LIMS / sequencing / variant warehouse. Every relation, dimension, and query
+-- references these logical names via `${name}`; nothing outside this file (and `databases/`) may
+-- name a physical table. See MIGRATION.md + run validation/validate_tql.py.
+--
+-- ── Resolution rule ───────────────────────────────────────────────────────────
+-- A `${name}` resolves first against local `let` bindings, then params/lambda args, then the
+-- backings here. validate_tql.py renders every surface with these backings and checks each
+-- referenced column against the live information_schema. Run after ANY edit here.
+--
+-- ── Current backing: the reference model ───────────────────────────────────────
+-- Authored against a generic genomics LIMS + secondary/tertiary-analysis model, ANSI/Spark-portable
+-- SQL. Join keys: sample_id, subject_id, run_id. ✅ Validated 2026-06-23 on a synthetic genomics
+-- warehouse (Databricks) — 9/9 surfaces pinned; see validation/golden-queries.md + schema-mapping.md.
+-- Generic default; repoint per MIGRATION.md.
+--
+-- ⚠️ GENOMIC DATA IS INHERENTLY IDENTIFYING + highly sensitive (GINA / HIPAA / consent). subject_id
+--    is a study/lab pseudonym; never output it or raw variant calls without authorization
+--    (notes/governance-genomic-pii.md).
+
+-- ── Subjects & specimens ────────────────────────────────────────────────────────
+let subject       = sql"genomics.subject"     -- 1 row / individual. PK subject_id; sex, ancestry, consent_scope
+let sample        = sql"genomics.sample"      -- 1 row / biospecimen. PK sample_id; subject_id, sample_type, collection_date, received_date, status
+
+-- ── Wet lab & sequencing ────────────────────────────────────────────────────────
+let assay         = sql"genomics.assay"       -- 1 row / library/assay. PK assay_id; sample_id, assay_type (WGS/WES/panel/RNA), panel_id, run_id
+let sequencing_run = sql"genomics.sequencing_run" -- 1 row / run. PK run_id; instrument, platform, run_date, status
+let qc_metric     = sql"genomics.qc_metric"   -- 1 row / sample (or assay). sample_id, mean_coverage, call_rate, q30_pct, contamination_pct, qc_status, result_date
+
+-- ── Variants & genes ──────────────────────────────────────────────────────────────
+let variant       = sql"genomics.variant"     -- 1 row / variant call. variant_id, sample_id, gene_symbol, hgvs_c, variant_type, zygosity, vaf, clinical_significance, filter
+let gene           = sql"genomics.gene"        -- gene annotation. PK gene_symbol (HGNC); chromosome, gene_id
+let panel_target  = sql"genomics.panel_target" -- panel_id, gene_symbol, target_coverage_min (what a panel is supposed to cover)
+
+-- ── Analysis horizon ────────────────────────────────────────────────────────────────
+let analysis_end_date = sql"DATE '2024-12-31'"  -- last result date in data; not the wall clock (dry-run finds it)
+
+-- ── Reference / classification (PUBLIC; loaded by reference/terminology/load_terminology.py) ──
+-- Default join pattern is FEDERATED (zero warehouse writes — notes/terminology-join-pattern.md).
+let clinsig_ref   = sql"terminology.clinical_significance"  -- ClinVar 5-tier -> ordinal/reportable (public)
+let vartype_ref   = sql"terminology.variant_type"           -- Sequence Ontology variant class -> group (public)
+let assaytype_ref = sql"terminology.assay_type"             -- assay type -> category (seed)
+let hgnc_ref      = sql"terminology.hgnc"                    -- gene symbol -> HGNC id/name (public, HGNC)

@@ -1,0 +1,12 @@
+-- dimensions/time.tql — calendar rollups. Apply to any date/month column passed as `col`.
+-- Keep the analysis "current period" pinned to the data (${analysis_end_date} in schema.tql).
+-- Rx/sales facts are monthly (period_month); call activity is dated (call_date).
+
+let year       = (col: Sql) -> sql"EXTRACT(YEAR FROM ${col})"
+let month      = (col: Sql) -> sql"DATE_TRUNC('month', ${col})"
+let quarter    = (col: Sql) -> sql"DATE_TRUNC('quarter', ${col})"
+let year_month = (col: Sql) -> sql"TO_CHAR(${col}, 'YYYY-MM')"
+
+-- Rolling-window helper: TRUE if `col` falls in the N months ending at `as_of`.
+let last_n_months = (col: Sql, n: Int, as_of: String) ->
+  sql"${col} > ${as_of} - INTERVAL '${n}' MONTH AND ${col} <= ${as_of}"

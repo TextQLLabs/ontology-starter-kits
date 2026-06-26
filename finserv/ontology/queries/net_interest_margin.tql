@@ -1,0 +1,37 @@
+-- net_interest_margin.tql — NIM (governed). See notes/nim-definition.md.
+-- NIM = (interest income - interest expense) / average earning assets, annualized.
+-- DECISION (earning assets): loans (+ optionally investments). Default = loans only here; expand
+--   when an investments/securities table exists.
+-- Dialect: DUCKDB (validated warehouse). ✅ validated 2026-06-12 via fde-workbench.
+--
+-- ⚠️ ACCRUAL-BASIS CAVEAT (validated warehouse): there are NO loan_interest / deposit_interest
+--   accrual tables. The validated source is `core.account.interest_accrued_ytd` — a YTD running
+--   total as of the warehouse snapshot. Consequences, per nim-definition.md's fallback rule:
+--   1. The metric is a YTD figure, NOT annualized (no period params — the YTD window is implicit).
+--   2. Earning assets = current outstanding active loan book (snapshot), not a true period average.
+--   3. Interest income = accrual on loan-product accounts only (card accrual excluded, consistent
+--      with the loans-only earning-assets decision); expense = accrual on deposit-product accounts.
+--   Revisit on a customer warehouse with real accrual tables — restore the period/annualized form.
+
+in sql''
+  WITH ii AS (   -- interest income: YTD accrual on loan-product accounts
+    SELECT SUM(a.interest_accrued_ytd) AS interest_income
+    FROM core.account a JOIN core.product p ON p.product_id = a.product_id
+    WHERE p.product_type = 'loan'
+  ),
+  ie AS (        -- interest expense: YTD accrual on deposit-product accounts
+    SELECT SUM(a.interest_accrued_ytd) AS interest_expense
+    FROM core.account a JOIN core.product p ON p.product_id = a.product_id
+    WHERE p.product_type IN ('checking', 'savings', 'time_deposit')
+  ),
+  ea AS (        -- earning assets: active loan book (snapshot proxy for the period average)
+    SELECT SUM(l.outstanding_principal) AS avg_earning_assets
+    FROM core.loan l WHERE NOT l.charged_off_flag
+  )
+  SELECT ii.interest_income,
+         ie.interest_expense,
+         ea.avg_earning_assets,
+         (ii.interest_income - ie.interest_expense)
+           / NULLIF(ea.avg_earning_assets, 0) AS net_interest_margin
+  FROM ii, ie, ea
+''

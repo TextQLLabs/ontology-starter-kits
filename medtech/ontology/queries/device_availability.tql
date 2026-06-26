@@ -1,0 +1,23 @@
+-- device_availability.tql — installed-base availability (governed). See notes/field-service.md.
+-- Share of the active installed base NOT currently down on an open corrective service order. A
+-- point-in-time uptime proxy for the fleet. Backings: ${service_order}, ${device}.
+
+in sql''
+  SELECT
+    (SELECT COUNT(*)
+       FROM ${device} d
+      WHERE d.status = 'active'
+        AND d.install_date <= ${analysis_end_date})              AS active_devices,
+    (SELECT COUNT(DISTINCT so.device_id)
+       FROM ${service_order} so
+      WHERE so.is_corrective
+        AND so.close_date IS NULL)                               AS devices_with_open_corrective,
+    1 - ((SELECT COUNT(DISTINCT so.device_id)
+            FROM ${service_order} so
+           WHERE so.is_corrective
+             AND so.close_date IS NULL) * 1.0
+         / NULLIF((SELECT COUNT(*)
+                     FROM ${device} d
+                    WHERE d.status = 'active'
+                      AND d.install_date <= ${analysis_end_date}), 0))  AS availability
+''

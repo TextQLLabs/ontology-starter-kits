@@ -1,0 +1,8 @@
+-- dimensions/property.tql — property grouping. Backing: relations/property.tql (`p`) + terminology.
+-- Property type → sector is the primary portfolio cut. JOIN ${property_type_ref} pt ON pt.property_type = p.property_type.
+
+let property_type = sql"p.property_type"
+let sector        = sql"pt.sector"            -- multifamily / commercial / industrial rollup
+let market        = sql"p.market"
+let region        = sql"p.region"
+let owner         = sql"p.owner_id"           -- segregate by owner/fund (governance)

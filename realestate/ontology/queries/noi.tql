@@ -1,0 +1,25 @@
+-- noi.tql — net operating income (governed). See notes/noi-definition.md.
+-- NOI = (rental + other income) − operating expense, over the window; + NOI margin. EXCLUDES debt
+-- service, capex, depreciation, tax (below-the-line). Backings: ${property_financial}, ${property}.
+
+params {
+  window_start: String = "2024-01-01"
+  window_end:   String = "2024-12-31"
+  property_type: String?
+}
+
+let
+  pt_filter = if property_type == null then sql"" else sql"AND p.property_type = ${property_type}"
+
+in sql''
+  SELECT
+    SUM(pf.rental_income + pf.other_income)                       AS total_income,
+    SUM(pf.operating_expense)                                     AS operating_expense,
+    SUM(pf.rental_income + pf.other_income - pf.operating_expense) AS noi,
+    SUM(pf.rental_income + pf.other_income - pf.operating_expense) * 1.0
+      / NULLIF(SUM(pf.rental_income + pf.other_income), 0)        AS noi_margin
+  FROM ${property_financial} pf
+  JOIN ${property} p ON p.property_id = pf.property_id
+  WHERE pf.period_month BETWEEN DATE ${window_start} AND DATE ${window_end}
+    ${pt_filter}
+''

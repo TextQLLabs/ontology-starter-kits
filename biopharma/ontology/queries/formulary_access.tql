@@ -1,0 +1,20 @@
+-- formulary_access.tql — payer market access (governed). See notes/glossary.md.
+-- Share of covered lives with FAVORABLE formulary access (preferred/covered), weighted by plan
+-- lives, at the horizon month. The access lever behind Rx conversion. Backings: ${formulary},
+-- ${payer_plan}, ${product}, ${analysis_end_date}.
+
+params {
+  channel: String?    -- optional: commercial / medicare / medicaid
+}
+
+let
+  channel_filter = if channel == null then sql"" else sql"AND pp.channel = ${channel}"
+  favorable = sql"(SELECT SUM(pp.lives) FROM ${formulary} f JOIN ${payer_plan} pp ON pp.plan_id = f.plan_id JOIN ${product} pr ON pr.product_id = f.product_id WHERE pr.is_own = TRUE AND f.as_of_month = ${analysis_end_date} AND f.access_status IN ('preferred','covered') ${channel_filter})"
+  covered   = sql"(SELECT SUM(pp.lives) FROM ${formulary} f JOIN ${payer_plan} pp ON pp.plan_id = f.plan_id JOIN ${product} pr ON pr.product_id = f.product_id WHERE pr.is_own = TRUE AND f.as_of_month = ${analysis_end_date} ${channel_filter})"
+
+in sql''
+  SELECT
+    ${favorable}                              AS favorable_lives,
+    ${covered}                                AS covered_lives,
+    ${favorable} * 1.0 / NULLIF(${covered}, 0) AS favorable_access_pct
+''

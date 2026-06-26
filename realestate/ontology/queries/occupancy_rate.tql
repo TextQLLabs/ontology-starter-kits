@@ -1,0 +1,24 @@
+-- occupancy_rate.tql — physical occupancy (governed). See notes/occupancy-rent.md.
+-- Occupied units / rentable units (excludes down/offline units from the denominator). The headline
+-- operations metric. Backings: ${unit}, ${property}.
+
+params {
+  property_type: String?
+  market: String?
+}
+
+let
+  pt_filter  = if property_type == null then sql"" else sql"AND p.property_type = ${property_type}"
+  mkt_filter = if market == null then sql"" else sql"AND p.market = ${market}"
+
+in sql''
+  SELECT
+    COUNT(*)                                                       AS rentable_units,
+    SUM(CASE WHEN u.status = 'occupied' THEN 1 ELSE 0 END)         AS occupied_units,
+    SUM(CASE WHEN u.status = 'occupied' THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                        AS occupancy_rate
+  FROM ${unit} u
+  JOIN ${property} p ON p.property_id = u.property_id
+  WHERE u.status <> 'down'
+    ${pt_filter} ${mkt_filter}
+''

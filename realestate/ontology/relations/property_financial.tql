@@ -1,0 +1,18 @@
+-- relations/property_financial.tql — monthly property P&L. Backing: schema.tql `property_financial`.
+-- One row per property / month. Source for NOI + operating-expense ratio.
+--
+-- NOI = (rental_income + other_income) − operating_expense. NOI EXCLUDES debt service, capex,
+-- depreciation, and income tax (those are below-the-line) — the property-level operating result
+-- (notes/noi-definition.md).
+
+let source = sql"${property_financial}"
+
+-- Expected columns (alias `pf`):
+--   property_id        join key
+--   period_month
+--   rental_income      base + recoverable rental revenue collected/accrued
+--   other_income       parking, fees, ancillary
+--   operating_expense  property opex (taxes, insurance, utilities, R&M, mgmt fee) — NOT debt/capex
+
+let total_income = sql"(pf.rental_income + pf.other_income)"
+let noi          = sql"(pf.rental_income + pf.other_income - pf.operating_expense)"

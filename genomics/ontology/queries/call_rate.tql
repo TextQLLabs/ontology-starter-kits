@@ -1,0 +1,17 @@
+-- call_rate.tql — genotype call rate (governed). See notes/lab-ops.md.
+-- Average call rate (fraction of targeted sites confidently genotyped) and % of samples meeting the
+-- threshold. A core genotyping-quality QC. Backings: ${qc_metric}.
+
+params {
+  min_call_rate: String = "0.95"
+}
+
+in sql''
+  SELECT
+    COUNT(*)                                                                            AS samples,
+    AVG(qc.call_rate)                                                                   AS avg_call_rate,
+    SUM(CASE WHEN qc.call_rate >= CAST(${min_call_rate} AS DECIMAL(18,6)) THEN 1 ELSE 0 END) AS meeting_threshold,
+    SUM(CASE WHEN qc.call_rate >= CAST(${min_call_rate} AS DECIMAL(18,6)) THEN 1 ELSE 0 END) * 1.0
+      / NULLIF(COUNT(*), 0)                                                             AS pct_meeting_call_rate
+  FROM ${qc_metric} qc
+''

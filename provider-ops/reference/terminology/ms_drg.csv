@@ -1,0 +1,14 @@
+drg_code,description,mdc,weight,geometric_mean_los
+291,Heart failure & shock with MCC,05,1.4408,4.4
+292,Heart failure & shock with CC,05,0.9266,3.6
+293,Heart failure & shock without CC/MCC,05,0.6431,2.6
+470,Major hip & knee joint replacement without MCC,08,1.8999,2.3
+469,Major hip & knee joint replacement with MCC,08,3.2772,5.1
+871,Septicemia without MV >96h with MCC,18,1.8527,4.9
+872,Septicemia without MV >96h without MCC,18,1.0479,3.7
+194,Simple pneumonia & pleurisy with CC,04,0.9614,3.5
+190,COPD with MCC,04,1.1606,3.8
+766,Vaginal delivery with complicating diagnoses,14,0.7325,2.4
+807,Vaginal delivery without sterilization without CC/MCC,14,0.5479,1.9
+683,Renal failure with CC,11,1.0036,3.6
+064,Intracranial hemorrhage or cerebral infarction with MCC,01,1.7960,4.4

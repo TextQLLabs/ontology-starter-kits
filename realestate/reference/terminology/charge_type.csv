@@ -1,0 +1,8 @@
+charge_type,grouping,is_recoverable
+rent,base_rent,false
+cam,recoverable,true
+utility,recoverable,true
+parking,other_income,false
+fee,other_income,false
+tax_recovery,recoverable,true
+insurance_recovery,recoverable,true

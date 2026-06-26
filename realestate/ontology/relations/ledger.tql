@@ -1,0 +1,15 @@
+-- relations/ledger.tql — lease billing ledger. Backing: schema.tql `ledger`.
+-- One row per lease / period / charge. Source for collections + delinquency.
+
+let source = sql"${ledger}"
+
+-- Expected columns (alias `g`):
+--   lease_id           join key
+--   period_month       billing period
+--   charge_type        'rent' | 'cam' | 'utility' | 'parking' | 'fee' (joins charge_type_ref)
+--   amount_billed      charged
+--   amount_paid        collected against the charge
+--   due_date           for aging / delinquency buckets
+
+-- Outstanding = billed − paid; delinquent if past due_date and unpaid.
+let outstanding = sql"(g.amount_billed - g.amount_paid)"
