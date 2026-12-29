@@ -165,7 +165,7 @@ FROM member_pdc;
 ```
 
 ## Q10 — hedis_measure (HbA1c, diabetics 18–75)  ← columns confirmed
-`lab_result`: `normalized_component_code` (LOINC), `result_datetime` (timestamp).
+`lab_result`: `normalized_order_code` (LOINC), `result_datetime` (timestamp).
 ```sql
 WITH person AS (SELECT person_id, MIN(birth_date) AS birth_date FROM tuva.eligibility GROUP BY person_id),
 denom AS (
@@ -179,7 +179,7 @@ denom AS (
 numer AS (
   SELECT DISTINCT l.person_id
   FROM tuva.lab_result l
-  WHERE l.normalized_component_code IN ('4548-4','17856-6')     -- HbA1c LOINC
+  WHERE l.normalized_order_code IN ('4548-4','17856-6')     -- HbA1c LOINC
     AND CAST(l.result_datetime AS DATE) BETWEEN DATE '2018-01-01' AND DATE '2018-12-31'
 )
 SELECT (SELECT COUNT(*) FROM denom) AS eligible,
