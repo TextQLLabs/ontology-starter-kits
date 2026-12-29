@@ -31,6 +31,15 @@ A typical folder includes:
 - **`QUESTION_LIBRARY.md`** — example questions a mature org in this domain should answer (a reference, not a checklist — Ana generates yours from your data).
 - **`DEEP_DIVE.md`**, **`MIGRATION.md`**, **`config/`**, **`databases/`** — domain detail and setup.
 
+## Checking filters
+
+`tools/check_slice_isolation.py` tests every optional filter in every kit: a metric filtered to one state, segment or study must not change when the other slices' data is removed. It runs on synthetic data and needs no warehouse.
+
+```bash
+pip install duckdb sqlglot
+python tools/check_slice_isolation.py
+```
+
 ## Hands-on workshop
 
 Each kit pairs with a hands-on workshop at **[textqllabs.github.io/workshops](https://textqllabs.github.io/workshops/)** — and every workshop is runnable directly with Ana (paste one prompt; she walks you through it on your own data).
