@@ -16,7 +16,7 @@ let
     "point_in_time" -> sql"(SELECT SUM(av.market_value) FROM ${account_value} av JOIN ${account} a ON a.account_id = av.account_id ${seg_join} WHERE av.as_of_date = ${analysis_end_date} AND a.close_date IS NULL)"
     "average_12m"   -> sql"(SELECT AVG(d.tot) FROM (SELECT av.as_of_date, SUM(av.market_value) AS tot FROM ${account_value} av JOIN ${account} a ON a.account_id = av.account_id ${seg_join} WHERE av.as_of_date > ${analysis_end_date} - INTERVAL '12' MONTH AND av.as_of_date <= ${analysis_end_date} AND a.close_date IS NULL GROUP BY av.as_of_date) d)"
   }
-  acct_count = sql"(SELECT COUNT(*) FROM ${account} a WHERE a.close_date IS NULL)"
+  acct_count = sql"(SELECT COUNT(*) FROM ${account} a ${seg_join} WHERE a.close_date IS NULL)"
 
 in sql''
   SELECT
