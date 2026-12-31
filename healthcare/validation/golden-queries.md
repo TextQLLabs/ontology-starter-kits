@@ -47,6 +47,8 @@ pinned to the demo data (current date 2018-12-31). Re-run on any schema/crosswal
   (the old buggy prorated denom 2,368 made PMPM 13× too high; corrected denom should land just
   below 31,184, so prorated PMPM should be slightly *above* fullmonth — modestly, not 13×).
 - `member_raf >= 0` — pending Q7.
+- `cost_pmpm` and `utilization_per_1000`: with `state` set, `member_months` counts only that state's
+  members. Summed over all states, it equals the unfiltered value (when every member has a state).
 
 ## Confirmed column mappings (from the run)
 - `medication`: `dispensing_date` (date), `days_supply` (**VARCHAR → CAST**), `rxnorm_code` (no rxcui/ndc).

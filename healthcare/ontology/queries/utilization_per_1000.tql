@@ -11,6 +11,8 @@ params {
 
 let
   state_filter = if state == null then sql"" else sql"AND pe.state = ${state}"
+  -- The denominator must cover the same members as the numerator, so it takes the state filter too.
+  member_state_filter = if state == null then sql"" else sql"WHERE m.person_id IN (SELECT p.person_id FROM ${person_grain} p WHERE p.state = ${state})"
   event_expr = matchSet metric {
     -- Redshift has no FILTER (WHERE ...) on aggregates — use SUM(CASE ...).
     "inpatient_admits" -> sql"SUM(CASE WHEN e.encounter_type = 'acute inpatient' THEN 1 ELSE 0 END)"
@@ -19,7 +21,7 @@ let
     "ed_visits"        -> sql"SUM(CASE WHEN e.encounter_type = 'emergency department' THEN 1 ELSE 0 END)"
     "bed_days"         -> sql"SUM(CASE WHEN e.encounter_type = 'acute inpatient' THEN e.length_of_stay ELSE 0 END)"
   }
-  member_months_expr = sql"(SELECT COUNT(*) FROM ${member_months})"
+  member_months_expr = sql"(SELECT COUNT(*) FROM ${member_months} m ${member_state_filter})"
 
 in sql''
   SELECT
