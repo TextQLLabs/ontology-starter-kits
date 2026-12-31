@@ -1,0 +1,28 @@
+name: Validate ontologies
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run each kit's validator
+        run: |
+          status=0
+          for validator in */validation/validate_tql.py; do
+            kit="${validator%%/*}"
+            echo "::group::$kit"
+            python "$validator" || { echo "::error::$kit failed validation"; status=1; }
+            echo "::endgroup::"
+          done
+          exit "$status"
